@@ -18,6 +18,10 @@ import styles from './index.module.css';
 
 type Tab = 'full' | 'subsampled' | 'heldout';
 type Tone = 'green' | 'teal' | 'blue' | 'pink';
+type Variant = 'zero-shot' | 'fine-tuned';
+
+const VARIANT_LABELS: Record<Variant, string> = { 'zero-shot': 'Zero-shot', 'fine-tuned': 'Fine-tuned' };
+const INFERENCE_LABELS: Record<string, string> = { optimized: 'Optimized', 'not-optimized': 'Not optimized' };
 
 const TABS: { key: Tab; label: string; soon?: boolean }[] = [
 	{ key: 'full', label: 'Full-Dataset' },
@@ -49,6 +53,8 @@ interface CardSpec {
 	scope: string;
 	version: string | null;
 	status: string | null;
+	variant: Variant;
+	optimized: boolean;
 	title: string;
 	summary: string;
 	description: string;
@@ -107,7 +113,10 @@ function TaskCard({ card }: { card: CardSpec }) {
 				<span className={styles.taskTag} data-tone={TONES[card.task]}>
 					{card.badge}
 				</span>
-				<span className={styles.methodTag}>Zero-shot</span>
+				<span className={styles.methodTag} data-variant={card.variant}>
+					{VARIANT_LABELS[card.variant]}
+				</span>
+				{card.optimized && <span className={styles.optimizedTag}>Optimized</span>}
 				<span className={styles.scopeTag}>{card.scope}</span>
 			</div>
 			<h3 className={styles.cardTitle}>
@@ -144,30 +153,37 @@ function leaderLine(data: BenchmarkResults, column: string, label: string): stri
 function useFullDatasetCards(): { cards: CardSpec[]; loading: boolean } {
 	const { data: records, loading } = useGlobalPerformance();
 	const cards = useMemo(() => {
-		const byTask = new Map<string, { models: Set<string>; datasets: Set<string> }>();
+		const defs: Record<string, { task: string; title: string; summary: string; noun: string }> = {
+			image_classification: { task: 'classification', title: 'Image Classification',
+				summary: 'Every image of each AgML classification dataset.', noun: 'classification' },
+			object_detection: { task: 'detection', title: 'Object Detection',
+				summary: 'Every image of each AgML detection dataset.', noun: 'object detection' },
+		};
+		const groups = new Map<string, { key: string; variant: Variant; optimized: boolean; models: Set<string>; datasets: Set<string> }>();
 		for (const r of records) {
-			const t = r.machine_learning_task ?? 'other';
-			const v = byTask.get(t) ?? { models: new Set(), datasets: new Set() };
-			v.models.add(r.model);
-			v.datasets.add(r.dataset);
-			byTask.set(t, v);
+			const key = r.machine_learning_task ?? '';
+			if (!defs[key]) continue;
+			const variant: Variant = r.variant === 'fine-tuned' ? 'fine-tuned' : 'zero-shot';
+			const id = `${key}|${variant}|${r.optimized}`;
+			const g = groups.get(id) ?? { key, variant, optimized: r.optimized, models: new Set(), datasets: new Set() };
+			g.models.add(r.model);
+			g.datasets.add(r.dataset);
+			groups.set(id, g);
 		}
-		const defs = [
-			{ key: 'image_classification', task: 'classification', title: 'Image Classification',
-			  summary: 'Every image of each AgML classification dataset.',
-			  text: 'Compare zero-shot image classification models evaluated across entire AgML classification datasets.' },
-			{ key: 'object_detection', task: 'detection', title: 'Object Detection',
-			  summary: 'Every image of each AgML detection dataset.',
-			  text: 'Compare zero-shot object detection models evaluated across entire AgML detection datasets.' },
-		];
-		return defs.map((d) => {
-			const v = byTask.get(d.key);
-			return {
-				id: `full-${d.task}`, task: d.task, badge: d.title, scope: 'Full datasets', version: null, status: null,
-				title: d.title, summary: d.summary, description: d.text,
-				stats: `${v?.models.size ?? 0} models · ${v?.datasets.size ?? 0} datasets`, to: `/leaderboard?task=${d.key}`,
-			};
-		});
+		const order = Object.keys(defs);
+		return [...groups.values()]
+			.sort((x, y) => order.indexOf(x.key) - order.indexOf(y.key) || x.variant.localeCompare(y.variant) || Number(x.optimized) - Number(y.optimized))
+			.map((g) => {
+				const d = defs[g.key];
+				const how = `${g.variant === 'fine-tuned' ? 'fine-tuned' : 'zero-shot'}${g.optimized ? ', inference-optimized' : ''}`;
+				const params = new URLSearchParams({ task: g.key, variant: g.variant, optimized: g.optimized ? 'yes' : 'no' });
+				return {
+					id: `full-${g.key}-${g.variant}-${g.optimized}`, task: d.task, badge: d.title, scope: 'Full datasets',
+					version: null, status: null, variant: g.variant, optimized: g.optimized, title: d.title, summary: d.summary,
+					description: `Compare ${how} ${d.noun} models evaluated across entire AgML ${d.noun} datasets.`,
+					stats: `${g.models.size} models · ${g.datasets.size} datasets`, to: `/leaderboard?${params}`,
+				};
+			});
 	}, [records]);
 	return { cards, loading };
 }
@@ -182,7 +198,7 @@ function subsampledCards(versions: BenchmarkVersionInfo[], results: Record<strin
 			const lead = board.columns[board.key === 'classification' ? 2 : 0];
 			out.push({
 				id: `${v.name}-${board.key}`, task: board.key, badge: board.label, scope: v.name, version: v.name,
-				status: v.status, title: board.label, summary: board.summary, description: board.description,
+				status: v.status, variant: 'zero-shot', optimized: false, title: board.label, summary: board.summary, description: board.description,
 				leader: leaderLine(data, lead, board.key === 'classification' ? 'open-ended' : board.badge),
 				stats: `${nModels} models · ${board.datasetCount(data.benchmark)} datasets · ${formatCount(itemsFor(data.benchmark, board))} ${board.key === 'vqa' ? 'questions' : 'images'}`,
 				to: `/benchmarks/subsampled?version=${encodeURIComponent(v.name)}&task=${board.key}`,
@@ -222,6 +238,8 @@ export default function BenchmarksPage() {
 	const q = useDeferredValue(search.trim().toLowerCase());
 	const [tasks, setTasks] = useState<string[]>([]);
 	const [pickedVersions, setPickedVersions] = useState<string[]>([]);
+	const [variants, setVariants] = useState<string[]>([]);
+	const [inference, setInference] = useState<string[]>([]);
 	const toggle = (setter: (u: (c: string[]) => string[]) => void, v: string) =>
 		setter((c) => (c.includes(v) ? c.filter((x) => x !== v) : [...c, v]));
 
@@ -230,14 +248,18 @@ export default function BenchmarksPage() {
 		(c) =>
 			(!tasks.length || tasks.includes(c.task)) &&
 			(!pickedVersions.length || (c.version && pickedVersions.includes(c.version))) &&
+			(!variants.length || variants.includes(c.variant)) &&
+			(!inference.length || inference.includes(c.optimized ? 'optimized' : 'not-optimized')) &&
 			(!q || `${c.title} ${c.summary} ${c.scope}`.toLowerCase().includes(q)),
 	);
 	const taskOptions = Object.keys(TASK_LABELS).filter((t) => all.some((c) => c.task === t));
 	const versionOptions = [...new Set(all.map((c) => c.version).filter((v): v is string => !!v))];
-	const hasFilters = tasks.length + pickedVersions.length > 0 || search !== '';
+	const hasFilters = tasks.length + pickedVersions.length + variants.length + inference.length > 0 || search !== '';
 	const clear = () => {
 		setTasks([]);
 		setPickedVersions([]);
+		setVariants([]);
+		setInference([]);
 		setSearch('');
 	};
 	const shownVersions = versions.filter((v) => cards.some((c) => c.version === v.name));
@@ -279,6 +301,20 @@ export default function BenchmarksPage() {
 							options={versionOptions}
 							selected={pickedVersions}
 							onToggle={(v) => toggle(setPickedVersions, v)}
+						/>
+						<CheckboxFilterGroup
+							label="Training"
+							options={Object.keys(VARIANT_LABELS)}
+							selected={variants}
+							onToggle={(v) => toggle(setVariants, v)}
+							formatOption={(v) => `${VARIANT_LABELS[v as Variant]} (${all.filter((c) => c.variant === v).length})`}
+						/>
+						<CheckboxFilterGroup
+							label="Inference"
+							options={Object.keys(INFERENCE_LABELS)}
+							selected={inference}
+							onToggle={(v) => toggle(setInference, v)}
+							formatOption={(v) => `${INFERENCE_LABELS[v]} (${all.filter((c) => c.optimized === (v === 'optimized')).length})`}
 						/>
 					</aside>
 					<section className={lb.results}>

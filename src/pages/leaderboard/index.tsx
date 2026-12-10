@@ -76,15 +76,18 @@ export default function GlobalLeaderboardPage() {
   const { data: records, loading, error } = useGlobalPerformance();
   const { data: datasets } = useDatasets();
   // Opened from a task card on /benchmarks (?task=image_classification): the task is fixed, so its filter is hidden.
-  const fixedTask = new URLSearchParams(useLocation().search).get('task');
+  const query = new URLSearchParams(useLocation().search);
+  const fixedTask = query.get('task');
+  const fixedTuned = ({ 'zero-shot': 'not-tuned', 'fine-tuned': 'tuned' } as const)[query.get('variant') ?? ''] ?? null;
+  const fixedOptimized = ({ yes: 'optimized', no: 'not-optimized' } as const)[query.get('optimized') ?? ''] ?? null;
 
   const [search, setSearch] = useState('');
   const searchDeferred = useDeferredValue(search);
   const [cropTypes, setCropTypes] = useState<string[]>([]);
   const [mlTasks, setMlTasks] = useState<string[]>(fixedTask ? [fixedTask] : []);
   const [agTasks, setAgTasks] = useState<string[]>([]);
-  const [tuned, setTuned] = useState<('tuned' | 'not-tuned')[]>([]);
-  const [optimizedValues, setOptimizedValues] = useState<('optimized' | 'not-optimized')[]>([]);
+  const [tuned, setTuned] = useState<('tuned' | 'not-tuned')[]>(fixedTuned ? [fixedTuned] : []);
+  const [optimizedValues, setOptimizedValues] = useState<('optimized' | 'not-optimized')[]>(fixedOptimized ? [fixedOptimized] : []);
   const [platforms, setPlatforms] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<SortField>('f1');
   const [breakdownMetric, setBreakdownMetric] = useState<SortField>('f1');
@@ -139,15 +142,15 @@ export default function GlobalLeaderboardPage() {
     cropTypes.length > 0 ||
     (!fixedTask && mlTasks.length > 0) ||
     agTasks.length > 0 ||
-    tuned.length > 0 ||
-    optimizedValues.length > 0 ||
+    (!fixedTuned && tuned.length > 0) ||
+    (!fixedOptimized && optimizedValues.length > 0) ||
     platforms.length > 0;
   const clearFilters = () => {
     setCropTypes([]);
     setMlTasks(fixedTask ? [fixedTask] : []);
     setAgTasks([]);
-    setTuned([]);
-    setOptimizedValues([]);
+    setTuned(fixedTuned ? [fixedTuned] : []);
+    setOptimizedValues(fixedOptimized ? [fixedOptimized] : []);
     setPlatforms([]);
   };
 
@@ -335,20 +338,20 @@ export default function GlobalLeaderboardPage() {
             <div className={styles.filterGroup}>
               <MultiSelectDropdown label="Crop" options={cropTypeOptions} selected={cropTypes} onToggle={(value) => toggleValue(setCropTypes, value)} formatOption={toDisplayLabel} />
             </div>
-            <CheckboxFilterGroup
+            {!fixedTuned && <CheckboxFilterGroup
               label="Tuned"
               options={['tuned', 'not-tuned']}
               selected={tuned}
               onToggle={(value) => toggleValue(setTuned, value as 'tuned' | 'not-tuned')}
               formatOption={(value) => (value === 'tuned' ? 'Tuned' : 'Not tuned')}
-            />
-            <CheckboxFilterGroup
+            />}
+            {!fixedOptimized && <CheckboxFilterGroup
               label="Optimized"
               options={['optimized', 'not-optimized']}
               selected={optimizedValues}
               onToggle={(value) => toggleValue(setOptimizedValues, value as 'optimized' | 'not-optimized')}
               formatOption={(value) => (value === 'optimized' ? 'Optimized' : 'Not optimized')}
-            />
+            />}
             <CheckboxFilterGroup label="Platform" options={platformOptions} selected={platforms} onToggle={(value) => toggleValue(setPlatforms, value)} formatOption={toDisplayLabel} />
           </aside>
 
@@ -359,7 +362,12 @@ export default function GlobalLeaderboardPage() {
                   ← All benchmarks
                 </Link>
                 <div className={styles.taskTags}>
-                  <span className={styles.zeroShotTag}>Zero-shot</span>
+                  {fixedTuned && (
+                    <span className={styles.zeroShotTag} data-variant={fixedTuned}>
+                      {fixedTuned === 'tuned' ? 'Fine-tuned' : 'Zero-shot'}
+                    </span>
+                  )}
+                  {fixedOptimized === 'optimized' && <span className={styles.optimizedTag}>Optimized</span>}
                   <span className={styles.fullTag}>Full datasets</span>
                 </div>
                 <h1 className={styles.taskTitle}>{fixedTask.includes('classif') ? 'Image Classification' : 'Object Detection'}</h1>
