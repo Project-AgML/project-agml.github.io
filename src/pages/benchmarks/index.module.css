@@ -120,11 +120,64 @@
 }
 
 .card:hover {
-	color: var(--agml-text);
-	text-decoration: none;
 	border-color: var(--ifm-color-primary);
 	box-shadow: var(--agml-shadow);
-	transform: translateY(-1px);
+}
+
+.cardTitleLink,
+.cardTitleLink:hover {
+	color: var(--agml-text);
+	text-decoration: none;
+}
+
+.cardTitleLink:hover {
+	color: var(--ifm-color-primary);
+}
+
+.detailsToggle {
+	align-self: flex-start;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	padding: 0;
+	border: none;
+	background: none;
+	font-family: var(--ifm-code-font-family);
+	font-size: 0.76rem;
+	font-weight: 600;
+	color: var(--agml-muted);
+	cursor: pointer;
+}
+
+.detailsToggle:hover {
+	color: var(--agml-text);
+}
+
+.chevron,
+.chevronOpen {
+	display: inline-block;
+	transition: transform 0.15s;
+}
+
+.chevronOpen {
+	transform: rotate(180deg);
+}
+
+.details {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 0.75rem 0.9rem;
+	border-radius: 8px;
+	background: var(--agml-surface);
+	border: 1px solid var(--agml-border);
+	font-size: 0.86rem;
+	line-height: 1.5;
+	color: var(--agml-muted);
+}
+
+.details p {
+	margin: 0;
 }
 
 .cardTags {
@@ -199,8 +252,10 @@
 	color: var(--agml-muted);
 }
 
-.cardCta {
+.cardCta,
+.cardCta:hover {
 	font-weight: 600;
+	text-decoration: none;
 	color: var(--ifm-color-primary);
 	white-space: nowrap;
 }

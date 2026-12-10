@@ -93,6 +93,7 @@ export interface TaskBoard {
 	badge: string;
 	columns: string[]; // result columns shown on this board
 	datasetCount: (b: BenchmarkMeta) => number;
+	summary: string; // one line for cards
 	description: string;
 	metric: string;
 }
@@ -100,6 +101,7 @@ export interface TaskBoard {
 export const TASK_BOARDS: TaskBoard[] = [
 	{
 		key: 'classification',
+		summary: 'Multiple-choice and open-ended questions about each image.',
 		label: 'Image Classification',
 		badge: 'Classification',
 		columns: ['mcqa_across', 'mcqa_within', 'oeq'],
@@ -110,6 +112,7 @@ export const TASK_BOARDS: TaskBoard[] = [
 	},
 	{
 		key: 'detection',
+		summary: 'A box and label for every instance.',
 		label: 'Object Detection',
 		badge: 'Detection',
 		columns: ['detection'],
@@ -119,6 +122,7 @@ export const TASK_BOARDS: TaskBoard[] = [
 	},
 	{
 		key: 'segmentation',
+		summary: 'Mask regions localized as boxes.',
 		label: 'Semantic Segmentation',
 		badge: 'Segmentation',
 		columns: ['segmentation'],
@@ -128,6 +132,7 @@ export const TASK_BOARDS: TaskBoard[] = [
 	},
 	{
 		key: 'vqa',
+		summary: "Questions from AgML's own VQA datasets.",
 		label: 'Visual Question Answering',
 		badge: 'VQA',
 		columns: ['itt'],

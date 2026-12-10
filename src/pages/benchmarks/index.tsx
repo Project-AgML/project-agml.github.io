@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import { useHistory, useLocation } from '@docusaurus/router';
@@ -48,6 +48,7 @@ function TaskCard({
 	badge,
 	scope,
 	title,
+	summary,
 	description,
 	stats,
 	leader,
@@ -57,14 +58,16 @@ function TaskCard({
 	badge: string;
 	scope: string;
 	title: string;
+	summary: string;
 	description: string;
 	stats: string;
 	leader?: string | null;
 	to: string;
 	tone?: 'green' | 'teal' | 'blue' | 'pink';
 }) {
+	const [open, setOpen] = useState(false);
 	return (
-		<Link to={to} className={styles.card}>
+		<div className={styles.card}>
 			<div className={styles.cardTags}>
 				<span className={styles.taskTag} data-tone={tone}>
 					{badge}
@@ -72,14 +75,33 @@ function TaskCard({
 				<span className={styles.methodTag}>Zero-shot</span>
 				<span className={styles.scopeTag}>{scope}</span>
 			</div>
-			<h3 className={styles.cardTitle}>{title}</h3>
-			<p className={styles.cardText}>{description}</p>
-			{leader && <p className={styles.cardLeader}>{leader}</p>}
+			<h3 className={styles.cardTitle}>
+				<Link to={to} className={styles.cardTitleLink}>
+					{title}
+				</Link>
+			</h3>
+			<p className={styles.cardText}>{summary}</p>
+			<button
+				type="button"
+				className={styles.detailsToggle}
+				aria-expanded={open}
+				onClick={() => setOpen(!open)}
+			>
+				{open ? 'Hide details' : 'Details'} <span className={open ? styles.chevronOpen : styles.chevron}>▾</span>
+			</button>
+			{open && (
+				<div className={styles.details}>
+					<p>{description}</p>
+					{leader && <p className={styles.cardLeader}>{leader}</p>}
+				</div>
+			)}
 			<div className={styles.cardFoot}>
 				<span className={styles.cardStats}>{stats}</span>
-				<span className={styles.cardCta}>Open leaderboard →</span>
+				<Link to={to} className={styles.cardCta}>
+					Open leaderboard →
+				</Link>
 			</div>
-		</Link>
+		</div>
 	);
 }
 
@@ -98,8 +120,10 @@ function FullDatasetTab() {
 	}, [records]);
 	const cards = [
 		{ key: 'object_detection', badge: 'Object Detection', title: 'Object Detection', tone: 'teal' as const,
+		  summary: 'Every image of each AgML detection dataset.',
 		  text: 'Compare zero-shot object detection models evaluated across entire AgML detection datasets.' },
 		{ key: 'image_classification', badge: 'Image Classification', title: 'Image Classification', tone: 'green' as const,
+		  summary: 'Every image of each AgML classification dataset.',
 		  text: 'Compare zero-shot image classification models evaluated across entire AgML classification datasets.' },
 	];
 	if (loading) return <p className={styles.muted}>Loading…</p>;
@@ -113,6 +137,7 @@ function FullDatasetTab() {
 						badge={c.badge}
 						scope="Full datasets"
 						title={c.title}
+						summary={c.summary}
 						description={c.text}
 						stats={`${v?.models.size ?? 0} models · ${v?.datasets.size ?? 0} datasets`}
 						to="/leaderboard"
@@ -165,8 +190,9 @@ function SubsampledTab({ versions, repo }: { versions: BenchmarkVersionInfo[]; r
 						<TaskCard
 							key={board.key}
 							badge={board.label}
-							scope={`Subsampled · ${data.benchmark.name}`}
+							scope={data.benchmark.name}
 							title={board.label}
+							summary={board.summary}
 							description={board.description}
 							leader={leaderLine(data, lead, label)}
 							stats={`${nModels} models · ${board.datasetCount(data.benchmark)} datasets · ${formatCount(itemsFor(data.benchmark, board))} ${board.key === 'vqa' ? 'questions' : 'images'}`}
