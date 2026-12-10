@@ -69,6 +69,7 @@ function TaskCard({
 				<span className={styles.taskTag} data-tone={tone}>
 					{badge}
 				</span>
+				<span className={styles.methodTag}>Zero-shot</span>
 				<span className={styles.scopeTag}>{scope}</span>
 			</div>
 			<h3 className={styles.cardTitle}>{title}</h3>
@@ -96,9 +97,9 @@ function FullDatasetTab() {
 		return out;
 	}, [records]);
 	const cards = [
-		{ key: 'object_detection', badge: 'Object Detection', title: 'Zero-Shot Object Detection', tone: 'teal' as const,
+		{ key: 'object_detection', badge: 'Object Detection', title: 'Object Detection', tone: 'teal' as const,
 		  text: 'Compare zero-shot object detection models evaluated across entire AgML detection datasets.' },
-		{ key: 'image_classification', badge: 'Image Classification', title: 'Zero-Shot Image Classification', tone: 'green' as const,
+		{ key: 'image_classification', badge: 'Image Classification', title: 'Image Classification', tone: 'green' as const,
 		  text: 'Compare zero-shot image classification models evaluated across entire AgML classification datasets.' },
 	];
 	if (loading) return <p className={styles.muted}>Loading…</p>;
@@ -165,7 +166,7 @@ function SubsampledTab({ versions, repo }: { versions: BenchmarkVersionInfo[]; r
 							key={board.key}
 							badge={board.label}
 							scope={`Subsampled · ${data.benchmark.name}`}
-							title={`Zero-Shot ${board.label}`}
+							title={board.label}
 							description={board.description}
 							leader={leaderLine(data, lead, label)}
 							stats={`${nModels} models · ${board.datasetCount(data.benchmark)} datasets · ${formatCount(itemsFor(data.benchmark, board))} ${board.key === 'vqa' ? 'questions' : 'images'}`}

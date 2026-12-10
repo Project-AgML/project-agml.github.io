@@ -375,7 +375,10 @@ export default function SubsampledLeaderboardPage() {
 					</Link>
 					<header className={styles.header}>
 						<div>
-							<span className={styles.kicker}>Subsampled · zero-shot</span>
+							<div className={styles.tags}>
+								<span className={styles.tag}>Zero-shot</span>
+								<span className={styles.tagMuted}>Subsampled</span>
+							</div>
 							<h1 className={styles.title}>{board.label}</h1>
 							<p className={styles.subtitle}>{board.description}</p>
 						</div>
