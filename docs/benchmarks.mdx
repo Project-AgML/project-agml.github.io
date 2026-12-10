@@ -1,0 +1,105 @@
+---
+title: Benchmarks and agml-bench
+sidebar_position: 2
+---
+
+## Benchmarks and agml-bench
+
+The [Benchmarks](/benchmarks) page groups AgML model results by how much of each dataset a model is evaluated on.
+
+| Category | What is evaluated | Where the results come from |
+| :--- | :--- | :--- |
+| Full-dataset | Every image of each benchmarked dataset | Per-dataset run records in this repository ([Contributing leaderboard results](/docs/contributing-results)) |
+| Subsampled | A frozen, versioned sample of every eligible AgML dataset | [agml-bench](https://github.com/Project-AgML/agml-bench) |
+| Held-out (planned) | Images that are not publicly released | Not yet available |
+
+The subsampled benchmark makes it affordable to evaluate a large vision-language model (VLM) on all of AgML at once.
+It covers classification, detection, segmentation and visual question answering (VQA) with the same prompts, items
+and scoring for every model.
+
+### Benchmark versions
+
+A subsampled benchmark is a frozen bundle with a name and a content hash, for example `agml-full-v1`
+(hash `1876e21c16b413dd`). The bundle fixes which images are used (dataset, Hugging Face revision and sample ids),
+the evaluation items built from them (prompts, answer options and ground truth), and the judge model and prompt that
+score open-ended answers. Two runs on the same name and hash were scored on identical items.
+
+When the benchmark changes, for example when new AgML datasets are added, a harder subset is curated or the judge is
+replaced, it gets a new name (`agml-full-v2`, `agml-difficult-v1`, ...). A frozen version is never edited, so its
+scores stay valid. The version badge on every subsampled leaderboard shows which version the scores belong to, and
+scores are only compared within one version. The list of versions and their changes lives in the
+[agml-bench repository](https://github.com/Project-AgML/agml-bench).
+
+| Version | Datasets | Images | Items | Judge |
+| :--- | ---: | ---: | ---: | :--- |
+| `agml-full-v1` | 372 | 14,629 | 32,456 | Gemma-4-31B (FP8), prompt v4 |
+
+`agml-full-v1` keeps up to five images per class for classification, enough images for every class to appear at least
+five times for detection and segmentation, and up to 250 questions per VQA dataset, all drawn with a fixed seed.
+Every classification image is asked three ways: multiple choice with distractors from other datasets (MCQA across)
+or from the same dataset (MCQA within), and open-ended (OEQ). Scores are the mean over datasets with a 95% bootstrap
+confidence interval over datasets. The leaderboard includes two reference rows, a supervised YOLO11s model trained on
+10 labelled images per class and a random-answer baseline.
+
+### Running the benchmark
+
+```bash
+pip install agml-bench
+agml-bench bench list
+agml-bench data pull agml-full-v1 --data-dir data
+agml-bench data verify agml-full-v1 --data-dir data
+agml-bench eval run --model my-org/My-VLM --data-dir data --judge
+agml-bench eval check runs/<run_dir>
+agml-bench eval report --runs runs --html report.html
+```
+
+`data pull` downloads only the benchmark's sampled images from the AgML Hugging Face repositories, at the revisions
+the version pins. `eval run` serves a Hugging Face model locally with vLLM. Models behind an OpenAI-compatible
+endpoint and custom Python methods are supported too, see the
+[agml-bench README](https://github.com/Project-AgML/agml-bench#readme). `eval check` reports whether a run is
+complete and comparable with the published results (right version and hash, reference judge).
+
+### Custom benchmarks
+
+agml-bench can also freeze your own benchmark, for example 200 images of one dataset kept disjoint from
+`agml-full-v1`, or a subset of `agml-full-v1`'s items. The result is a bundle with its own name and hash that can be
+shared and pulled like the official versions.
+
+```yaml
+# wheat.yaml
+name: wheat-200-v1
+base: agml-full-v1
+exclude: [agml-full-v1]
+datasets:
+  wheat_head_counting: {n_images: 200, splits: [train]}
+```
+
+```bash
+agml-bench bench create wheat.yaml --data-dir data/wheat-200
+agml-bench eval run --benchmark wheat-200-v1 --data-dir data/wheat-200 --model my-org/My-VLM --judge
+```
+
+Custom benchmarks are for your own experiments. The website lists only the official versions.
+
+### Adding results to the subsampled leaderboard
+
+The leaderboard for a version is one file, `static/data/benchmarks/<version>.json`, written by agml-bench from run
+folders or from its score tables. It holds aggregate scores per task, agricultural task and dataset, never model
+outputs.
+
+```bash
+agml-bench eval export-site --runs runs/my-model --benchmark agml-full-v1 --out my-model.json \
+  --label "my-org/My-VLM=My-VLM"
+```
+
+The export refuses runs that are not on the version (different hash or items) or whose open-ended answers are not
+judged yet. Open an issue or pull request on this repository with the exported file and the output of
+`agml-bench eval check` for each run. Maintainers regenerate the version file with your entry added and list the
+version in `static/data/benchmarks/index.json`.
+
+### Contamination
+
+The full-dataset and subsampled benchmarks use public AgML images. Most AgML datasets publish only a training split,
+so most benchmark images come from their dataset's training split, and a model trained or fine-tuned on AgML data may
+have seen them. Report such training with your results. Held-out benchmarks, on images that are not publicly
+released, are planned for this reason.

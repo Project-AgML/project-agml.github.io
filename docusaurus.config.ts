@@ -75,7 +75,7 @@ const config: Config = {
           value: '<span aria-hidden="true"></span>',
         },
         {to: '/datasets', label: 'Datasets', position: 'left'},
-        {to: '/leaderboard', label: 'Leaderboard', position: 'left'},
+        {to: '/benchmarks', label: 'Benchmarks', position: 'left', activeBaseRegex: '^/(benchmarks|leaderboard)'},
         {
           type: 'html',
           position: 'left',

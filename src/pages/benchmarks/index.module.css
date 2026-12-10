@@ -1,0 +1,212 @@
+.page {
+	background: var(--agml-page-bg);
+	color: var(--agml-text);
+	min-height: calc(100vh - 60px);
+}
+
+.container {
+	max-width: 1180px;
+	margin: 0 auto;
+	padding: 3rem 1.5rem 4rem;
+}
+
+.header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+	padding-bottom: 1.4rem;
+	border-bottom: 1px solid var(--agml-border);
+}
+
+.title {
+	font-size: 2.3rem;
+	margin: 0 0 0.4rem;
+	letter-spacing: -0.02em;
+}
+
+.subtitle {
+	margin: 0;
+	max-width: 560px;
+	color: var(--agml-muted);
+	font-size: 1.05rem;
+}
+
+.tabs {
+	display: inline-flex;
+	gap: 0.25rem;
+	padding: 0.3rem;
+	border: 1px solid var(--agml-border);
+	border-radius: 12px;
+	background: var(--agml-surface);
+}
+
+.tab {
+	font-family: var(--ifm-code-font-family);
+	font-size: 0.88rem;
+	font-weight: 600;
+	color: var(--agml-muted);
+	background: transparent;
+	border: none;
+	border-radius: 9px;
+	padding: 0.6rem 1.1rem;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+}
+
+.tab:hover {
+	color: var(--agml-text);
+}
+
+.tabActive,
+.tabActive:hover {
+	background: var(--ifm-color-primary);
+	color: #fff;
+}
+
+.soon {
+	font-size: 0.6rem;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	border-radius: 999px;
+	padding: 0.05rem 0.4rem;
+	border: 1px solid currentColor;
+	opacity: 0.75;
+}
+
+.intro {
+	margin: 1.4rem 0 1.4rem;
+	color: var(--agml-muted);
+	max-width: 760px;
+}
+
+.muted {
+	color: var(--agml-muted);
+}
+
+.stack {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+.versionSummary {
+	margin: 0;
+	font-size: 0.88rem;
+	color: var(--agml-muted);
+	max-width: 900px;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+	gap: 1.25rem;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.7rem;
+	padding: 1.4rem 1.5rem;
+	border: 1px solid var(--agml-border);
+	border-radius: 14px;
+	background: var(--agml-surface-strong);
+	color: var(--agml-text);
+	text-decoration: none;
+	transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.card:hover {
+	color: var(--agml-text);
+	text-decoration: none;
+	border-color: var(--ifm-color-primary);
+	box-shadow: var(--agml-shadow);
+	transform: translateY(-1px);
+}
+
+.cardTags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+}
+
+.taskTag,
+.scopeTag {
+	font-family: var(--ifm-code-font-family);
+	font-size: 0.72rem;
+	font-weight: 600;
+	border-radius: 6px;
+	padding: 0.25rem 0.55rem;
+}
+
+.taskTag[data-tone='green'] { background: var(--agml-bm-good-soft); color: var(--agml-bm-good-text); }
+.taskTag[data-tone='teal'] { background: color-mix(in oklch, var(--agml-bm-good-soft) 50%, var(--agml-bm-blue) 15%); color: var(--agml-bm-good-text); }
+.taskTag[data-tone='blue'] { background: color-mix(in oklch, var(--agml-bm-blue) 14%, transparent); color: var(--agml-bm-blue-text); }
+.taskTag[data-tone='pink'] { background: var(--agml-bm-pink-soft); color: var(--agml-bm-pink-text); }
+
+.scopeTag {
+	background: var(--agml-surface-soft);
+	color: var(--agml-muted);
+	border: 1px solid var(--agml-border);
+	align-self: flex-start;
+}
+
+.cardTitle {
+	margin: 0.2rem 0 0;
+	font-size: 1.3rem;
+}
+
+.cardText {
+	margin: 0;
+	color: var(--agml-muted);
+	line-height: 1.55;
+	font-size: 0.95rem;
+}
+
+.cardLeader {
+	margin: 0;
+	font-family: var(--ifm-code-font-family);
+	font-size: 0.78rem;
+	color: var(--agml-text);
+}
+
+.cardFoot {
+	margin-top: auto;
+	padding-top: 0.9rem;
+	border-top: 1px solid var(--agml-border);
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.cardStats {
+	font-family: var(--ifm-code-font-family);
+	font-size: 0.8rem;
+	color: var(--agml-muted);
+}
+
+.cardCta {
+	font-weight: 600;
+	color: var(--ifm-color-primary);
+	white-space: nowrap;
+}
+
+.placeholder {
+	display: flex;
+	flex-direction: column;
+	gap: 0.8rem;
+	max-width: 760px;
+	padding: 1.6rem 1.6rem;
+	border: 1px dashed var(--agml-border-strong);
+	border-radius: 14px;
+	background: var(--agml-surface);
+}
+
+@media (max-width: 720px) {
+	.title { font-size: 1.8rem; }
+	.tabs { width: 100%; overflow-x: auto; }
+}
