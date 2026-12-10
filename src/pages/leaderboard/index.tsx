@@ -1,5 +1,7 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import Layout from '@theme/Layout';
+import Link from '@docusaurus/Link';
+import { useLocation } from '@docusaurus/router';
 import {
   computeModelComparisonDetail,
   computeModelComparisons,
@@ -73,11 +75,13 @@ function CheckboxFilterGroup({
 export default function GlobalLeaderboardPage() {
   const { data: records, loading, error } = useGlobalPerformance();
   const { data: datasets } = useDatasets();
+  // Opened from a task card on /benchmarks (?task=image_classification): the task is fixed, so its filter is hidden.
+  const fixedTask = new URLSearchParams(useLocation().search).get('task');
 
   const [search, setSearch] = useState('');
   const searchDeferred = useDeferredValue(search);
   const [cropTypes, setCropTypes] = useState<string[]>([]);
-  const [mlTasks, setMlTasks] = useState<string[]>([]);
+  const [mlTasks, setMlTasks] = useState<string[]>(fixedTask ? [fixedTask] : []);
   const [agTasks, setAgTasks] = useState<string[]>([]);
   const [tuned, setTuned] = useState<('tuned' | 'not-tuned')[]>([]);
   const [optimizedValues, setOptimizedValues] = useState<('optimized' | 'not-optimized')[]>([]);
@@ -133,14 +137,14 @@ export default function GlobalLeaderboardPage() {
 
   const hasActiveFilters =
     cropTypes.length > 0 ||
-    mlTasks.length > 0 ||
+    (!fixedTask && mlTasks.length > 0) ||
     agTasks.length > 0 ||
     tuned.length > 0 ||
     optimizedValues.length > 0 ||
     platforms.length > 0;
   const clearFilters = () => {
     setCropTypes([]);
-    setMlTasks([]);
+    setMlTasks(fixedTask ? [fixedTask] : []);
     setAgTasks([]);
     setTuned([]);
     setOptimizedValues([]);
@@ -324,7 +328,7 @@ export default function GlobalLeaderboardPage() {
 
         <div className={styles.body}>
           <aside className={styles.sidebar}>
-            <CheckboxFilterGroup label="CV Task" options={mlTaskOptions} selected={mlTasks} onToggle={(value) => toggleValue(setMlTasks, value)} formatOption={shortTaskLabel} />
+            {!fixedTask && <CheckboxFilterGroup label="CV Task" options={mlTaskOptions} selected={mlTasks} onToggle={(value) => toggleValue(setMlTasks, value)} formatOption={shortTaskLabel} />}
             <div className={styles.filterGroup}>
               <MultiSelectDropdown label="Agricultural Task" options={agTaskOptions} selected={agTasks} onToggle={(value) => toggleValue(setAgTasks, value)} formatOption={toDisplayLabel} />
             </div>
@@ -349,6 +353,18 @@ export default function GlobalLeaderboardPage() {
           </aside>
 
           <section className={styles.results}>
+            {fixedTask && (
+              <header className={styles.taskHeader}>
+                <Link to="/benchmarks?tab=full" className={styles.backLink}>
+                  ← All benchmarks
+                </Link>
+                <div className={styles.taskTags}>
+                  <span className={styles.zeroShotTag}>Zero-shot</span>
+                  <span className={styles.fullTag}>Full datasets</span>
+                </div>
+                <h1 className={styles.taskTitle}>{fixedTask.includes('classif') ? 'Image Classification' : 'Object Detection'}</h1>
+              </header>
+            )}
             {loading && <p className={styles.status}>Loading leaderboard…</p>}
             {error && <p className={styles.status}>Error: {error.message}</p>}
             {!loading && !error && (

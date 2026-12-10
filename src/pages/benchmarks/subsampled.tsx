@@ -14,6 +14,7 @@ import {
 } from '../../lib/agmlBench';
 import type { BenchEntry, BenchmarkResults, Cell, TaskBoard } from '../../lib/agmlBench';
 import { BenchmarkVersionBadge } from '../../components/BenchmarkVersionBadge';
+import lb from '../leaderboard/index.module.css';
 import styles from './subsampled.module.css';
 
 const PAGE = 25;
@@ -41,10 +42,78 @@ function useParams() {
 	return { params, set };
 }
 
+function RadioGroup({
+	label,
+	options,
+	value,
+	onChange,
+}: {
+	label: string;
+	options: { value: string; label: string; meta?: string }[];
+	value: string;
+	onChange: (v: string) => void;
+}) {
+	return (
+		<div className={lb.filterGroup}>
+			<p className={lb.filterGroupLabel}>{label}</p>
+			<div className={lb.filterGroupOptions}>
+				{options.map((o) => (
+					<label key={o.value} className={lb.checkboxRow}>
+						<input
+							type="radio"
+							className={`${lb.checkbox} ${styles.radio}`}
+							checked={value === o.value}
+							onChange={() => onChange(o.value)}
+						/>
+						<span>{o.label}</span>
+						{o.meta && <span className={styles.optionMeta}>{o.meta}</span>}
+					</label>
+				))}
+			</div>
+		</div>
+	);
+}
+
+function CheckboxGroup({
+	label,
+	options,
+	selected,
+	onToggle,
+}: {
+	label: string;
+	options: { value: string; label: string }[];
+	selected: string[];
+	onToggle: (v: string) => void;
+}) {
+	return (
+		<div className={lb.filterGroup}>
+			<p className={lb.filterGroupLabel}>{label}</p>
+			<div className={lb.filterGroupOptions}>
+				{options.map((o) => (
+					<label key={o.value} className={lb.checkboxRow}>
+						<input type="checkbox" className={lb.checkbox} checked={selected.includes(o.value)} onChange={() => onToggle(o.value)} />
+						<span>{o.label}</span>
+					</label>
+				))}
+			</div>
+		</div>
+	);
+}
+
+function SectionHeader({ title, right }: { title: string; right?: React.ReactNode }) {
+	return (
+		<div className={lb.matrixHeader}>
+			<p className={lb.filterGroupLabel}>{title}</p>
+			{right}
+		</div>
+	);
+}
+
 /* Horizontal bars, one per entry: mean over datasets with a 95% bootstrap CI whisker. Single hue for models,
-   neutral for reference rows (YOLO, chance), so color never carries identity; every value is also in the table. */
-function ScoreChart({ data, column, board }: { data: BenchmarkResults; column: string; board: TaskBoard }) {
-	const { models, references } = rankEntries(data.entries, column);
+   neutral hatching for reference rows (YOLO, chance), so color never carries identity; every value is also in the
+   table below. */
+function ScoreChart({ entries, column, board }: { entries: BenchEntry[]; column: string; board: TaskBoard }) {
+	const { models, references } = rankEntries(entries, column);
 	const [hover, setHover] = useState<{ e: BenchEntry; c: Cell; y: number } | null>(null);
 	const chance = references.find((e) => e.kind === 'chance')?.cells[column]?.mean ?? null;
 	const row = (e: BenchEntry, i: number, ref: boolean) => {
@@ -74,10 +143,12 @@ function ScoreChart({ data, column, board }: { data: BenchmarkResults; column: s
 	};
 	return (
 		<figure className={styles.chart}>
-			<figcaption className={styles.chartTitle}>
-				{board.metric}, {COLUMN_LABELS[column]}: mean over {models[0]?.cells[column]?.datasets ?? 0} datasets with
-				95% bootstrap CI
-			</figcaption>
+			<div className={lb.selectorHeader}>
+				<p className={lb.filterGroupLabel}>
+					{board.metric} · {COLUMN_LABELS[column]}
+				</p>
+				<span className={lb.resultCount}>mean over datasets, 95% bootstrap CI</span>
+			</div>
 			<div className={styles.bars} onMouseLeave={() => setHover(null)}>
 				{models.map((e, i) => row(e, i, false))}
 				{references.length > 0 && <div className={styles.refDivider}>Reference rows</div>}
@@ -106,31 +177,31 @@ function ScoreChart({ data, column, board }: { data: BenchmarkResults; column: s
 						{hover.e.model_id && <code>{hover.e.model_id}</code>}
 					</div>
 				)}
+				{chance != null && (
+					<p className={styles.chartNote}>
+						<span className={styles.chanceSwatch} /> chance ({fmt(chance)}%). Hover a bar for its interval and
+						replicates.
+					</p>
+				)}
 			</div>
-			{chance != null && (
-				<p className={styles.chartNote}>
-					<span className={styles.chanceSwatch} /> chance ({fmt(chance)}%). Hover a bar for its interval and
-					replicates.
-				</p>
-			)}
 		</figure>
 	);
 }
 
-function ScoreTable({ data, board, sortColumn }: { data: BenchmarkResults; board: TaskBoard; sortColumn: string }) {
-	const { models, references } = rankEntries(data.entries, sortColumn);
+function ScoreTable({ entries, board, sortColumn }: { entries: BenchEntry[]; board: TaskBoard; sortColumn: string }) {
+	const { models, references } = rankEntries(entries, sortColumn);
 	const best = Object.fromEntries(
 		board.columns.map((c) => [c, Math.max(...models.map((e) => e.cells[c]?.mean ?? -Infinity))]),
 	);
 	const line = (e: BenchEntry, ref: boolean) => (
 		<tr key={e.label} className={ref ? styles.refTr : undefined}>
 			<td className={styles.nameCell}>
-				{entryName(e)}
+				<span className={styles.modelName}>{entryName(e)}</span>
 				{e.model_id && <span className={styles.modelId}>{e.model_id}</span>}
 			</td>
 			{board.columns.map((c) => {
 				const cell = e.cells[c];
-				const isBest = !ref && cell?.mean != null && cell.mean === best[c];
+				const isBest = !ref && models.length > 1 && cell?.mean != null && cell.mean === best[c];
 				return (
 					<td key={c} className={styles.num}>
 						<span className={isBest ? styles.best : undefined}>{fmt(cell?.mean)}</span>
@@ -146,7 +217,7 @@ function ScoreTable({ data, board, sortColumn }: { data: BenchmarkResults; board
 		</tr>
 	);
 	return (
-		<div className={styles.tableWrap}>
+		<div className={lb.tableWrap}>
 			<table className={styles.table}>
 				<thead>
 					<tr>
@@ -170,19 +241,17 @@ function ScoreTable({ data, board, sortColumn }: { data: BenchmarkResults; board
 	);
 }
 
-function AgTaskTable({ data, column }: { data: BenchmarkResults; column: string }) {
-	const { models, references } = rankEntries(data.entries, column);
-	const rows = [...models, ...references];
-	const best = Object.fromEntries(
-		data.ag_tasks.map((a) => [a.key, Math.max(...models.map((e) => e.ag[`${column}|${a.key}`] ?? -Infinity))]),
-	);
+function AgTaskTable({ data, entries, column, agTasks }: { data: BenchmarkResults; entries: BenchEntry[]; column: string; agTasks: string[] }) {
+	const { models, references } = rankEntries(entries, column);
+	const cols = data.ag_tasks.filter((a) => !agTasks.length || agTasks.includes(a.key));
+	const best = Object.fromEntries(cols.map((a) => [a.key, Math.max(...models.map((e) => e.ag[`${column}|${a.key}`] ?? -Infinity))]));
 	return (
-		<div className={styles.tableWrap}>
+		<div className={lb.tableWrap}>
 			<table className={styles.table}>
 				<thead>
 					<tr>
 						<th>Model</th>
-						{data.ag_tasks.map((a) => (
+						{cols.map((a) => (
 							<th key={a.key} className={styles.num}>
 								{a.label}
 							</th>
@@ -190,16 +259,17 @@ function AgTaskTable({ data, column }: { data: BenchmarkResults; column: string 
 					</tr>
 				</thead>
 				<tbody>
-					{rows.map((e) => (
+					{[...models, ...references].map((e) => (
 						<tr key={e.label} className={e.kind !== 'model' ? styles.refTr : undefined}>
-							<td className={styles.nameCell}>{entryName(e)}</td>
-							{data.ag_tasks.map((a) => {
+							<td className={styles.nameCell}>
+								<span className={styles.modelName}>{entryName(e)}</span>
+							</td>
+							{cols.map((a) => {
 								const v = e.ag[`${column}|${a.key}`];
+								const isBest = e.kind === 'model' && models.length > 1 && v != null && v === best[a.key];
 								return (
 									<td key={a.key} className={styles.num}>
-										<span className={e.kind === 'model' && v != null && v === best[a.key] ? styles.best : undefined}>
-											{fmt(v)}
-										</span>
+										<span className={isBest ? styles.best : undefined}>{fmt(v)}</span>
 									</td>
 								);
 							})}
@@ -211,14 +281,13 @@ function AgTaskTable({ data, column }: { data: BenchmarkResults; column: string 
 	);
 }
 
-function DatasetTable({ data, column }: { data: BenchmarkResults; column: string }) {
+function DatasetTable({ data, entries, column, agTasks }: { data: BenchmarkResults; entries: BenchEntry[]; column: string; agTasks: string[] }) {
 	const [query, setQuery] = useState('');
 	const q = useDeferredValue(query.trim().toLowerCase());
-	const [agTask, setAgTask] = useState('');
-	const [sortBy, setSortBy] = useState<number | null>(null); // entry index, null = dataset name
+	const [sortBy, setSortBy] = useState<number | null>(null); // index into data.entries; null = dataset name
 	const [page, setPage] = useState(0);
-	const order = data.entries
-		.map((e, i) => ({ e, i }))
+	const order = entries
+		.map((e) => ({ e, i: data.entries.indexOf(e) }))
 		.filter(({ e }) => e.cells[column]?.mean != null)
 		.sort((a, b) => {
 			const k = { model: 0, yolo: 1, chance: 2 } as const;
@@ -227,65 +296,47 @@ function DatasetTable({ data, column }: { data: BenchmarkResults; column: string
 	const rows = useMemo(() => {
 		let r = data.datasets.filter((d) => d.column === column);
 		if (q) r = r.filter((d) => d.dataset.toLowerCase().includes(q));
-		if (agTask) r = r.filter((d) => d.ag_task === agTask);
+		if (agTasks.length) r = r.filter((d) => d.ag_task && agTasks.includes(d.ag_task));
 		if (sortBy != null) r = [...r].sort((a, b) => (b.scores[sortBy] ?? -1) - (a.scores[sortBy] ?? -1));
 		return r;
-	}, [data, column, q, agTask, sortBy]);
+	}, [data, column, q, agTasks, sortBy]);
 	const pages = Math.max(1, Math.ceil(rows.length / PAGE));
 	const shown = rows.slice(page * PAGE, page * PAGE + PAGE);
-	const isCls = ['mcqa_across', 'mcqa_within', 'oeq'].includes(column);
 	return (
 		<div className={styles.stack}>
 			<div className={styles.filters}>
 				<input
-					className={styles.search}
-					placeholder="Search datasets…"
+					type="search"
+					className={lb.searchInput}
+					placeholder="search datasets..."
 					value={query}
 					onChange={(e) => {
 						setQuery(e.target.value);
 						setPage(0);
 					}}
 				/>
-				{isCls && (
-					<select
-						className={styles.selectInput}
-						value={agTask}
-						onChange={(e) => {
-							setAgTask(e.target.value);
-							setPage(0);
-						}}
-					>
-						<option value="">All agricultural tasks</option>
-						{data.ag_tasks.map((a) => (
-							<option key={a.key} value={a.key}>
-								{a.label}
-							</option>
-						))}
-					</select>
-				)}
-				<span className={styles.count}>
+				<span className={lb.resultCount}>
 					{rows.length} datasets{sortBy != null ? ` · sorted by ${data.entries[sortBy].label}` : ''}
 				</span>
 			</div>
-			<div className={styles.tableWrap}>
+			<div className={lb.tableWrap}>
 				<table className={`${styles.table} ${styles.dense}`}>
 					<thead>
 						<tr>
 							<th>
-								<button type="button" className={styles.sortButton} onClick={() => setSortBy(null)}>
-									Dataset{sortBy == null ? ' ↓' : ''}
+								<button type="button" className={`${lb.sortHeader} ${sortBy == null ? lb.sortHeaderActive : ''}`} onClick={() => setSortBy(null)}>
+									Dataset
 								</button>
 							</th>
 							{order.map(({ e, i }) => (
 								<th key={e.label} className={styles.num}>
 									<button
 										type="button"
-										className={styles.sortButton}
+										className={`${lb.sortHeader} ${styles.sortRight} ${sortBy === i ? lb.sortHeaderActive : ''}`}
 										onClick={() => setSortBy(i)}
 										title={`Sort by ${e.label}`}
 									>
 										{e.label}
-										{sortBy === i ? ' ↓' : ''}
 									</button>
 								</th>
 							))}
@@ -293,8 +344,7 @@ function DatasetTable({ data, column }: { data: BenchmarkResults; column: string
 					</thead>
 					<tbody>
 						{shown.map((d) => {
-							const modelScores = order.filter(({ e }) => e.kind === 'model').map(({ i }) => d.scores[i] ?? -1);
-							const top = Math.max(...modelScores);
+							const top = Math.max(...order.filter(({ e }) => e.kind === 'model').map(({ i }) => d.scores[i] ?? -1));
 							return (
 								<tr key={d.dataset}>
 									<td className={styles.nameCell}>
@@ -315,15 +365,15 @@ function DatasetTable({ data, column }: { data: BenchmarkResults; column: string
 				</table>
 			</div>
 			{pages > 1 && (
-				<div className={styles.pager}>
-					<button type="button" disabled={page === 0} onClick={() => setPage(page - 1)}>
-						← Previous
+				<div className={lb.pagination}>
+					<button type="button" className={lb.paginationButton} disabled={page === 0} onClick={() => setPage(page - 1)}>
+						Previous
 					</button>
-					<span>
+					<span className={lb.paginationStatus}>
 						Page {page + 1} of {pages}
 					</span>
-					<button type="button" disabled={page >= pages - 1} onClick={() => setPage(page + 1)}>
-						Next →
+					<button type="button" className={lb.paginationButton} disabled={page >= pages - 1} onClick={() => setPage(page + 1)}>
+						Next
 					</button>
 				</div>
 			)}
@@ -333,7 +383,6 @@ function DatasetTable({ data, column }: { data: BenchmarkResults; column: string
 
 function Footnotes({ data }: { data: BenchmarkResults }) {
 	const judge = data.benchmark.judge.model.split('/').pop();
-	const refs = data.entries.filter((e) => e.note);
 	return (
 		<section className={styles.footnotes}>
 			<p>
@@ -342,15 +391,16 @@ function Footnotes({ data }: { data: BenchmarkResults }) {
 				by {judge} with a fixed prompt (sha {data.benchmark.judge.prompt_sha}); † marks a model that is also the
 				judge, so its open-ended scores are self-judged.
 			</p>
-			{refs.map((e) => (
-				<p key={e.label}>
-					<strong>{e.label}.</strong> {e.note}
-				</p>
-			))}
+			{data.entries
+				.filter((e) => e.note)
+				.map((e) => (
+					<p key={e.label}>
+						<strong>{e.label}.</strong> {e.note}
+					</p>
+				))}
 			<p>
 				Generated {data.generated.slice(0, 10)} with agml-bench {data.agml_bench_version ?? ''}. Reproduce or add a
-				model: <Link to="/docs/benchmarks">Benchmarks guide</Link> ·{' '}
-				<Link href={data.benchmark.repo}>agml-bench</Link>.
+				model: <Link to="/docs/benchmarks">Benchmarks guide</Link> · <Link href={data.benchmark.repo}>agml-bench</Link>.
 			</p>
 		</section>
 	);
@@ -359,91 +409,156 @@ function Footnotes({ data }: { data: BenchmarkResults }) {
 export default function SubsampledLeaderboardPage() {
 	const { params, set } = useParams();
 	const { data: index } = useBenchmarkIndex();
-	const versions = index?.versions ?? [];
-	const subsampled = versions.filter((v) => v.kind === 'subsampled' && v.status !== 'planned');
-	const version = subsampled.find((v) => v.name === params.get('version')) ?? subsampled.find((v) => v.status === 'current');
+	const versions = (index?.versions ?? []).filter((v) => v.kind === 'subsampled' && v.status !== 'planned');
+	const version = versions.find((v) => v.name === params.get('version')) ?? versions.find((v) => v.status === 'current');
 	const { data, loading, error } = useBenchmarkResults(version?.file ?? null);
 	const board = boardFor(params.get('task'));
 	const column = board.columns.includes(params.get('format') ?? '') ? params.get('format')! : board.columns[0];
 
+	const [search, setSearch] = useState('');
+	const q = search.trim().toLowerCase();
+	const [selected, setSelected] = useState<string[]>([]);
+	const [agTasks, setAgTasks] = useState<string[]>([]);
+	const [showRefs, setShowRefs] = useState(true);
+	const toggle = (setter: (u: (c: string[]) => string[]) => void, v: string) =>
+		setter((c) => (c.includes(v) ? c.filter((x) => x !== v) : [...c, v]));
+
+	const models = data ? rankEntries(data.entries, column).models : [];
+	const listed = models.filter((e) => !q || `${e.label} ${e.model_id ?? ''}`.toLowerCase().includes(q));
+	const shown = data
+		? data.entries.filter((e) => (e.kind === 'model' ? !selected.length || selected.includes(e.label) : showRefs))
+		: [];
+	const hasFilters = selected.length > 0 || agTasks.length > 0 || !showRefs || search !== '';
+	const clear = () => {
+		setSelected([]);
+		setAgTasks([]);
+		setShowRefs(true);
+		setSearch('');
+	};
+	const isCls = board.key === 'classification';
+
 	return (
 		<Layout title={`${board.label} · Subsampled benchmark`} description="agml-bench leaderboard on a frozen benchmark version.">
-			<main className={styles.page}>
-				<div className={styles.container}>
-					<Link to="/benchmarks?tab=subsampled" className={styles.back}>
-						← All benchmarks
-					</Link>
-					<header className={styles.header}>
-						<div>
+			<div className={lb.page}>
+				<div className={lb.toolbar}>
+					<input
+						type="search"
+						placeholder="search models..."
+						value={search}
+						onChange={(e) => setSearch(e.target.value)}
+						className={lb.searchInput}
+					/>
+					<div className={lb.toolbarRight}>
+						<span className={lb.resultCount}>
+							{selected.length ? `${selected.length} of ${models.length}` : models.length} models
+						</span>
+						{hasFilters && (
+							<button type="button" className={lb.clearButton} onClick={clear}>
+								Clear filters
+							</button>
+						)}
+					</div>
+				</div>
+				<div className={lb.body}>
+					<aside className={lb.sidebar}>
+						{isCls && (
+							<RadioGroup
+								label="Question format"
+								options={board.columns.map((c) => ({ value: c, label: COLUMN_LABELS[c] }))}
+								value={column}
+								onChange={(v) => set({ format: v })}
+							/>
+						)}
+						<div className={lb.filterGroup}>
+							<div className={styles.groupHead}>
+								<p className={lb.filterGroupLabel}>Models</p>
+								{selected.length > 0 && (
+									<button type="button" className={lb.clearButton} onClick={() => setSelected([])}>
+										Show all
+									</button>
+								)}
+							</div>
+							<div className={lb.filterGroupOptions}>
+								{listed.length === 0 ? (
+									<p className={lb.status}>No models match the search.</p>
+								) : (
+									listed.map((e) => (
+										<label key={e.label} className={lb.checkboxRow} title={e.model_id ?? e.label}>
+											<input
+												type="checkbox"
+												className={lb.checkbox}
+												checked={selected.includes(e.label)}
+												onChange={() => toggle(setSelected, e.label)}
+											/>
+											<span className={styles.optionName}>{entryName(e)}</span>
+											<span className={styles.optionMeta}>{fmt(e.cells[column]?.mean)}</span>
+										</label>
+									))
+								)}
+							</div>
+						</div>
+						{isCls && data && (
+							<CheckboxGroup
+								label="Agricultural task"
+								options={data.ag_tasks.map((a) => ({ value: a.key, label: a.label }))}
+								selected={agTasks}
+								onToggle={(v) => toggle(setAgTasks, v)}
+							/>
+						)}
+						<CheckboxGroup
+							label="Reference rows"
+							options={[{ value: 'refs', label: 'YOLO11s and chance' }]}
+							selected={showRefs ? ['refs'] : []}
+							onToggle={() => setShowRefs(!showRefs)}
+						/>
+					</aside>
+					<section className={lb.results}>
+						<Link to="/benchmarks?tab=subsampled" className={styles.back}>
+							← All benchmarks
+						</Link>
+						<header className={styles.header}>
 							<div className={styles.tags}>
 								<span className={styles.tag}>Zero-shot</span>
 								<span className={styles.tagMuted}>Subsampled</span>
 							</div>
 							<h1 className={styles.title}>{board.label}</h1>
 							<p className={styles.subtitle}>{board.description}</p>
-						</div>
-					</header>
-					<nav className={styles.pills} aria-label="Task">
-						{TASK_BOARDS.map((b) => (
-							<button
-								key={b.key}
-								type="button"
-								className={b.key === board.key ? `${styles.pill} ${styles.pillActive}` : styles.pill}
-								onClick={() => set({ task: b.key, format: null })}
-							>
-								{b.badge}
-							</button>
-						))}
-					</nav>
-					{!index || loading ? (
-						<p className={styles.muted}>Loading…</p>
-					) : error || !data ? (
-						<p className={styles.muted}>Could not load the benchmark results.</p>
-					) : (
-						<div className={styles.stack}>
-							<BenchmarkVersionBadge
-								meta={data.benchmark}
-								versions={versions}
-								selected={version?.name}
-								onSelect={(name) => set({ version: name })}
-							/>
-							<p className={styles.scope}>
-								{board.datasetCount(data.benchmark)} datasets ·{' '}
-								{formatCount(itemsFor(data.benchmark, board))} {board.key === 'vqa' ? 'questions' : 'images'}
-								{board.key === 'classification' ? ', each asked in all three formats' : ''}
-							</p>
-							{board.columns.length > 1 && (
-								<div className={styles.segmented} role="tablist" aria-label="Question format">
-									{board.columns.map((c) => (
-										<button
-											key={c}
-											type="button"
-											role="tab"
-											aria-selected={c === column}
-											className={c === column ? `${styles.seg} ${styles.segActive}` : styles.seg}
-											onClick={() => set({ format: c })}
-										>
-											{COLUMN_LABELS[c]}
-										</button>
-									))}
-								</div>
-							)}
-							<ScoreChart data={data} column={column} board={board} />
-							<h2 className={styles.h2}>Scores</h2>
-							<ScoreTable data={data} board={board} sortColumn={column} />
-							{board.key === 'classification' && (
-								<>
-									<h2 className={styles.h2}>By agricultural task · {COLUMN_LABELS[column]}</h2>
-									<AgTaskTable data={data} column={column} />
-								</>
-							)}
-							<h2 className={styles.h2}>By dataset · {COLUMN_LABELS[column]}</h2>
-							<DatasetTable key={column} data={data} column={column} />
-							<Footnotes data={data} />
-						</div>
-					)}
+						</header>
+						{!index || loading ? (
+							<p className={lb.status}>Loading…</p>
+						) : error || !data ? (
+							<p className={lb.status}>Could not load the benchmark results.</p>
+						) : (
+							<div className={styles.stack}>
+								<BenchmarkVersionBadge meta={data.benchmark} versions={index.versions} compact />
+								<p className={styles.scope}>
+									{board.datasetCount(data.benchmark)} datasets · {formatCount(itemsFor(data.benchmark, board))}{' '}
+									{board.key === 'vqa' ? 'questions' : 'images'}
+									{isCls ? ', each asked in all three formats' : ''}
+								</p>
+									<div className={styles.main}>
+										<ScoreChart entries={shown} column={column} board={board} />
+										<div className={lb.matrixSection}>
+											<SectionHeader title="Scores" right={<span className={lb.resultCount}>mean [95% CI]</span>} />
+											<ScoreTable entries={shown} board={board} sortColumn={column} />
+										</div>
+										{isCls && (
+											<div className={lb.matrixSection}>
+												<SectionHeader title={`By agricultural task · ${COLUMN_LABELS[column]}`} />
+												<AgTaskTable data={data} entries={shown} column={column} agTasks={agTasks} />
+											</div>
+										)}
+										<div className={lb.matrixSection}>
+											<SectionHeader title={`Per-dataset breakdown · ${COLUMN_LABELS[column]}`} />
+											<DatasetTable key={column} data={data} entries={shown} column={column} agTasks={agTasks} />
+										</div>
+										<Footnotes data={data} />
+									</div>
+							</div>
+						)}
+					</section>
 				</div>
-			</main>
+			</div>
 		</Layout>
 	);
 }

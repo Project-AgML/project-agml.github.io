@@ -438,6 +438,48 @@
   color: var(--agml-muted);
 }
 
+/* Task header when opened from a /benchmarks card */
+.taskHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.backLink {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.taskTags {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.zeroShotTag,
+.fullTag {
+  font-family: var(--ifm-code-font-family);
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid transparent;
+  background: var(--agml-bm-mid-soft);
+  color: var(--agml-bm-mid-text);
+}
+
+.fullTag {
+  background: var(--agml-surface-soft);
+  border-color: var(--agml-border);
+  color: var(--agml-muted);
+}
+
+.taskTitle {
+  margin: 0;
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
+}
+
 @media (max-width: 996px) {
   .compareLayout {
     flex-direction: column;

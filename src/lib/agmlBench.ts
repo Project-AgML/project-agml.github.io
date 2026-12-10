@@ -215,3 +215,42 @@ export function rankEntries(entries: BenchEntry[], column: string): { models: Be
 	const references = entries.filter((e) => e.kind !== 'model' && e.cells[column]?.mean != null);
 	return { models, references };
 }
+
+/* Results of several versions at once (the hub lists a card per version and task). */
+export function useAllBenchmarkResults(files: string[]): {
+	data: Record<string, BenchmarkResults>;
+	loading: boolean;
+} {
+	const base = useBaseUrl('/data/benchmarks/');
+	const key = files.join('|');
+	const [state, setState] = useState<{ data: Record<string, BenchmarkResults>; loading: boolean }>({
+		data: {},
+		loading: files.length > 0,
+	});
+	useEffect(() => {
+		let active = true;
+		if (!files.length) {
+			setState({ data: {}, loading: false });
+			return;
+		}
+		setState((s) => ({ ...s, loading: true }));
+		Promise.all(
+			files.map((f) =>
+				fetch(base + f)
+					.then((r) => (r.ok ? r.json() : null))
+					.catch(() => null)
+					.then((json) => [f, json] as const),
+			),
+		).then((pairs) => {
+			if (!active) return;
+			const data: Record<string, BenchmarkResults> = {};
+			for (const [f, json] of pairs) if (json) data[f] = json as BenchmarkResults;
+			setState({ data, loading: false });
+		});
+		return () => {
+			active = false;
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [base, key]);
+	return state;
+}
