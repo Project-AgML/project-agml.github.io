@@ -39,7 +39,7 @@ const TAB_INTRO: Record<Tab, string> = {
 	subsampled:
 		'Vision-language models on a frozen, versioned sample of every eligible AgML dataset, built and scored with agml-bench. Scores are comparable only within one benchmark version.',
 	sampled:
-		'A separate, in-house benchmarking setup, not agml-bench. Each dataset is scored on its own: models answer with that dataset\'s class names (zero-shot classification, F1) or draw its boxes (detection, F1 at IoU 0.5) on 10 stratified images per class (seed 42, one run). The few-shot boards fine-tune on k labelled images per class, or prompt with k cropped boxes, and score a disjoint 10-per-class holdout. It also covers models agml-bench does not, such as CLIP/SigLIP, open-vocabulary detectors and fine-tuned heads. These boards are not frozen versions, and their scores are not comparable with the Subsampled tab.',
+		'A separate, in-house benchmarking setup, not agml-bench. Each dataset is scored on its own: models answer with that dataset\'s class names (zero-shot classification, F1) or draw its boxes (detection, F1 at IoU 0.5) on 10 stratified images per class (seed 42, one run). The few-shot boards fine-tune on k labelled images per class, or prompt with k cropped boxes, and score a disjoint 10-per-class holdout. The 500-image boards are an earlier protocol (up to 500 stratified images per dataset) kept separate from the 10-per-class ones. It also covers models agml-bench does not, such as CLIP/SigLIP, open-vocabulary detectors and fine-tuned heads. These boards are not frozen versions, and their scores are not comparable with the Subsampled tab.',
 	datasets:
 		'Not a model benchmark: how hard and how clean each AgML dataset is (structural quality, content difficulty, diversity and annotation reliability), to help read the model scores.',
 	heldout: 'Benchmarks on images that are not publicly released, so results cannot come from training on the test set.',
@@ -228,7 +228,7 @@ const BADGE_TASK: Record<string, string> = { classification: 'classification', d
 function sampledCards(records: GlobalPerformanceRecord[]): CardSpec[] {
 	const out: CardSpec[] = [];
 	for (const board of LEADERBOARD_DEFINITIONS) {
-		if (board.group !== 'sampled') continue;
+		if (board.group !== 'sampled' && board.group !== 'sampled_500') continue;
 		const sum = summarizeLeaderboard(records, board);
 		if (!sum.hasData) continue;
 		out.push({

@@ -1618,5 +1618,73 @@
       "samples_before": 249,
       "samples_after": 10
     }
+  },
+  {
+    "timestamp": "2026-11-03T01:11:30.948146+00:00",
+    "dataset": "Project-AgML/embrapa_wgisd_grape_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "IDEA-Research/grounding-dino-base",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 249,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 68.33,
+    "inference_time_seconds_per_image": 0.274412,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.32386,
+      "mAP50": 0.550213
+    },
+    "notes": "Evaluated on the full train split (249 images): it is within the 500-image sampling cap, so no subsampling was applied. Grounding DINO detection prompt: the dataset's category names, lowercased and joined into a single caption \"name1. name2. ...\"; each box's score for a label is the max sigmoid score over that label's caption tokens. No score threshold is applied: every predicted box is a candidate for every label, and the top 100 boxes per label per image are kept. mAP is COCO-style mAP averaged over IoU 0.50:0.95 and mAP50 is AP at IoU 0.50 (torchmetrics MeanAveragePrecision, bbox).",
+    "sample": {
+      "fraction": null,
+      "max_samples": 500,
+      "stratify_cols": null,
+      "seed": 42,
+      "samples_before": 249,
+      "samples_after": 249
+    },
+    "sampling": "max_500"
+  },
+  {
+    "timestamp": "2026-11-03T01:16:50.561357+00:00",
+    "dataset": "Project-AgML/embrapa_wgisd_grape_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 249,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 101.52,
+    "inference_time_seconds_per_image": 0.407728,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.371164,
+      "mAP50": 0.701438
+    },
+    "notes": "Evaluated on the full train split (249 images): it is within the 500-image sampling cap, so no subsampling was applied. OWLv2 detection prompt: one text query per dataset category name. Images larger than twice the model's input side are downscaled before preprocessing; boxes are rescaled to the original image size before scoring. No score threshold is applied: every predicted box is a candidate for every label, and the top 100 boxes per label per image are kept. mAP is COCO-style mAP averaged over IoU 0.50:0.95 and mAP50 is AP at IoU 0.50 (torchmetrics MeanAveragePrecision, bbox).",
+    "sample": {
+      "fraction": null,
+      "max_samples": 500,
+      "stratify_cols": null,
+      "seed": 42,
+      "samples_before": 249,
+      "samples_after": 249
+    },
+    "sampling": "max_500"
   }
 ]

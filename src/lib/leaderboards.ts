@@ -1,6 +1,6 @@
 import type { GlobalPerformanceRecord } from './performance';
 
-export type LeaderboardGroupId = 'full' | 'sampled';
+export type LeaderboardGroupId = 'full' | 'sampled' | 'sampled_500';
 export type LeaderboardBadgeKind = 'classification' | 'detection' | 'segmentation' | 'other';
 
 export interface LeaderboardMatchCriteria {
@@ -55,6 +55,11 @@ export const LEADERBOARD_GROUPS: LeaderboardGroupMeta[] = [
     id: 'sampled',
     title: 'Sampled Benchmarks',
     description: 'Stratified subset evaluations (e.g., 10 samples per class) enabling faster, broader model comparisons.',
+  },
+  {
+    id: 'sampled_500',
+    title: 'Sampled Benchmarks (500 Images)',
+    description: 'Zero-shot runs on up to 500 stratified images per dataset (seed 42), an earlier protocol kept as its own boards.',
   },
 ];
 
@@ -132,6 +137,44 @@ export const LEADERBOARD_DEFINITIONS: LeaderboardDefinition[] = [
       mlTasks: ['object_detection'],
       variants: ['zero-shot'],
       sampling: '10_per_class',
+    },
+    lockedFilters: {
+      mlTask: true,
+      tuned: true,
+    },
+  },
+  {
+    id: 'zero-shot-classification-500-images',
+    title: 'Zero-Shot Image Classification (500 Images)',
+    shortTitle: 'Zero-Shot Classification (500 images)',
+    scopeLabel: 'Up to 500 images / dataset',
+    group: 'sampled_500',
+    badge: 'Image Classification',
+    badgeKind: 'classification',
+    description: 'Zero-shot classification on up to 500 images per dataset, stratified by class (seed 42; smaller datasets are used whole). A separate protocol from the 10-per-class boards, so scores are not comparable across them.',
+    match: {
+      mlTasks: ['image_classification'],
+      variants: ['zero-shot'],
+      sampling: 'max_500',
+    },
+    lockedFilters: {
+      mlTask: true,
+      tuned: true,
+    },
+  },
+  {
+    id: 'zero-shot-detection-500-images',
+    title: 'Zero-Shot Object Detection (500 Images)',
+    shortTitle: 'Zero-Shot Detection (500 images)',
+    scopeLabel: 'Up to 500 images / dataset',
+    group: 'sampled_500',
+    badge: 'Object Detection',
+    badgeKind: 'detection',
+    description: 'Zero-shot object detection on up to 500 images per dataset (seed 42; smaller datasets are used whole). A separate protocol from the 10-per-class boards, so scores are not comparable across them.',
+    match: {
+      mlTasks: ['object_detection'],
+      variants: ['zero-shot'],
+      sampling: 'max_500',
     },
     lockedFilters: {
       mlTask: true,

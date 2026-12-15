@@ -526,7 +526,7 @@ function ScopedLeaderboardView({
 
       <div className={styles.boardHeaderBar}>
         <div className={styles.boardHeaderLeft}>
-          <Link to={`/benchmarks?tab=${leaderboard.group}`} className={styles.backLink}>
+          <Link to={`/benchmarks?tab=${leaderboard.group === 'full' ? 'full' : 'sampled'}`} className={styles.backLink}>
             ← All benchmarks
           </Link>
           <span className={styles.boardHeaderDivider} aria-hidden="true">/</span>
@@ -764,6 +764,14 @@ function ScopedLeaderboardView({
                           dataset they share, and the ranks are averaged. The mean score is shown next to it: a first place
                           at a low mean score is still a weak result.
                         </li>
+                        {leaderboard.group === 'sampled_500' && (
+                          <li>
+                            <strong>500-image samples.</strong> These boards score each dataset on up to 500 images,
+                            stratified by class (seed 42); smaller datasets are used whole. That is an earlier protocol than
+                            the 10-per-class boards, with different models and samples, so compare scores only within these
+                            boards.
+                          </li>
+                        )}
                         {leaderboard.group === 'sampled' && (
                           <li>
                             <strong>Small samples.</strong> Sampled boards score each dataset on a stratified subset (10
