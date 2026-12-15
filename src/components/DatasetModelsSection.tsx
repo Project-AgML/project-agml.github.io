@@ -17,7 +17,7 @@ export function DatasetModelsSection({ datasetName }: { datasetName: string }) {
       <h3 className={modalStyles.sectionTitle}>External models using this dataset ({links.length})</h3>
       <p className={styles.smallText} style={{ marginBottom: '0.6rem' }}>
         Open-weight models hosted by their authors. <strong>Not benchmarked by AgML</strong> — metrics are
-        source-reported and not part of the leaderboard below.
+        source-reported and not part of the AgML benchmarks below.
       </p>
       <ul className={styles.datasetList}>
         {links.map(({ model, roles, status }) => {

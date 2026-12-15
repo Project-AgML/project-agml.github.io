@@ -382,7 +382,7 @@
 }
 
 .compareTable .tableRow {
-  grid-template-columns: minmax(40px, 0.3fr) minmax(180px, 1.8fr) minmax(110px, 1fr) minmax(110px, 1fr) minmax(110px, 1fr);
+  grid-template-columns: minmax(40px, 0.3fr) minmax(180px, 1.8fr) minmax(96px, 1fr) minmax(96px, 1fr) minmax(96px, 1fr) minmax(96px, 1fr);
 }
 
 .rankPosition {
@@ -438,6 +438,345 @@
   color: var(--agml-muted);
 }
 
+/* Score under 1.5x random guessing: shown, but receded so it isn't read as a real difference. */
+.matrixNearChance {
+  color: var(--agml-muted);
+  font-style: italic;
+}
+
+.matrixFlag {
+  color: var(--agml-muted);
+  font-size: 0.75em;
+  white-space: nowrap;
+}
+
+/* ── Leaderboard Hub ───────────────────────────────────────────────────────── */
+
+.hub {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 2.25rem;
+}
+
+.hubHeader {
+  margin-bottom: 1.25rem;
+}
+
+.hubHeaderRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.hubTitle {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--agml-text);
+  margin: 0 0 0.3rem;
+}
+
+.hubSubtitle {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--agml-muted);
+  margin: 0;
+  max-width: 560px;
+}
+
+.hubCategoryTabs {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--agml-border);
+  background: var(--agml-surface-soft);
+}
+
+.hubCategoryTab {
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  padding: 0.45rem 0.9rem;
+  font-family: var(--ifm-code-font-family);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--agml-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.hubCategoryTab:hover {
+  color: var(--agml-text);
+}
+
+.hubCategoryTabActive {
+  background: var(--ifm-color-primary);
+  color: var(--agml-on-accent, #fff);
+  font-weight: 600;
+}
+
+.hubCategoryTabActive:hover {
+  color: var(--agml-on-accent, #fff);
+}
+
+.hubCategoryDesc {
+  font-size: 0.84rem;
+  color: var(--agml-muted);
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--agml-border);
+}
+
+.hubGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.hubSectionHeader {
+  margin-bottom: 1rem;
+}
+
+.hubSectionTitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--agml-text);
+  margin: 0 0 0.25rem;
+}
+
+.hubSectionDescription {
+  font-size: 0.85rem;
+  color: var(--agml-muted);
+  margin: 0;
+}
+
+.hubGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.15rem;
+}
+
+.hubCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: 10px;
+  border: 1px solid var(--agml-border);
+  background: var(--agml-surface-strong);
+  color: var(--agml-text);
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.hubCard:hover {
+  color: var(--agml-text);
+  text-decoration: none;
+  border-color: var(--agml-accent-border);
+  box-shadow: var(--agml-shadow);
+  transform: translateY(-1px);
+}
+
+.hubCard:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.hubCardDisabled {
+  opacity: 0.7;
+  background: var(--agml-surface-soft);
+  cursor: default;
+}
+
+.hubCardDisabled:hover {
+  border-color: var(--agml-border);
+  box-shadow: none;
+  transform: none;
+}
+
+.hubCardTop {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.taskBadge {
+  font-family: var(--ifm-code-font-family);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.18rem 0.52rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.badgeClassification {
+  background: var(--agml-badge-classification-bg);
+  color: var(--agml-badge-classification-fg);
+}
+
+.badgeDetection {
+  background: var(--agml-badge-detection-bg);
+  color: var(--agml-badge-detection-fg);
+}
+
+.badgeSegmentation {
+  background: var(--agml-badge-segmentation-bg);
+  color: var(--agml-badge-segmentation-fg);
+}
+
+.badgeOther {
+  background: var(--agml-badge-other-bg);
+  color: var(--agml-badge-other-fg);
+}
+
+.scopePill {
+  font-family: var(--ifm-code-font-family);
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 0.18rem 0.52rem;
+  border-radius: 4px;
+  background: var(--agml-tag-bg);
+  color: var(--agml-tag-fg);
+  white-space: nowrap;
+}
+
+.comingSoonPill {
+  margin-left: auto;
+  font-family: var(--ifm-code-font-family);
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  border: 1px dashed var(--agml-border-strong);
+  color: var(--agml-muted);
+  white-space: nowrap;
+}
+
+.hubCardTitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--agml-text);
+  margin: 0.1rem 0 0;
+}
+
+.hubCardDescription {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--agml-muted);
+  margin: 0;
+  flex: 1;
+}
+
+.hubCardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.45rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--agml-border);
+  font-size: 0.78rem;
+}
+
+.hubCardStats {
+  font-family: var(--ifm-code-font-family);
+  color: var(--agml-muted);
+}
+
+.hubCardAction {
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  white-space: nowrap;
+}
+
+/* ── Scoped Leaderboard Header Bar ─────────────────────────────────────────── */
+
+.boardHeaderBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding: 0.8rem 1.5rem;
+  border-bottom: 1px solid var(--agml-border);
+  background: var(--agml-surface-soft);
+}
+
+.boardHeaderLeft {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.backLink {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+.boardHeaderDivider {
+  color: var(--agml-border-strong);
+}
+
+.boardHeaderTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--agml-text);
+  margin: 0;
+}
+
+.boardSwitcher {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.switcherPill {
+  border: 1px solid var(--agml-border-strong);
+  background: var(--agml-surface-strong);
+  border-radius: 999px;
+  padding: 0.28rem 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--agml-text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.switcherPill:hover {
+  color: var(--agml-text);
+  text-decoration: none;
+  border-color: var(--ifm-color-primary);
+}
+
+.switcherPillActive {
+  background: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+  color: var(--agml-on-accent, #fff);
+}
+
+.switcherPillActive:hover {
+  color: var(--agml-on-accent, #fff);
+}
+
 @media (max-width: 996px) {
   .compareLayout {
     flex-direction: column;
@@ -446,7 +785,6 @@
   .selectorPanel {
     width: 100%;
   }
-
 
   .body {
     flex-direction: column;
@@ -457,4 +795,33 @@
     border-right: none;
     border-bottom: 1px solid var(--agml-border);
   }
+
+  .boardHeaderBar {
+    padding: 0.8rem 1rem;
+  }
+
+  .hub {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+}
+
+/* Collapsible "How to read these numbers" note above the ranking table. */
+.readingNote {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--agml-muted);
+}
+
+.readingNote summary {
+  cursor: pointer;
+  color: var(--ifm-font-color-base);
+}
+
+.readingNote ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.readingNote li + li {
+  margin-top: 0.35rem;
 }

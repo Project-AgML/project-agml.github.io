@@ -1,4 +1,4 @@
-import { formatPrimaryLocation, isVlmTask, type Dataset } from '../lib/datasets';
+import { formatPrimaryLocation, isNonRgbDataset, isVlmTask, type Dataset } from '../lib/datasets';
 import { toDisplayLabel, toNameTitleCase } from '../lib/labelOverrides';
 import styles from './DatasetCard.module.css';
 
@@ -52,7 +52,11 @@ export function DatasetCard({
     name,
     machine_learning_task,
     agricultural_task,
+    sensor_modality,
+    crop_types,
+    description,
     num_images,
+    num_files,
     num_qa_pairs,
     zip_size_bytes,
     augmented_num_images,
@@ -64,8 +68,14 @@ export function DatasetCard({
   const hasAugmented = augmented_num_images != null;
   // VLM datasets are sized by QA pairs as well as images.
   const isVlm = dataset_type === 'vlm';
-  const agTasks = agricultural_task == null ? [] : [agricultural_task].flat();
+  const agTasks = agricultural_task == null ? [] : [agricultural_task].flat().filter(Boolean);
+  const fallbackCrops = agTasks.length === 0 ? (crop_types ?? []).slice(0, 2) : [];
+  const showModalityTag = isNonRgbDataset(dataset) && Boolean(sensor_modality);
   const primaryLocation = formatPrimaryLocation(dataset);
+  const countLabel =
+    (num_images == null || num_images === 0) && num_files != null
+      ? `${num_files.toLocaleString()} ${num_files === 1 ? 'file' : 'files'}`
+      : `${formatImageCount(num_images)} images`;
 
   return (
     <button
@@ -84,18 +94,25 @@ export function DatasetCard({
               {toDisplayLabel(machine_learning_task)}
             </span>
           )}
+          {showModalityTag && (
+            <span className={styles.modalityTag}>{toDisplayLabel(sensor_modality!)}</span>
+          )}
           {agTasks.slice(0, MAX_CARD_AG_TASKS).map((task) => (
             <span key={task} className={styles.tag}>{toDisplayLabel(task)}</span>
           ))}
           {agTasks.length > MAX_CARD_AG_TASKS && (
             <span className={styles.tag}>+{agTasks.length - MAX_CARD_AG_TASKS} more</span>
           )}
+          {fallbackCrops.map((crop) => (
+            <span key={crop} className={styles.tag}>{toDisplayLabel(crop)}</span>
+          ))}
           {primaryLocation && <span className={styles.tag}>{primaryLocation}</span>}
         </div>
+        {description && <p className={styles.cardBlurb}>{description}</p>}
         <div className={styles.cardFooter}>
           <div className={styles.cardFooterRow}>
             <span>
-              {formatImageCount(num_images)} images
+              {countLabel}
               {isVlm && num_qa_pairs != null && <> · {formatImageCount(num_qa_pairs)} QA pairs</>}
             </span>
             {fileSize && <span>{fileSize}</span>}

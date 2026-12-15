@@ -1,0 +1,346 @@
+.panel {
+  border: 1px solid var(--agml-border);
+  border-radius: 10px;
+  background: var(--agml-surface-strong);
+  padding: 0.9rem 1.1rem 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.35rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--agml-text);
+}
+
+.subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: var(--agml-muted);
+}
+
+.protocolNote {
+  margin: 0.45rem 0 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--agml-border);
+  background: var(--agml-surface-soft);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--agml-muted);
+}
+
+.protocolNote strong {
+  color: var(--agml-text);
+}
+
+.protocolNote code {
+  font-size: 0.72rem;
+}
+
+.codeToggle {
+  appearance: none;
+  border: 1px solid var(--agml-border-strong);
+  background: var(--agml-surface);
+  color: var(--agml-text);
+  font-family: var(--ifm-code-font-family);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.34rem 0.7rem;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.codeToggle:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.codeBox {
+  margin: 0.2rem 0 0.75rem;
+  border: 1px solid var(--agml-border-strong);
+  border-radius: 8px;
+  background: var(--agml-surface);
+  padding: 0.7rem 0.85rem;
+}
+
+.codeBoxHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.codeBoxLabel {
+  font-family: var(--ifm-code-font-family);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--agml-text);
+}
+
+.codeTabs {
+  display: inline-flex;
+  border: 1px solid var(--agml-border-strong);
+  border-radius: 6px;
+  padding: 2px;
+  background: var(--agml-surface-strong);
+}
+
+.codeTab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--agml-muted);
+  font-family: var(--ifm-code-font-family);
+  font-size: 0.71rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.codeTabActive {
+  background: var(--agml-accent-soft);
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+.copyBtn {
+  appearance: none;
+  border: 1px solid var(--ifm-color-primary);
+  background: var(--agml-accent-soft);
+  color: var(--ifm-color-primary);
+  font-family: var(--ifm-code-font-family);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.26rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.copyBtn:hover {
+  background: var(--ifm-color-primary);
+  color: var(--agml-page-bg);
+}
+
+.codePre {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: 6px;
+  background: var(--agml-page-bg);
+  border: 1px solid var(--agml-border);
+  font-size: 0.74rem;
+  line-height: 1.48;
+  overflow-x: auto;
+  max-height: 280px;
+}
+
+.chartWrap {
+  width: 100%;
+  min-height: 290px;
+}
+
+.fallback {
+  height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--agml-muted);
+  font-size: 0.84rem;
+}
+
+/* ---- Shared chart controls, legend and notes (zero-shot + few-shot charts) ---- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.6rem 1rem;
+  margin: 0.55rem 0 0.6rem;
+}
+
+.controlGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.controlLabel {
+  font-family: var(--ifm-code-font-family);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--agml-muted);
+}
+
+.codeTab:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.note {
+  margin: 0 0 0.55rem;
+  font-size: 0.74rem;
+  color: var(--agml-muted);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: 0 0 0.25rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+  color: var(--agml-text);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex: none;
+}
+
+.swatchFaded {
+  background: var(--agml-muted);
+  opacity: 0.4;
+}
+
+.swatchDashed {
+  width: 18px;
+  height: 0;
+  border-radius: 0;
+  border-top: 2px dashed var(--agml-text);
+}
+
+.swatchSolid {
+  width: 18px;
+  height: 0;
+  border-radius: 0;
+  border-top: 2px solid var(--agml-text);
+}
+
+/* ---- Few-shot scaling: chart + model list side by side ---- */
+
+.scalingLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+  gap: 0.9rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .scalingLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.seriesPanel {
+  border: 1px solid var(--agml-border);
+  border-radius: 8px;
+  background: var(--agml-surface);
+  padding: 0.5rem 0.4rem 0.4rem;
+}
+
+.seriesPanelHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.35rem 0.35rem;
+  font-size: 0.7rem;
+  color: var(--agml-muted);
+}
+
+.seriesPanelHeader button {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--ifm-color-primary);
+  cursor: pointer;
+}
+
+.seriesList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.seriesButton {
+  appearance: none;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.3rem 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--agml-muted);
+  cursor: pointer;
+}
+
+.seriesButton:hover,
+.seriesButton:focus-visible {
+  border-color: var(--agml-border-strong);
+  outline: none;
+}
+
+.seriesButtonActive {
+  color: var(--agml-text);
+  background: var(--agml-surface-strong);
+}
+
+.seriesSwatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1.5px solid var(--agml-border-strong);
+}
+
+.seriesName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.76rem;
+}
+
+.seriesTag {
+  margin-left: 0.3rem;
+  font-size: 0.64rem;
+  color: var(--agml-muted);
+}
+
+.seriesValues {
+  font-family: var(--ifm-code-font-family);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

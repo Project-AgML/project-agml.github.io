@@ -15,6 +15,7 @@ import {
 } from '../lib/datasets';
 import GrowthLineChart from '../components/GrowthLineChart';
 import DistributionBarChart from '../components/DistributionBarChart';
+import { HomepageExplorePreview } from '../components/HomepageExplorePreview';
 import {
   bucketByInterval,
   remapAnnotations,
@@ -107,10 +108,25 @@ const FEATURES = [
 
 function HomepageHero() {
   const {siteConfig} = useDocusaurusContext();
+  const logoUrl = useBaseUrl('/img/agml/agml-logo-mark.png');
+  const track = useMemo(() => [...SAMPLE_IMAGES, ...SAMPLE_IMAGES], []);
   return (
     <header className={styles.hero}>
+      <div className={styles.heroBg} aria-hidden="true">
+        <div className={styles.heroBgTrack}>
+          {track.map((sample, index) => (
+            <img
+              key={`${sample.name}-${index}`}
+              src={useBaseUrl(sample.path)}
+              alt=""
+              className={styles.heroBgImage}
+            />
+          ))}
+        </div>
+        <div className={styles.heroBgScrim} />
+      </div>
       <div className={styles.heroContent}>
-        <p className={styles.kicker}>AgML Library</p>
+        <img src={logoUrl} alt="AgML logo" className={styles.heroLogo} />
         <Heading as="h1" className={styles.heroTitle}>
           {siteConfig.tagline}
         </Heading>
@@ -123,7 +139,10 @@ function HomepageHero() {
             Search datasets
           </Link>
           <Link className={styles.secondaryButton} to="/leaderboard">
-            Browse leaderboard
+            Browse benchmarks
+          </Link>
+          <Link className={styles.secondaryButton} to="/datasets/explore">
+            Explore data
           </Link>
         </div>
       </div>
@@ -131,29 +150,11 @@ function HomepageHero() {
   );
 }
 
-function SampleImagery() {
-  // Rendered twice back-to-back so the track can loop seamlessly: once it has
-  // scrolled through the first copy, it's positioned exactly where the second
-  // copy begins, and the animation resets without a visible jump.
-  const track = useMemo(() => [...SAMPLE_IMAGES, ...SAMPLE_IMAGES], []);
-
+function ExploreSection() {
   return (
-    <section className={styles.samplesSection}>
-      <p className={styles.sectionLabel}>Sample imagery</p>
-      <div className={styles.samplesMarquee}>
-        <div className={styles.samplesTrack}>
-          {track.map((sample, index) => (
-            <div key={`${sample.name}-${index}`} className={styles.sampleTile}>
-              <img
-                src={useBaseUrl(sample.path)}
-                alt={`${sample.name} sample`}
-                className={styles.sampleImage}
-              />
-              <span className={styles.sampleCaption}>{sample.name}</span>
-            </div>
-          ))}
-        </div>
-      </div>
+    <section className={styles.exploreSection} id="explore">
+      <p className={styles.sectionLabel}>Explore the catalog</p>
+      <HomepageExplorePreview />
     </section>
   );
 }
@@ -264,10 +265,10 @@ export default function Home(): ReactNode {
     <Layout description="AgML is a comprehensive library for agricultural machine learning.">
       <div className={styles.page}>
         <HomepageHero />
-        <SampleImagery />
         <StatsRow />
         <GrowthCharts />
         <DistributionCharts />
+        <ExploreSection />
 
         <section className={styles.featuresSection}>
           <p className={styles.sectionLabel}>What AgML offers</p>

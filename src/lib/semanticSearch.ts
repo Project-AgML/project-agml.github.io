@@ -49,6 +49,13 @@ type SemanticEngine = {
 // session no matter how many components call useSemanticDatasetSearch, and — because Docusaurus
 // is a client-side-routed SPA — persists across route navigations. A page reload rebuilds it,
 // which is fine since the underlying data is static per deploy.
+// Release the ONNX/WASM text encoder and Orama vector index after 2 minutes of search
+// inactivity, or 15 seconds after leaving the datasets page, so the tab doesn't hold
+// hundreds of MB of WASM/vector memory while the user browses other pages. Downloaded ONNX
+// weights remain cached on disk in CacheStorage, so re-warming later is fast.
+const SEMANTIC_MODEL_IDLE_TTL_MS = 2 * 60 * 1000;
+const SEMANTIC_MODEL_UNMOUNT_GRACE_MS = 15 * 1000;
+
 type SemanticResources = {
   meta: EmbeddingsMeta;
   vectors: Float32Array;
@@ -56,9 +63,44 @@ type SemanticResources = {
   insertMultiple: typeof import('@orama/orama').insertMultiple;
   oramaSearch: typeof import('@orama/orama').search;
   embedQuery: (text: string) => Promise<Float32Array>;
+  dispose: () => Promise<void>;
 };
 
 let resourcesPromise: Promise<SemanticResources> | null = null;
+let semanticIdleTimer: ReturnType<typeof setTimeout> | null = null;
+let semanticActiveConsumers = 0;
+const semanticReleaseListeners = new Set<() => void>();
+
+function clearSemanticIdleTimer() {
+  if (semanticIdleTimer !== null) {
+    clearTimeout(semanticIdleTimer);
+    semanticIdleTimer = null;
+  }
+}
+
+export function releaseSemanticSearchResources(): void {
+  clearSemanticIdleTimer();
+  const pending = resourcesPromise;
+  resourcesPromise = null;
+  enginePromise = null;
+  enginePromiseDatasetCount = 0;
+  semanticReleaseListeners.forEach((cb) => cb());
+  if (pending) {
+    pending
+      .then((res) => res.dispose())
+      .catch(() => {
+        /* ignore disposal errors from failed loads */
+      });
+  }
+}
+
+function scheduleSemanticIdleRelease(delayMs: number = SEMANTIC_MODEL_IDLE_TTL_MS): void {
+  clearSemanticIdleTimer();
+  if (!resourcesPromise && !enginePromise) return;
+  semanticIdleTimer = setTimeout(() => {
+    releaseSemanticSearchResources();
+  }, delayMs);
+}
 
 async function loadResources(vectorsUrl: string, metaUrl: string): Promise<SemanticResources> {
   const [{ pipeline, env }, { create, insertMultiple, search: oramaSearch }, meta, vectorsBuffer] = await Promise.all([
@@ -95,11 +137,17 @@ async function loadResources(vectorsUrl: string, metaUrl: string): Promise<Seman
   // depending on that default matching by coincidence).
   const extractor = await pipeline('feature-extraction', MODEL_ID, { dtype: EMBEDDING_DTYPE });
   const embedQuery = async (text: string) => {
+    scheduleSemanticIdleRelease();
     const output = await extractor(text, { pooling: 'mean', normalize: true });
     return output.data as Float32Array;
   };
+  const dispose = async (): Promise<void> => {
+    if (typeof (extractor as { dispose?: () => Promise<void> }).dispose === 'function') {
+      await (extractor as { dispose: () => Promise<void> }).dispose();
+    }
+  };
 
-  return { meta, vectors, create, insertMultiple, oramaSearch, embedQuery };
+  return { meta, vectors, create, insertMultiple, oramaSearch, embedQuery, dispose };
 }
 
 function getResources(vectorsUrl: string, metaUrl: string): Promise<SemanticResources> {
@@ -109,6 +157,7 @@ function getResources(vectorsUrl: string, metaUrl: string): Promise<SemanticReso
       throw err;
     });
   }
+  scheduleSemanticIdleRelease();
   return resourcesPromise;
 }
 
@@ -200,20 +249,47 @@ export function useSemanticDatasetSearch(datasets: Dataset[]) {
   // stale, incomplete index (see buildEngine's comment).
   const attachedCountRef = useRef(0);
 
+  useEffect(() => {
+    semanticActiveConsumers += 1;
+    const onRelease = () => {
+      engineRef.current = null;
+      attachedCountRef.current = 0;
+      wantsActivationRef.current = false;
+      setStatus('idle');
+    };
+    semanticReleaseListeners.add(onRelease);
+    if (resourcesPromise || enginePromise) {
+      scheduleSemanticIdleRelease();
+    }
+    return () => {
+      semanticReleaseListeners.delete(onRelease);
+      semanticActiveConsumers = Math.max(0, semanticActiveConsumers - 1);
+      if (semanticActiveConsumers === 0 && (resourcesPromise || enginePromise)) {
+        scheduleSemanticIdleRelease(SEMANTIC_MODEL_UNMOUNT_GRACE_MS);
+      }
+    };
+  }, []);
+
   const activate = useCallback(() => {
     wantsActivationRef.current = true;
-    if (datasetsByName.size === 0 || attachedCountRef.current >= datasetsByName.size) return;
+    if (datasetsByName.size === 0 || attachedCountRef.current >= datasetsByName.size) {
+      if (resourcesPromise || enginePromise) scheduleSemanticIdleRelease();
+      return;
+    }
     if (!enginePromise || enginePromiseDatasetCount < datasetsByName.size) {
       enginePromise = buildEngine(vectorsUrl, metaUrl, datasetsByName);
       enginePromiseDatasetCount = datasetsByName.size;
     }
+    scheduleSemanticIdleRelease();
     attachedCountRef.current = datasetsByName.size;
     setStatus('loading');
     const thisPromise = enginePromise;
     thisPromise.then(
       (engine) => {
+        if (enginePromise !== thisPromise) return;
         engineRef.current = engine;
         setStatus('ready');
+        scheduleSemanticIdleRelease();
       },
       (err) => {
         // Progressive enhancement only — substring search remains fully functional without
@@ -244,6 +320,7 @@ export function useSemanticDatasetSearch(datasets: Dataset[]) {
       const engine = engineRef.current;
       const trimmed = query.trim();
       if (!engine || !trimmed) return null;
+      scheduleSemanticIdleRelease();
       const myRequestId = ++requestIdRef.current;
       let names: string[];
       try {

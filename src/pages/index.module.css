@@ -4,7 +4,9 @@
 }
 
 .hero {
-  padding: 6rem 1.5rem 4rem;
+  position: relative;
+  overflow: hidden;
+  padding: 3.75rem 1.5rem 3.25rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -12,11 +14,64 @@
   border-bottom: 1px solid var(--agml-border);
 }
 
+.heroBg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heroBgTrack {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 100%;
+  width: max-content;
+  opacity: 0.36;
+  filter: saturate(1);
+  animation: samplesScroll 75s linear infinite;
+}
+
+.heroBgImage {
+  height: 82%;
+  width: 240px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex: 0 0 240px;
+}
+
+.heroBgScrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--agml-page-bg) 78%, transparent) 0%,
+    color-mix(in srgb, var(--agml-page-bg) 34%, transparent) 60%,
+    color-mix(in srgb, var(--agml-page-bg) 70%, transparent) 100%
+  );
+}
+
 .heroContent {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   max-width: 760px;
+}
+
+.exploreSection {
+  padding: 2rem 1.5rem 2.5rem;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.heroLogo {
+  height: 52px;
+  width: auto;
+  margin: 0 0 1.25rem;
+  display: block;
 }
 
 .kicker {

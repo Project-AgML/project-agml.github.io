@@ -15,7 +15,7 @@ and shows performance **as reported by the original source**.
 - **Not benchmarked by AgML.** Every entry carries `"agml_benchmarked": false` and a `verification` value. The site
   and the [agml-agent harness](https://github.com/Project-AgML/agml-harness) both show a *not benchmarked by AgML /
   unverified metrics* flag for these entries. Only set `agml_verified` once AgML has re-run the evaluation itself.
-- **Separate from the leaderboard.** Source-reported numbers live only in `static/data/models.json`. Never add them to
+- **Separate from AgML Benchmarks.** Source-reported numbers live only in `static/data/models.json`. Never add them to
   `static/data/performance/`: splits and protocols differ, so the numbers are not comparable.
 - **Copy, don't compute.** Metrics are transcribed exactly from the cited source (model card, paper table, README)
   and stored as fractions in `[0, 1]`. Every result row needs a `source_url`. If a number can't be read reliably

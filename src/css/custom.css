@@ -178,15 +178,17 @@ body {
     margin-right: 20px;
 }
 
-.navbar__brand::before {
-    content: "";
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    margin-right: 10px;
-    border-radius: 2px;
-    background: var(--ifm-color-primary);
-    flex-shrink: 0;
+.navbar__logo {
+    height: 24px;
+    width: auto;
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.navbar__logo img {
+    height: 24px;
+    width: auto;
 }
 
 .navbar__title {
@@ -213,6 +215,25 @@ body {
 .navbar__link--active {
     background: var(--agml-tag-bg);
     color: var(--agml-text);
+}
+
+/* Vertical rules between Docs and Datasets, and between Benchmarks and Ag Stats. */
+.navbar__divider {
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+}
+
+.navbar__divider span {
+    display: block;
+    width: 1px;
+    height: 18px;
+    background: var(--agml-border-strong);
+}
+
+/* The mobile sidebar lists items vertically, where the rule has no meaning. */
+.navbar-sidebar .navbar__divider {
+    display: none;
 }
 
 .navbar__github-button .navbar__link {

@@ -40,14 +40,21 @@ function buildDatasetMetadataLookup(...manifests) {
   for (const manifest of manifests) {
     for (const entry of manifest ?? []) {
       const name = typeof entry?.name === 'string' ? entry.name : null;
-      if (!name || lookup.has(name)) continue;
+      if (!name) continue;
+    if (lookup.has(name)) {
+      // A later manifest can still supply the class list the first one lacked.
+      const known = lookup.get(name);
+      if (known.num_classes == null && Array.isArray(entry.classes) && entry.classes.length) known.num_classes = entry.classes.length;
+      continue;
+    }
       const cropTypes = Array.isArray(entry.crop_types)
         ? entry.crop_types.filter((c) => typeof c === 'string' && c.trim()).map((c) => c.toLowerCase())
         : null;
       const mlTask = typeof entry.machine_learning_task === 'string' && entry.machine_learning_task.trim()
         ? entry.machine_learning_task
         : null;
-      lookup.set(name, { crop_types: cropTypes?.length ? cropTypes : null, machine_learning_task: mlTask });
+      const numClasses = Array.isArray(entry.classes) && entry.classes.length ? entry.classes.length : null;
+      lookup.set(name, { crop_types: cropTypes?.length ? cropTypes : null, machine_learning_task: mlTask, num_classes: numClasses });
     }
   }
   return lookup;
@@ -107,13 +114,22 @@ function baseMetricKind(key) {
   return null;
 }
 
+function isMiouMetricKey(key) {
+  return /^(m_?iou|mean_iou)$/i.test(key);
+}
+
 function computeCategoryScores(metrics) {
   let f1 = null;
   let map = null;
   let precision = null;
   let recall = null;
+  let miou = null;
   for (const [key, value] of Object.entries(metrics)) {
     if (!isFiniteNumber(value)) continue;
+    if (isMiouMetricKey(key)) {
+      miou = miou == null ? value : Math.max(miou, value);
+      continue;
+    }
     if (isMapMetricKey(key)) {
       map = map == null ? value : Math.max(map, value);
       continue;
@@ -130,7 +146,7 @@ function computeCategoryScores(metrics) {
         break;
     }
   }
-  return { f1, map, precision, recall };
+  return { f1, map, precision, recall, miou };
 }
 
 // Mirrors buildRunNote in src/lib/performance.ts — keep in sync. entry.notes carries the run's
@@ -166,9 +182,17 @@ function buildSplitBreakdown(entry, finetune) {
   const testSamples = isFiniteNumber(entry.num_samples) ? entry.num_samples : null;
   const trainSamples = isRecord(finetune) && isFiniteNumber(finetune.train_samples) ? finetune.train_samples : null;
   const valSamples = isRecord(finetune) && isFiniteNumber(finetune.val_samples) ? finetune.val_samples : null;
-  const total = (trainSamples ?? 0) + (testSamples ?? 0) + (valSamples ?? 0);
+  // A zero-shot run on a subsample (entry.sample) is shown as its share of the full split it was
+  // drawn from, e.g. 500 of 2616 images -> "-/19/-", not as 100% of what was evaluated.
+  const sampledFrom = isRecord(entry.sample) && isFiniteNumber(entry.sample.samples_before) ? entry.sample.samples_before : null;
+  const evaluated = (trainSamples ?? 0) + (testSamples ?? 0) + (valSamples ?? 0);
+  const total = !isRecord(finetune) && sampledFrom != null && sampledFrom > evaluated ? sampledFrom : evaluated;
   if (!total) return null;
-  const toShare = (value) => (value != null ? ((value / total) * 100).toFixed(0) : '-');
+  const toShare = (value) => {
+    if (value == null) return '-';
+    const pct = (value / total) * 100;
+    return pct > 0 && pct < 1 ? '<1' : pct.toFixed(0);
+  };
   return `${toShare(trainSamples)}/${toShare(testSamples)}/${toShare(valSamples)}`;
 }
 
@@ -179,14 +203,61 @@ function isOptimized(value) {
   return Boolean(value);
 }
 
+function normalizeSampling(value) {
+  const text = toText(value);
+  return text ? text.toLowerCase() : 'full';
+}
+
+// Hub ids are case-insensitive, and some result files spell the same checkpoint differently
+// (qwen/ vs Qwen/). Map known variants to one spelling so they share a leaderboard row.
+// Mirrored in src/lib/performance.ts (canonicalModelId) — keep in sync.
+const MODEL_ID_ALIASES = {
+  'qwen/qwen3.6-27b-fp8': 'Qwen/Qwen3.6-27B-FP8',
+};
+
+function canonicalModelId(model) {
+  const trimmed = model.trim();
+  return MODEL_ID_ALIASES[trimmed.toLowerCase()] ?? trimmed;
+}
+
+// Evaluated-image count, chance-level macro-F1 (1/K for a K-class task) and the share of images a
+// VLM gave no usable answer for. Shown on the leaderboard so near-random and small-sample results
+// can be read as such.
+function runQuality(entry, numClasses, task) {
+  const n = isFiniteNumber(entry.num_samples)
+    ? entry.num_samples
+    : isRecord(entry.sample) && isFiniteNumber(entry.sample.samples_after) ? entry.sample.samples_after : null;
+  const skipped = isRecord(entry.metrics) && isFiniteNumber(entry.metrics.skipped_samples) ? entry.metrics.skipped_samples : null;
+  const isCls = typeof task === 'string' && task.includes('classification');
+  return {
+    n,
+    chance: isCls && numClasses && numClasses >= 2 ? 1 / numClasses : null,
+    skipRate: skipped != null && n ? skipped / n : null,
+  };
+}
+
+function formatModelLabel(entry) {
+  const base = canonicalModelId(entry.model);
+  const kShot = isRecord(entry.finetune) && isFiniteNumber(entry.finetune.k_shot) ? entry.finetune.k_shot : null;
+  if (kShot != null) return `${base} (${kShot}-shot)`;
+  const kEx =
+    isRecord(entry.exemplar_prompting) && isFiniteNumber(entry.exemplar_prompting.k_exemplars)
+      ? entry.exemplar_prompting.k_exemplars
+      : null;
+  if (kEx != null) return `${base} (${kEx}-exemplar)`;
+  if (toText(entry.prompt_strategy) === 'botanical_grammar') return `${base} (botanical prompt)`;
+  return base;
+}
+
 function makeLeaderboardRow(entry, metricKey, variant) {
   const finetune = entry.finetune;
   return {
-    model: entry.model.trim(),
+    model: formatModelLabel(entry),
     score: entry.metrics[metricKey],
     categoryScores: computeCategoryScores(entry.metrics),
     benchmarkId: isFiniteNumber(entry.benchmark_id) ? entry.benchmark_id : null,
     variant,
+    sampling: normalizeSampling(entry.sampling ?? entry.evaluation_protocol),
     date: toText(entry.timestamp)?.slice(0, 10) ?? null,
     submitted_by: null,
     link: null,
@@ -198,12 +269,27 @@ function makeLeaderboardRow(entry, metricKey, variant) {
     // `split`, which is a different concept (the run's data split, e.g. "train"). Absent config
     // means the run used the dataset's raw (unaugmented) form.
     datasetConfig: toText(entry.dataset_config) ?? 'raw',
+    _entry: entry,
   };
 }
 
-// A model can appear multiple times per dataset (repeated runs, or a fine-tuned run alongside
-// a zero-shot one). The leaderboard shows the best zero-shot result and the best fine-tuned
-// result per model, side by side, rather than collapsing to a single row.
+// A model can appear multiple times per dataset (repeated runs, fine-tuned alongside zero-shot,
+// or sampled protocols like "10_per_class" alongside full-dataset runs). Keep the best result
+// per (model, variant, sampling) so different protocols never overwrite one another.
+// A rerun that scores unanswered VLM samples as wrong supersedes older records of the same run,
+// which dropped those samples and so read higher. Otherwise keep the best score, as before.
+// Mirrored in src/lib/performance.ts — keep in sync.
+function isRescored(entry) {
+  return isRecord(entry.metrics) && entry.metrics.unanswered_scored_as_wrong === true;
+}
+
+function prefersOver(item, existing) {
+  const a = isRescored(item.entry);
+  const b = isRescored(existing.entry);
+  if (a !== b) return a;
+  return item.score > existing.score;
+}
+
 function buildLeaderboardFromRawResults(rawResults) {
   const scored = [];
   for (const entry of rawResults) {
@@ -216,23 +302,23 @@ function buildLeaderboardFromRawResults(rawResults) {
       entry,
       metricKey,
       score: entry.metrics[metricKey],
-      isFinetune: isRecord(entry.finetune),
+      isFinetune: isRecord(entry.finetune) || isRecord(entry.exemplar_prompting),
+      sampling: normalizeSampling(entry.sampling ?? entry.evaluation_protocol),
     });
   }
 
-  const byModel = new Map();
+  const byKey = new Map();
   for (const item of scored) {
-    const model = item.entry.model.trim();
-    const group = byModel.get(model) ?? { zeroShot: null, fineTuned: null };
-    const slot = item.isFinetune ? 'fineTuned' : 'zeroShot';
-    if (!group[slot] || item.score > group[slot].score) group[slot] = item;
-    byModel.set(model, group);
+    const model = formatModelLabel(item.entry);
+    const variant = item.isFinetune ? 'fine-tuned' : 'zero-shot';
+    const key = `${model}|||${variant}|||${item.sampling}`;
+    const existing = byKey.get(key);
+    if (!existing || prefersOver(item, existing)) byKey.set(key, { ...item, variant });
   }
 
   const rows = [];
-  for (const group of byModel.values()) {
-    if (group.zeroShot) rows.push(makeLeaderboardRow(group.zeroShot.entry, group.zeroShot.metricKey, 'zero-shot'));
-    if (group.fineTuned) rows.push(makeLeaderboardRow(group.fineTuned.entry, group.fineTuned.metricKey, 'fine-tuned'));
+  for (const item of byKey.values()) {
+    rows.push(makeLeaderboardRow(item.entry, item.metricKey, item.variant));
   }
 
   rows.sort((a, b) => (b.score ?? -Infinity) - (a.score ?? -Infinity));
@@ -255,7 +341,7 @@ function sortLeaderboardEntries(entries) {
   });
 }
 
-const CATEGORY_KEYS = ['f1', 'map', 'precision', 'recall'];
+const CATEGORY_KEYS = ['f1', 'map', 'precision', 'recall', 'miou'];
 
 // Ranks entries by a single category's score, independently of the other categories and of
 // the legacy single-metric rank — an entry that doesn't report this category gets a null
@@ -287,15 +373,33 @@ function buildGlobalPerformanceRecords(performanceDatasets, metadataLookup) {
     const total = entries.length;
     if (total === 0) continue;
 
-    const percentilesByCategory = Object.fromEntries(
-      CATEGORY_KEYS.map((key) => [key, computeCategoryPercentiles(entries, key)])
-    );
-
-    const meta = metadataLookup.get(datasetName) ?? { crop_types: null, machine_learning_task: null };
+    // Percentiles rank a run only against runs of the same protocol (variant + sampling), so a
+    // zero-shot run is never placed against fine-tuned or full-dataset runs on the same dataset.
+    const percentilesByIndex = new Map();
+    const groups = new Map();
     entries.forEach((entry, index) => {
-      const percentiles = Object.fromEntries(
-        CATEGORY_KEYS.map((key) => [key, percentilesByCategory[key].get(index) ?? null])
-      );
+      const groupKey = `${entry.variant}|||${normalizeSampling(entry.sampling)}`;
+      if (!groups.has(groupKey)) groups.set(groupKey, []);
+      groups.get(groupKey).push({ entry, index });
+    });
+    for (const members of groups.values()) {
+      const groupEntries = members.map((m) => m.entry);
+      for (const key of CATEGORY_KEYS) {
+        computeCategoryPercentiles(groupEntries, key).forEach((pct, localIndex) => {
+          const globalIndex = members[localIndex].index;
+          if (!percentilesByIndex.has(globalIndex)) percentilesByIndex.set(globalIndex, {});
+          percentilesByIndex.get(globalIndex)[key] = pct;
+        });
+      }
+    }
+
+    const meta = metadataLookup.get(datasetName) ?? { crop_types: null, machine_learning_task: null, num_classes: null };
+    entries.forEach((entry, index) => {
+      const pctForIndex = percentilesByIndex.get(index) ?? {};
+      const percentiles = Object.fromEntries(CATEGORY_KEYS.map((key) => [key, pctForIndex[key] ?? null]));
+      const quality = entry._entry
+        ? runQuality(entry._entry, meta.num_classes, meta.machine_learning_task)
+        : { n: null, chance: null, skipRate: null };
       records.push({
         model: entry.model.trim(),
         dataset: datasetName,
@@ -305,6 +409,7 @@ function buildGlobalPerformanceRecords(performanceDatasets, metadataLookup) {
         machine_learning_task: meta.machine_learning_task,
         benchmarkId: entry.benchmarkId ?? null,
         variant: entry.variant === 'zero-shot' || entry.variant === 'fine-tuned' ? entry.variant : null,
+        sampling: normalizeSampling(entry.sampling),
         // isOptimized(), not Boolean() — a pre-built {leaderboard:[...]} entry may still encode
         // this as the raw "yes"/"no" string convention (see isOptimized above), and Boolean("no")
         // is true.
@@ -313,6 +418,9 @@ function buildGlobalPerformanceRecords(performanceDatasets, metadataLookup) {
         splitBreakdown: toText(entry.splitBreakdown),
         datasetConfig: toText(entry.datasetConfig),
         notes: toText(entry.notes),
+        n: quality.n,
+        chance: quality.chance,
+        skipRate: quality.skipRate,
       });
     });
   }

@@ -112,6 +112,18 @@ function isExternalDataset(dataset: Dataset) {
 }
 
 function formatLoaderInstructions(dataset: Dataset) {
+	if (isExternalDataset(dataset)) {
+		const lic = (dataset.license ?? '').toLowerCase();
+		const extraArgs = lic.includes('-nc')
+			? ', allow_noncommercial=True'
+			: !lic || lic === 'unknown' || lic === 'other'
+				? ', allow_unknown_license=True'
+				: '';
+		return {
+			title: 'Download from original source via AgML',
+			code: `from agml.data import load_external_dataset\nds = load_external_dataset("${dataset.name}"${extraArgs})\n# Inspect files & size first without downloading:\n# info = load_external_dataset("${dataset.name}", dry_run=True${extraArgs})`,
+		};
+	}
 	if (dataset.source === 'huggingface') {
 		if (dataset.dataset_type === 'vlm') {
 			// Datasets with several Hugging Face configs list them in `hf_configs`; the rest only have "default".
@@ -1409,21 +1421,13 @@ export function DatasetMetadataModal({
 					</section>
 				)}
 
-				{(dataset.stats_mean || dataset.stats_std) && (
-					<section className={styles.section}>
-						<h3 className={styles.sectionTitle}>Stats</h3>
-						<p className={styles.bodyText}>
-							<span className={styles.inlineLabel}>Mean:</span> {formatArray(dataset.stats_mean)}
-						</p>
-						<p className={styles.bodyText}>
-							<span className={styles.inlineLabel}>Std:</span> {formatArray(dataset.stats_std)}
-						</p>
-					</section>
-				)}
-
 				<section className={styles.section}>
 					<h3 className={styles.sectionTitle}>
-						{dataset.sensor_modality === 'point_cloud' ? 'Sample point cloud' : 'Sample image'}
+						{dataset.sensor_modality === 'point_cloud'
+							? 'Sample point cloud'
+							: hasExampleImage(dataset.examples_image_url) && !exampleImageFailed
+								? 'Sample image'
+								: 'Dataset overview'}
 					</h3>
 					{dataset.sensor_modality === 'point_cloud' && dataset.point_cloud_sample_url ? (
 						<PointCloudPlot3D sampleUrl={dataset.point_cloud_sample_url} />
@@ -1436,21 +1440,24 @@ export function DatasetMetadataModal({
 								onError={() => setExampleImageFailed(true)}
 							/>
 						</figure>
+					) : dataset.description ? (
+						<p className={styles.bodyText}>{dataset.description}</p>
 					) : (
 						<p className={styles.bodyText}>No example image is available for this dataset.</p>
 					)}
 				</section>
 
-				{isExternalDataset(dataset) ? (
+				{isExternalDataset(dataset) && (
 					<section className={styles.section}>
-						<h3 className={styles.sectionTitle}>Get the data</h3>
+						<h3 className={styles.sectionTitle}>External hosting notice</h3>
 						<p className={styles.externalDisclaimer}>
-							This dataset is hosted externally and is not rehosted by AgML. AgML makes no claims about its
-							quality, accuracy, or availability — please review the original source
-							documentation before use.
+							This dataset is hosted externally and is not rehosted by AgML. AgML downloads directly from the
+							author&apos;s repository and makes no claims about its quality, accuracy, or availability — please
+							review the original source documentation and license before use.
 						</p>
 					</section>
-				) : (
+				)}
+
 				<section className={styles.section}>
 					<h3 className={styles.sectionTitle}>{loader.title}</h3>
 					<div className={styles.snippetRow}>
@@ -1468,7 +1475,6 @@ export function DatasetMetadataModal({
 						</button>
 					</div>
 				</section>
-				)}
 
 				{(dataset.documentation || dataset.hf_link || parentDatasetUrl || (isExternalDataset(dataset) && dataset.data_link)) && (
 					<div className={styles.linkRow}>
@@ -1499,7 +1505,7 @@ export function DatasetMetadataModal({
 
 				<section className={styles.section}>
 					<h3 className={styles.sectionTitle}>
-						Leaderboard{datasetPerformance.data?.metric ? ` — ${datasetPerformance.data.metric}` : ''}
+						Model Benchmarks{datasetPerformance.data?.metric ? ` — ${datasetPerformance.data.metric}` : ''}
 					</h3>
 					{datasetPerformance.loading ? (
 						<p className={styles.bodyText}>Loading leaderboard…</p>

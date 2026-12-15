@@ -164,7 +164,7 @@ export interface ImageClassificationBenchmark {
 // metric shapes later.
 export type BenchmarkData = ImageClassificationBenchmark;
 
-type BenchmarkResults = Record<string, BenchmarkData>;
+export type BenchmarkResults = Record<string, BenchmarkData>;
 
 // One row per sample from a UMAP projection. 2D files omit `z`.
 export interface EmbedPoint {
@@ -374,4 +374,28 @@ export function useBenchmark(datasetName: string | null): BenchmarkState {
 	}, [datasetName, resultsUrl, embeddingsUrl]);
 
 	return state;
+}
+
+export function useAllBenchmarks(): {
+	data: BenchmarkResults;
+	loading: boolean;
+} {
+	const resultsUrl = useBaseUrl("/data/dataset-benchmarking/results.json");
+	const [data, setData] = useState<BenchmarkResults>({});
+	const [loading, setLoading] = useState(true);
+
+	useEffect(() => {
+		let cancelled = false;
+		setLoading(true);
+		loadResults(resultsUrl).then((results) => {
+			if (cancelled) return;
+			setData(results);
+			setLoading(false);
+		});
+		return () => {
+			cancelled = true;
+		};
+	}, [resultsUrl]);
+
+	return { data, loading };
 }

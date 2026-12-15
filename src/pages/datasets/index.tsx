@@ -5,19 +5,86 @@ import { useHistory, useLocation } from '@docusaurus/router';
 import { DatasetMetadataModal } from '../../components/DatasetMetadataModal';
 import { MultiSelectDropdown } from '../../components/MultiSelectDropdown';
 import { DatasetCard } from '../../components/DatasetCard';
+import { ImageSearchPanel } from '../../components/ImageSearchPanel';
+import imageSearchStyles from '../../components/ImageSearchPanel.module.css';
 import cardStyles from '../../components/DatasetCard.module.css';
 import styles from './index.module.css';
-import { computeDatasetStats, datasetGroupKey, filterDatasets, useDatasets } from '../../lib/datasets';
+import {
+  AG_FOCUS_LABELS,
+  computeDatasetStats,
+  datasetGroupKey,
+  filterDatasets,
+  isChildDataset,
+  isGroundTruthDataset,
+  isNonRgbDataset,
+  useDatasets,
+} from '../../lib/datasets';
 import { toDisplayLabel } from '../../lib/labelOverrides';
 import { useSemanticDatasetSearch } from '../../lib/semanticSearch';
+import { useImageSimilaritySearch } from '../../lib/imageSearch';
+import { buildCollectionApiSnippet, buildExplicitListSnippet, isExternalDataset, useTaxonomyData } from '../../lib/collectionCode';
+import { buildTree, resolveDatasets, TREE_KINDS, type TaxonomyDatasetInput, type TreeKind, type TreeNode } from '../../lib/taxonomy';
+
+type CollectionBucket = 'all' | 'rgb_labeled' | 'specialized' | 'ground_truth' | 'unlabeled' | 'external';
+
+const COLLECTION_BUCKETS: { id: CollectionBucket; label: string; banner?: string; bannerLink?: { to: string; text: string } }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'rgb_labeled', label: 'RGB Vision (Labeled)' },
+  {
+    id: 'specialized',
+    label: 'Spectral, Thermal & 3D',
+    banner:
+      'Non-RGB & specialized sensing datasets: multispectral, hyperspectral, thermal, RGB-D / depth, LiDAR / point clouds, SAR, and X-ray.',
+  },
+  {
+    id: 'ground_truth',
+    label: 'Ground Truth / Measurements',
+    banner:
+      'Tabular & numeric field/phenotypic measurement datasets paired with imagery (weight, yield, soil, water stress, root/canopy traits) rather than standard CV labels.',
+    bannerLink: { to: '/ag-stats?tab=field', text: 'View in Ag Stats →' },
+  },
+  {
+    id: 'unlabeled',
+    label: 'Unlabeled / SSL',
+    banner:
+      'Unlabeled agricultural imagery collections (including 56 Image Safari field crop sets) — useful for self-supervised pretraining, domain adaptation, or custom annotation.',
+  },
+  {
+    id: 'external',
+    label: 'Externally Hosted',
+    banner:
+      'Datasets indexed by AgML but hosted externally (DOI, Zenodo, or institutional repositories). Click any card for its external link, license, and size.',
+  },
+];
+
+function isDatasetUnlabeled(dataset: import('../../lib/datasets').Dataset): boolean {
+  return String(dataset.machine_learning_task ?? '').toLowerCase().includes('unlabeled');
+}
+
+function matchesCollectionBucket(
+  dataset: import('../../lib/datasets').Dataset,
+  bucket: CollectionBucket
+): boolean {
+  if (bucket === 'all') return true;
+  if (bucket === 'specialized') return isNonRgbDataset(dataset);
+  if (bucket === 'ground_truth') return isGroundTruthDataset(dataset);
+  if (bucket === 'unlabeled') return isDatasetUnlabeled(dataset);
+  if (bucket === 'external') return isExternalDataset(dataset);
+  // rgb_labeled: directly loadable AgML / HF labeled RGB CV datasets
+  return !isDatasetUnlabeled(dataset) && !isExternalDataset(dataset) && !isNonRgbDataset(dataset) && !isGroundTruthDataset(dataset);
+}
 
 type FilterKind = 'checkbox' | 'dropdown';
+
+type FilterSection = 'primary' | 'more' | 'vlm';
 
 type DatasetFilterConfig = {
   key: string;
   label: string;
   field: keyof import('../../lib/datasets').Dataset;
   kind: FilterKind;
+  section: FilterSection;
+  hint?: string;
   formatOption?: (value: string) => string;
   mode?: 'exact' | 'containsAny';
   // Leave VLM (image-text-to-text) datasets' values out of this filter's options.
@@ -28,49 +95,29 @@ const DATASET_FILTERS: DatasetFilterConfig[] = [
   {
     key: 'ml_task',
     label: 'CV Task',
+    hint: 'Annotation / model task',
     field: 'machine_learning_task',
     kind: 'checkbox',
+    section: 'primary',
     formatOption: (value) => toDisplayLabel(value),
   },
   {
-    key: 'ag_task',
-    label: 'Agricultural Task',
-    field: 'agricultural_task',
+    key: 'ag_focus',
+    label: 'Agricultural Focus',
+    hint: 'Domain problem (independent of CV task)',
+    field: 'display_ag_focus',
     kind: 'dropdown',
-    formatOption: (value) => toDisplayLabel(value),
-    // VLM agricultural tasks are free-form and rarely shared across datasets; keep them out of
-    // the options until they're standardized to a common set.
+    section: 'primary',
+    mode: 'containsAny',
+    formatOption: (value) => AG_FOCUS_LABELS[value] ?? toDisplayLabel(value),
     excludeVlm: true,
   },
   {
     key: 'crop_types',
-    label: 'Crop',
+    label: 'Crop / Species',
     field: 'crop_types',
     kind: 'dropdown',
-    mode: 'containsAny',
-    formatOption: (value) => toDisplayLabel(value),
-  },
-  {
-    key: 'location',
-    label: 'Location',
-    field: 'display_location',
-    kind: 'dropdown',
-    mode: 'containsAny',
-    formatOption: (value) => toDisplayLabel(value),
-  },
-  {
-    key: 'platform',
-    label: 'Platform',
-    field: 'platform',
-    kind: 'dropdown',
-    mode: 'containsAny',
-    formatOption: (value) => toDisplayLabel(value),
-  },
-  {
-    key: 'qa_type',
-    label: 'QA Type',
-    field: 'qa_type',
-    kind: 'dropdown',
+    section: 'more',
     mode: 'containsAny',
     formatOption: (value) => toDisplayLabel(value),
   },
@@ -79,14 +126,25 @@ const DATASET_FILTERS: DatasetFilterConfig[] = [
     label: 'Modality',
     field: 'display_modality',
     kind: 'dropdown',
+    section: 'primary',
     mode: 'containsAny',
     formatOption: (value) => toDisplayLabel(value),
   },
   {
-    key: 'conversation_type',
-    label: 'Conversation Type',
-    field: 'conversation_type',
-    kind: 'checkbox',
+    key: 'platform',
+    label: 'Platform',
+    field: 'platform',
+    kind: 'dropdown',
+    section: 'primary',
+    mode: 'containsAny',
+    formatOption: (value) => toDisplayLabel(value),
+  },
+  {
+    key: 'location',
+    label: 'Location',
+    field: 'display_location',
+    kind: 'dropdown',
+    section: 'more',
     mode: 'containsAny',
     formatOption: (value) => toDisplayLabel(value),
   },
@@ -95,6 +153,7 @@ const DATASET_FILTERS: DatasetFilterConfig[] = [
     label: 'Environment',
     field: 'environment',
     kind: 'checkbox',
+    section: 'more',
     formatOption: (value) => toDisplayLabel(value),
   },
   {
@@ -102,6 +161,7 @@ const DATASET_FILTERS: DatasetFilterConfig[] = [
     label: 'Data Type',
     field: 'real_or_synthetic',
     kind: 'checkbox',
+    section: 'more',
     formatOption: (value) => toDisplayLabel(value),
   },
   {
@@ -109,8 +169,27 @@ const DATASET_FILTERS: DatasetFilterConfig[] = [
     label: 'Augmented',
     field: 'augmented_counterpart',
     kind: 'checkbox',
+    section: 'more',
     formatOption: (value) => (value === 'yes' ? 'Yes' : 'No'),
-  }
+  },
+  {
+    key: 'qa_type',
+    label: 'QA Type',
+    field: 'qa_type',
+    kind: 'dropdown',
+    section: 'vlm',
+    mode: 'containsAny',
+    formatOption: (value) => toDisplayLabel(value),
+  },
+  {
+    key: 'conversation_type',
+    label: 'Conversation Type',
+    field: 'conversation_type',
+    kind: 'checkbox',
+    section: 'vlm',
+    mode: 'containsAny',
+    formatOption: (value) => toDisplayLabel(value),
+  },
 ];
 
 type FilterKey = (typeof DATASET_FILTERS)[number]['key'];
@@ -131,6 +210,7 @@ function getFilterValues(
 
 function CheckboxFilterGroup({
   label,
+  hint,
   options,
   selected,
   onToggle,
@@ -138,6 +218,7 @@ function CheckboxFilterGroup({
   counts,
 }: {
   label: string;
+  hint?: string;
   options: string[];
   selected: string[];
   onToggle: (value: string) => void;
@@ -147,6 +228,7 @@ function CheckboxFilterGroup({
   return (
     <div className={styles.filterGroup}>
       <p className={styles.filterGroupLabel}>{label}</p>
+      {hint && <p className={styles.filterGroupHint}>{hint}</p>}
       <div className={styles.filterGroupOptions}>
         {options.map((option) => (
           <label key={option} className={styles.checkboxRow}>
@@ -322,8 +404,33 @@ export default function DatasetBrowserPage() {
   const qaMaxParam = parseThousands(searchParams.get(QA_MAX_PARAM));
   const qaRangeActive = qaMinParam != null || qaMaxParam != null;
 
+  const treeParam = searchParams.get('tree');
+  const treeKind: TreeKind = TREE_KINDS.some((t) => t.kind === treeParam) ? (treeParam as TreeKind) : 'role';
+  const taxNodeId = searchParams.get('node') ?? '';
+
+  const setTreeKind = (next: TreeKind) => {
+    setSearchParams((prev) => {
+      const p = new URLSearchParams(prev);
+      if (next === 'role') p.delete('tree');
+      else p.set('tree', next);
+      p.delete('node');
+      return p;
+    });
+  };
+
+  const setTaxNodeId = (id: string) => {
+    setSearchParams((prev) => {
+      const p = new URLSearchParams(prev);
+      if (id) p.set('node', id);
+      else p.delete('node');
+      return p;
+    });
+  };
+
   const activeFilterCount =
-    DATASET_FILTERS.reduce((count, filter) => count + selections[filter.key].length, 0) + (qaRangeActive ? 1 : 0);
+    DATASET_FILTERS.reduce((count, filter) => count + selections[filter.key].length, 0) +
+    (qaRangeActive ? 1 : 0) +
+    (taxNodeId ? 1 : 0);
   const hasActiveFilters = Boolean(qDeferred || activeFilterCount);
 
   const clearFilters = () => {
@@ -332,6 +439,22 @@ export default function DatasetBrowserPage() {
   };
 
   const safeData = Array.isArray(data) ? data : [];
+  const { taxonomy, inatag } = useTaxonomyData();
+
+  const taxonomyTree = useMemo(() => {
+    if (!taxonomy || safeData.length === 0) return null;
+    const inputs: TaxonomyDatasetInput[] = safeData
+      .filter((d) => !isChildDataset(d))
+      .map((d) => ({ name: d.name, crop_types: d.crop_types }));
+    const resolved = resolveDatasets(inputs, taxonomy, inatag);
+    return buildTree(treeKind, resolved.resolved, taxonomy, { includeINatAg: false });
+  }, [taxonomy, inatag, safeData, treeKind]);
+
+  const selectedTaxNode: TreeNode | null = useMemo(() => {
+    if (!taxonomyTree || !taxNodeId) return null;
+    return taxonomyTree.byId.get(taxNodeId) ?? null;
+  }, [taxonomyTree, taxNodeId]);
+
   const stats = useMemo(() => computeDatasetStats(safeData), [safeData]);
   const filterOptions = useMemo(
     () =>
@@ -393,14 +516,83 @@ export default function DatasetBrowserPage() {
     });
   };
 
-  const fieldFilteredOnly = useMemo(() => {
-    const out = filterDatasets(safeData, { fieldFilters: fieldFilterConfigs, includeChildren: false });
+  const collectionParam = searchParams.get('collection');
+  const activeCollection: CollectionBucket =
+    collectionParam === 'labeled' || collectionParam === 'rgb_labeled'
+      ? 'rgb_labeled'
+      : collectionParam === 'specialized' ||
+          collectionParam === 'ground_truth' ||
+          collectionParam === 'unlabeled' ||
+          collectionParam === 'external'
+        ? collectionParam
+        : 'all';
+  const setActiveCollection = (bucket: CollectionBucket) => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (bucket === 'all') next.delete('collection');
+      else next.set('collection', bucket);
+      return next;
+    });
+  };
+
+  const collectionCounts = useMemo(() => {
+    const buckets: CollectionBucket[] = ['all', 'rgb_labeled', 'specialized', 'ground_truth', 'unlabeled', 'external'];
+    const counts = {} as Record<CollectionBucket, number>;
+    const topLevel = filterDatasets(safeData, { includeChildren: false });
+    for (const bucket of buckets) {
+      counts[bucket] = new Set(
+        topLevel.filter((d) => matchesCollectionBucket(d, bucket)).map(datasetGroupKey)
+      ).size;
+    }
+    return counts;
+  }, [safeData]);
+
+  const preTaxonomyFiltered = useMemo(() => {
+    const out = filterDatasets(safeData, { fieldFilters: fieldFilterConfigs, includeChildren: false })
+      .filter((dataset) => matchesCollectionBucket(dataset, activeCollection));
     if (!qaRangeActive) return out;
     // Datasets without a QA pair count (i.e. vision datasets) drop out once the range is narrowed.
     const low = (qaMinParam ?? 0) * 1000;
     const high = qaMaxParam != null ? qaMaxParam * 1000 : Infinity;
     return out.filter((dataset) => dataset.num_qa_pairs != null && dataset.num_qa_pairs >= low && dataset.num_qa_pairs <= high);
-  }, [safeData, fieldFilterConfigs, qaRangeActive, qaMinParam, qaMaxParam]);
+  }, [safeData, fieldFilterConfigs, activeCollection, qaRangeActive, qaMinParam, qaMaxParam]);
+
+  const preTaxonomyWithQuery = useMemo(
+    () => filterDatasets(preTaxonomyFiltered, { q: qDeferred || undefined }),
+    [preTaxonomyFiltered, qDeferred]
+  );
+
+  // Flatten top 2 levels of the active taxonomy tree with live counts matching active collection/filters/query.
+  const taxonomyOptions = useMemo(() => {
+    if (!taxonomyTree) return [];
+    const allowed = new Set(preTaxonomyWithQuery.map((d) => d.name));
+    const countNode = (node: TreeNode) => {
+      let n = 0;
+      for (const name of node.datasets) {
+        if (allowed.has(name)) n += 1;
+      }
+      return n;
+    };
+    const items: { id: string; label: string; count: number; depth: number }[] = [];
+    for (const child of taxonomyTree.root.children) {
+      const cCount = countNode(child);
+      if (cCount > 0 || child.id === taxNodeId) {
+        items.push({ id: child.id, label: child.label, count: cCount, depth: 0 });
+      }
+      for (const grand of child.children) {
+        const gCount = countNode(grand);
+        if (gCount > 0 || grand.id === taxNodeId) {
+          items.push({ id: grand.id, label: grand.label, count: gCount, depth: 1 });
+        }
+      }
+    }
+    return items;
+  }, [taxonomyTree, preTaxonomyWithQuery, taxNodeId]);
+
+  const fieldFilteredOnly = useMemo(() => {
+    if (!selectedTaxNode) return preTaxonomyFiltered;
+    return preTaxonomyFiltered.filter((dataset) => selectedTaxNode.datasets.has(dataset.name));
+  }, [preTaxonomyFiltered, selectedTaxNode]);
 
   // Instant baseline — exact substring-match behavior. Always computed so results never blank
   // out while the semantic engine (model + index, ~46MB on first activation) is loading, or if
@@ -429,7 +621,25 @@ export default function DatasetBrowserPage() {
   // every dataset the semantic engine ranked highly) `ordered` falls through entirely to
   // `substringFiltered`'s plain substring-match order, and the "Ranked by relevance" badge
   // (below) must not claim credit for an ordering it didn't produce.
+  const [imagePanelOpen, setImagePanelOpen] = useState(false);
+  const imageSearch = useImageSimilaritySearch();
+
+  const imageMatchByDataset = useMemo(() => {
+    if (!imageSearch.matches) return null;
+    return new Map(imageSearch.matches.map((m) => [m.dataset, m]));
+  }, [imageSearch.matches]);
+
   const { filtered, semanticRankApplied } = useMemo(() => {
+    if (imageSearch.matches && imageMatchByDataset) {
+      const byName = new Map(substringFiltered.map((d) => [d.name, d]));
+      const ordered: typeof substringFiltered = [];
+      for (const match of imageSearch.matches) {
+        const ds = byName.get(match.dataset);
+        if (ds) ordered.push(ds);
+      }
+      return { filtered: ordered, semanticRankApplied: false };
+    }
+
     const query = qDeferred.trim();
     if (!query || semanticOrder?.query !== query) {
       return { filtered: substringFiltered, semanticRankApplied: false };
@@ -455,7 +665,7 @@ export default function DatasetBrowserPage() {
       }
     }
     return { filtered: ordered, semanticRankApplied };
-  }, [qDeferred, semanticOrder, substringFiltered, fieldFilteredOnly]);
+  }, [qDeferred, semanticOrder, substringFiltered, fieldFilteredOnly, imageSearch.matches, imageMatchByDataset]);
 
   const INITIAL_SHOW = 60;
   const [showCount, setShowCount] = useState(INITIAL_SHOW);
@@ -497,6 +707,118 @@ export default function DatasetBrowserPage() {
     setShowCount(INITIAL_SHOW);
   }, [qDeferred, activeFilterCount]);
 
+  const primaryFilters = useMemo(() => DATASET_FILTERS.filter((f) => f.section === 'primary'), []);
+  const moreFilters = useMemo(() => DATASET_FILTERS.filter((f) => f.section === 'more'), []);
+  const vlmFilters = useMemo(() => DATASET_FILTERS.filter((f) => f.section === 'vlm'), []);
+
+  const moreActiveCount = moreFilters.reduce((n, f) => n + selections[f.key].length, 0);
+  const showVlmFilters =
+    selections.ml_task.includes('image_text_to_text') ||
+    vlmFilters.some((f) => selections[f.key].length > 0) ||
+    qaRangeActive;
+
+  const [codePanelOpen, setCodePanelOpen] = useState(false);
+  const [codeTab, setCodeTab] = useState<'api' | 'explicit'>('api');
+  const [copiedCode, setCopiedCode] = useState(false);
+
+  const loadableFiltered = useMemo(
+    () => filtered.filter((dataset) => !isExternalDataset(dataset)),
+    [filtered]
+  );
+  const externalFilteredCount = filtered.length - loadableFiltered.length;
+
+  const activeCollectionCode = useMemo(() => {
+    if (codeTab === 'explicit') return buildExplicitListSnippet(filtered);
+    return buildCollectionApiSnippet({
+      node: selectedTaxNode,
+      labels: selectedTaxNode ? Array.from(selectedTaxNode.labels).sort() : [],
+      crops: selections.crop_types,
+      mlTask: selections.ml_task,
+      agFocus: selections.ag_focus,
+      modality: selections.modality,
+      platform: selections.platform,
+      country: selections.location,
+      environment: selections.environment,
+      source: activeCollection === 'external' ? 'doi' : undefined,
+      includeUnlabeled: activeCollection === 'unlabeled' || activeCollection === 'external',
+      includeExternal: externalFilteredCount > 0,
+    });
+  }, [codeTab, filtered, selectedTaxNode, selections, activeCollection, externalFilteredCount]);
+
+  const handleCopyCollectionCode = () => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(activeCollectionCode).then(() => {
+        setCopiedCode(true);
+        setTimeout(() => setCopiedCode(false), 1800);
+      });
+    }
+  };
+
+  const activeChips = useMemo(() => {
+    const chips: { id: string; group: string; label: string; onRemove: () => void }[] = [];
+    if (qDeferred.trim()) {
+      chips.push({
+        id: 'q',
+        group: 'Search',
+        label: qDeferred.trim(),
+        onRemove: () => setQLocal(''),
+      });
+    }
+    if (selectedTaxNode) {
+      chips.push({
+        id: `tax:${selectedTaxNode.id}`,
+        group: selectedTaxNode.level,
+        label: selectedTaxNode.label,
+        onRemove: () => setTaxNodeId(''),
+      });
+    }
+    for (const filter of DATASET_FILTERS) {
+      for (const value of selections[filter.key]) {
+        chips.push({
+          id: `${filter.key}:${value}`,
+          group: filter.label,
+          label: filter.formatOption ? filter.formatOption(value) : value,
+          onRemove: () => toggleMultiFilter(filter.key, value),
+        });
+      }
+    }
+    if (qaRangeActive) {
+      chips.push({
+        id: 'qa_range',
+        group: 'QA Pairs',
+        label: `${qaRange[0]}k–${qaRange[1]}k`,
+        onRemove: () => setQaRange([QA_SLIDER_MIN, qaSliderMax]),
+      });
+    }
+    return chips;
+  }, [qDeferred, selectedTaxNode, selections, qaRangeActive, qaRange, qaSliderMax]);
+
+  const renderFilterControl = (filter: DatasetFilterConfig) =>
+    filter.kind === 'checkbox' ? (
+      <CheckboxFilterGroup
+        key={filter.key}
+        label={filter.label}
+        hint={filter.hint}
+        options={filterOptions[filter.key]}
+        selected={selections[filter.key]}
+        onToggle={(value) => toggleMultiFilter(filter.key, value)}
+        formatOption={filter.formatOption}
+        counts={filterCounts[filter.key]}
+      />
+    ) : (
+      <div key={filter.key} className={styles.filterGroup}>
+        <MultiSelectDropdown
+          label={filter.label}
+          options={filterOptions[filter.key]}
+          selected={selections[filter.key]}
+          onToggle={(value) => toggleMultiFilter(filter.key, value)}
+          formatOption={filter.formatOption}
+          counts={filterCounts[filter.key]}
+        />
+        {filter.hint && <p className={styles.filterGroupHintBelow}>{filter.hint}</p>}
+      </div>
+    );
+
   return (
     <Layout title="Dataset Search" description="Browse AgML datasets by task, platform, and modality.">
       <div className={styles.page}>
@@ -516,6 +838,20 @@ export default function DatasetBrowserPage() {
             onFocus={activateSemanticSearch}
             className={styles.searchInput}
           />
+          <button
+            type="button"
+            className={styles.clearButton}
+            onClick={() => {
+              setImagePanelOpen((open) => {
+                const next = !open;
+                if (next) imageSearch.preload();
+                return next;
+              });
+            }}
+            aria-expanded={imagePanelOpen || imageSearch.previewUrl != null}
+          >
+            {imageSearch.matches ? 'Image search active' : 'Search by image'}
+          </button>
           <div className={styles.toolbarRight}>
             {semanticStatus === 'loading' && (
               <span className={styles.semanticBadge} aria-live="polite">
@@ -540,39 +876,185 @@ export default function DatasetBrowserPage() {
           </div>
         </div>
 
+        {(imagePanelOpen || imageSearch.previewUrl != null) && (
+          <ImageSearchPanel
+            status={imageSearch.status}
+            modelReady={imageSearch.modelReady}
+            error={imageSearch.error}
+            previewUrl={imageSearch.previewUrl}
+            fileName={imageSearch.fileName}
+            matchCount={imageSearch.matches ? filtered.length : null}
+            indexedCount={imageSearch.indexedCount}
+            onSelectFile={imageSearch.searchByFile}
+            onClear={imageSearch.clear}
+            onClose={() => {
+              imageSearch.clear();
+              setImagePanelOpen(false);
+            }}
+          />
+        )}
+
         <div className={styles.body}>
           <aside className={styles.sidebar}>
-            {DATASET_FILTERS.map((filter) => (
-              <Fragment key={filter.key}>
-              {/* QA Pairs isn't a field filter, so it's slotted in right before Conversation Type. */}
-              {filter.key === 'conversation_type' && qaSliderMax > QA_SLIDER_MIN && (
-                <RangeSliderFilter label="QA Pairs" min={QA_SLIDER_MIN} max={qaSliderMax} value={qaRange} onChange={setQaRange} />
-              )}
-              {filter.kind === 'checkbox' ? (
-                <CheckboxFilterGroup
-                  label={filter.label}
-                  options={filterOptions[filter.key]}
-                  selected={selections[filter.key]}
-                  onToggle={(value) => toggleMultiFilter(filter.key, value)}
-                  formatOption={filter.formatOption}
-                  counts={filterCounts[filter.key]}
-                />
-              ) : (
-                <div className={styles.filterGroup}>
-                  <MultiSelectDropdown
-                    label={filter.label}
-                    options={filterOptions[filter.key]}
-                    selected={selections[filter.key]}
-                    onToggle={(value) => toggleMultiFilter(filter.key, value)}
-                    formatOption={filter.formatOption}
-                  />
+            {taxonomyTree && (
+              <div className={styles.taxonomyGroupBox}>
+                <p className={styles.filterGroupLabel}>Group by Taxonomy</p>
+                <div className={styles.taxKindRow} role="tablist" aria-label="Taxonomy grouping">
+                  {TREE_KINDS.map((t) => (
+                    <button
+                      key={t.kind}
+                      type="button"
+                      role="tab"
+                      aria-selected={treeKind === t.kind}
+                      className={`${styles.taxKindButton} ${treeKind === t.kind ? styles.taxKindButtonActive : ''}`}
+                      onClick={() => setTreeKind(t.kind)}
+                    >
+                      {t.kind === 'role' ? 'Role' : t.kind === 'group' ? 'Crop Group' : 'Botanical'}
+                    </button>
+                  ))}
                 </div>
-              )}
-              </Fragment>
-            ))}
+                <select
+                  className={styles.taxSelect}
+                  aria-label="Select taxonomy group or family"
+                  value={taxNodeId}
+                  onChange={(e) => setTaxNodeId(e.target.value)}
+                >
+                  <option value="">All ({preTaxonomyWithQuery.length})</option>
+                  {taxonomyOptions.map((opt) => (
+                    <option key={opt.id} value={opt.id}>
+                      {opt.depth === 1 ? `  └ ${opt.label}` : opt.label} ({opt.count})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {primaryFilters.map(renderFilterControl)}
+
+            {showVlmFilters && (
+              <div className={styles.vlmSection}>
+                <p className={styles.sidebarSectionHeading}>VLM Filters</p>
+                {vlmFilters.map((filter) => (
+                  <Fragment key={filter.key}>
+                    {filter.key === 'conversation_type' && qaSliderMax > QA_SLIDER_MIN && (
+                      <RangeSliderFilter label="QA Pairs" min={QA_SLIDER_MIN} max={qaSliderMax} value={qaRange} onChange={setQaRange} />
+                    )}
+                    {renderFilterControl(filter)}
+                  </Fragment>
+                ))}
+              </div>
+            )}
+
+            <details className={styles.moreFilters} open={moreActiveCount > 0 || undefined}>
+              <summary className={styles.moreFiltersSummary}>
+                <span>More filters</span>
+                {moreActiveCount > 0 && <span className={styles.moreFiltersBadge}>{moreActiveCount}</span>}
+              </summary>
+              <div className={styles.moreFiltersBody}>
+                {moreFilters.map(renderFilterControl)}
+              </div>
+            </details>
           </aside>
 
           <section className={styles.results}>
+            <div className={styles.collectionHeaderRow}>
+              <div className={styles.collectionBar} role="tablist" aria-label="Dataset collection">
+                {COLLECTION_BUCKETS.map((bucket) => (
+                  <button
+                    key={bucket.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeCollection === bucket.id}
+                    className={`${styles.collectionTab} ${activeCollection === bucket.id ? styles.collectionTabActive : ''}`}
+                    onClick={() => setActiveCollection(bucket.id)}
+                  >
+                    <span>{bucket.label}</span>
+                    <span className={styles.collectionCount}>{collectionCounts[bucket.id].toLocaleString()}</span>
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                className={styles.loadCodeButton}
+                aria-expanded={codePanelOpen}
+                onClick={() => setCodePanelOpen((open) => !open)}
+              >
+                {codePanelOpen ? 'Hide load code ▴' : `Load in Python (${filtered.length}) ▾`}
+              </button>
+            </div>
+            {codePanelOpen && (
+              <section className={styles.codePanel} aria-label="Load matching datasets in Python">
+                <div className={styles.codePanelHeader}>
+                  <div className={styles.codeTabs} role="tablist" aria-label="Loader snippet format">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={codeTab === 'api'}
+                      className={`${styles.codeTab} ${codeTab === 'api' ? styles.codeTabActive : ''}`}
+                      onClick={() => setCodeTab('api')}
+                    >
+                      AgML Collection API
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={codeTab === 'explicit'}
+                      className={`${styles.codeTab} ${codeTab === 'explicit' ? styles.codeTabActive : ''}`}
+                      onClick={() => setCodeTab('explicit')}
+                    >
+                      Explicit Dataset List ({filtered.length})
+                    </button>
+                  </div>
+                  <button type="button" className={styles.copyCodeButton} onClick={handleCopyCollectionCode}>
+                    {copiedCode ? 'Copied!' : 'Copy snippet'}
+                  </button>
+                </div>
+                <p className={styles.codeMeta}>
+                  {loadableFiltered.length.toLocaleString()} via AgML / Hugging Face
+                  {externalFilteredCount > 0
+                    ? ` · ${externalFilteredCount.toLocaleString()} via original external repositories (load_external_dataset)`
+                    : ''}
+                </p>
+                <pre className={styles.codeBlock}>
+                  <code>{activeCollectionCode}</code>
+                </pre>
+              </section>
+            )}
+            {(() => {
+              const activeBucketObj = COLLECTION_BUCKETS.find((b) => b.id === activeCollection);
+              if (!activeBucketObj?.banner) return null;
+              return (
+                <p className={styles.collectionBanner}>
+                  {activeBucketObj.banner}
+                  {activeBucketObj.bannerLink && (
+                    <>
+                      {' '}
+                      <Link to={activeBucketObj.bannerLink.to}>{activeBucketObj.bannerLink.text}</Link>
+                    </>
+                  )}
+                </p>
+              );
+            })()}
+            {activeChips.length > 0 && (
+              <div className={styles.activeChipsBar} aria-label="Active filters">
+                {activeChips.map((chip) => (
+                  <span key={chip.id} className={styles.activeChip}>
+                    <span className={styles.activeChipGroup}>{chip.group}:</span> {chip.label}
+                    <button
+                      type="button"
+                      className={styles.activeChipRemove}
+                      aria-label={`Remove ${chip.group} filter ${chip.label}`}
+                      onClick={chip.onRemove}
+                    >
+                      ×
+                    </button>
+                  </span>
+                ))}
+                <button type="button" className={styles.activeChipsClear} onClick={clearFilters}>
+                  Clear all
+                </button>
+              </div>
+            )}
             {loading && <p className={styles.status}>Loading datasets…</p>}
             {error && <p className={styles.status}>Error: {error.message}</p>}
             {!loading && !error && (
@@ -581,9 +1063,35 @@ export default function DatasetBrowserPage() {
                   <p className={styles.status}>No datasets match the current filters.</p>
                 ) : (
                   <div className={cardStyles.cardGrid}>
-                    {displayed.map((dataset) => (
-                      <DatasetCard key={dataset.name} dataset={dataset} onOpen={(trigger) => openDataset(dataset.name, trigger)} />
-                    ))}
+                    {displayed.map((dataset) => {
+                      const match = imageMatchByDataset?.get(dataset.name);
+                      if (!match) {
+                        return (
+                          <DatasetCard
+                            key={dataset.name}
+                            dataset={dataset}
+                            onOpen={(trigger) => openDataset(dataset.name, trigger)}
+                          />
+                        );
+                      }
+                      const pct = Math.max(0, Math.round(match.score * 100));
+                      return (
+                        <div key={dataset.name} className={imageSearchStyles.cardWithMatch}>
+                          <div className={imageSearchStyles.matchBadgeRow}>
+                            <span>{pct}% visual match</span>
+                            {match.matchedLabel && (
+                              <span className={imageSearchStyles.matchLabel} title={match.matchedLabel}>
+                                {match.matchedLabel}
+                              </span>
+                            )}
+                          </div>
+                          <DatasetCard
+                            dataset={dataset}
+                            onOpen={(trigger) => openDataset(dataset.name, trigger)}
+                          />
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
                 {hasMore && (

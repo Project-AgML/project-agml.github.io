@@ -10,7 +10,9 @@ import { DatasetMetadataModal } from '../../components/DatasetMetadataModal';
 import { DatasetMap } from '../../components/DatasetMap';
 import { TaxonomyAbout } from '../../components/TaxonomyAbout';
 import { TaxonomyTreeDiagram } from '../../components/TaxonomyTreeDiagram';
-import { isChildDataset, useDatasets, type Dataset } from '../../lib/datasets';
+import { AG_FOCUS_LABELS, isChildDataset, useDatasets, type Dataset } from '../../lib/datasets';
+import { toDisplayLabel } from '../../lib/labelOverrides';
+import { buildCollectionApiSnippet, buildExplicitListSnippet, isExternalDataset } from '../../lib/collectionCode';
 import { datasetIso3s, decodeCountries, ISO3_NAME, type CountryShapes } from '../../lib/geo';
 import {
   ancestorsOf,
@@ -221,7 +223,28 @@ function NodeDetail({
   onCountryChange: (iso3: string | null) => void;
 }) {
   const [showCount, setShowCount] = useState(CARD_PAGE);
-  useEffect(() => setShowCount(CARD_PAGE), [node.id, country]);
+  const [mlTaskFilter, setMlTaskFilter] = useState('');
+  const [agFocusFilter, setAgFocusFilter] = useState('');
+  const [modalityFilter, setModalityFilter] = useState('');
+  const [platformFilter, setPlatformFilter] = useState('');
+  const [loadableOnly, setLoadableOnly] = useState(false);
+  const [codeTab, setCodeTab] = useState<'api' | 'explicit'>('api');
+  const [codeOpen, setCodeOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    setShowCount(CARD_PAGE);
+    setMlTaskFilter('');
+    setAgFocusFilter('');
+    setModalityFilter('');
+    setPlatformFilter('');
+    setCopied(false);
+  }, [node.id]);
+
+  useEffect(() => {
+    setShowCount(CARD_PAGE);
+    setCopied(false);
+  }, [country, mlTaskFilter, agFocusFilter, modalityFilter, platformFilter, loadableOnly]);
 
   const nodeDatasets = useMemo(
     () =>
@@ -232,10 +255,55 @@ function NodeDetail({
     [node, datasets]
   );
 
-  const shownDatasets = useMemo(
+  const countryDatasets = useMemo(
     () => (country ? nodeDatasets.filter((d) => datasetIso3s(d.country).includes(country)) : nodeDatasets),
     [nodeDatasets, country]
   );
+
+  const criteriaOptions = useMemo(() => {
+    const mlTasks = new Map<string, number>();
+    const agFoci = new Map<string, number>();
+    const modalities = new Map<string, number>();
+    const platforms = new Map<string, number>();
+    for (const d of countryDatasets) {
+      if (d.machine_learning_task) {
+        mlTasks.set(d.machine_learning_task, (mlTasks.get(d.machine_learning_task) ?? 0) + 1);
+      }
+      for (const f of d.display_ag_focus ?? []) {
+        agFoci.set(f, (agFoci.get(f) ?? 0) + 1);
+      }
+      for (const m of d.display_modality ?? []) {
+        modalities.set(m, (modalities.get(m) ?? 0) + 1);
+      }
+      for (const p of d.platform ?? []) {
+        platforms.set(p, (platforms.get(p) ?? 0) + 1);
+      }
+    }
+    const sortEntries = (m: Map<string, number>) => Array.from(m.entries()).sort((a, b) => b[1] - a[1]);
+    return {
+      mlTasks: sortEntries(mlTasks),
+      agFoci: sortEntries(agFoci),
+      modalities: sortEntries(modalities),
+      platforms: sortEntries(platforms),
+    };
+  }, [countryDatasets]);
+
+  const shownDatasets = useMemo(
+    () =>
+      countryDatasets.filter((d) => {
+        if (mlTaskFilter && d.machine_learning_task !== mlTaskFilter) return false;
+        if (agFocusFilter && !(d.display_ag_focus ?? []).includes(agFocusFilter)) return false;
+        if (modalityFilter && !(d.display_modality ?? []).includes(modalityFilter)) return false;
+        if (platformFilter && !(d.platform ?? []).includes(platformFilter)) return false;
+        if (loadableOnly && isExternalDataset(d)) return false;
+        return true;
+      }),
+    [countryDatasets, mlTaskFilter, agFocusFilter, modalityFilter, platformFilter, loadableOnly]
+  );
+
+  const loadableDatasets = useMemo(() => shownDatasets.filter((d) => !isExternalDataset(d)), [shownDatasets]);
+  const externalCount = shownDatasets.length - loadableDatasets.length;
+  const hasCriteriaFilters = Boolean(mlTaskFilter || agFocusFilter || modalityFilter || platformFilter || loadableOnly);
 
   // A leaf has no structure to draw, so it always shows the map.
   const hasTree = node.children.length > 0;
@@ -243,6 +311,65 @@ function NodeDetail({
 
   const crumbs = ancestorsOf(node);
   const labels = Array.from(node.labels).sort();
+
+  const subtreeLabels = useMemo(() => {
+    const acc = new Set<string>();
+    const visit = (n: TreeNode) => {
+      for (const l of n.labels) acc.add(l);
+      for (const child of n.children) visit(child);
+    };
+    visit(node);
+    return Array.from(acc).sort();
+  }, [node]);
+
+  const datasetSearchHref = useMemo(() => {
+    const params = new URLSearchParams();
+    if (node.id && subtreeLabels.length > 0 && subtreeLabels.length <= 20) {
+      for (const l of subtreeLabels) params.append('crop_types', l);
+    } else if (node.id && labels.length > 0) {
+      for (const l of labels.slice(0, 20)) params.append('crop_types', l);
+    }
+    if (mlTaskFilter) params.append('ml_task', mlTaskFilter);
+    if (agFocusFilter) params.append('ag_focus', agFocusFilter);
+    if (modalityFilter) params.append('modality', modalityFilter);
+    if (platformFilter) params.append('platform', platformFilter);
+    if (country && ISO3_NAME[country]) {
+      params.append('location', ISO3_NAME[country]);
+    }
+    const qs = params.toString();
+    return qs ? `/datasets?${qs}` : '/datasets';
+  }, [node.id, subtreeLabels, labels, mlTaskFilter, agFocusFilter, modalityFilter, platformFilter, country]);
+
+  const modelsSearchHref = useMemo(() => {
+    if (!node.id || labels.length === 0) return null;
+    return `/models?crop=${encodeURIComponent(labels[0])}`;
+  }, [node.id, labels]);
+
+  const activeCode = useMemo(
+    () =>
+      codeTab === 'api'
+        ? buildCollectionApiSnippet({
+            node,
+            labels,
+            mlTask: mlTaskFilter,
+            agFocus: agFocusFilter,
+            modality: modalityFilter,
+            platform: platformFilter,
+            countryIso3: country,
+            includeExternal: externalCount > 0,
+          })
+        : buildExplicitListSnippet(shownDatasets),
+    [codeTab, node, labels, mlTaskFilter, agFocusFilter, modalityFilter, platformFilter, country, externalCount, shownDatasets]
+  );
+
+  const handleCopyCode = () => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(activeCode).then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1800);
+      });
+    }
+  };
 
   return (
     <div className={styles.detail}>
@@ -265,10 +392,156 @@ function NodeDetail({
             {node.scientific && <em className={styles.detailScientific}> {node.scientific}</em>}
           </h2>
         </div>
-        <p className={styles.detailCount}>
-          <strong>{node.datasets.size.toLocaleString()}</strong> {node.datasets.size === 1 ? 'dataset' : 'datasets'}
-        </p>
+        <div className={styles.detailActions}>
+          <p className={styles.detailCount}>
+            <strong>{shownDatasets.length.toLocaleString()}</strong> {shownDatasets.length === 1 ? 'dataset' : 'datasets'}
+          </p>
+          <button
+            type="button"
+            className={styles.actionPrimary}
+            aria-expanded={codeOpen}
+            onClick={() => setCodeOpen((prev) => !prev)}
+          >
+            {codeOpen ? 'Hide load code ▴' : `Load in Python (${shownDatasets.length}) ▾`}
+          </button>
+          <Link className={styles.actionSecondary} to={datasetSearchHref}>
+            Open in Dataset Search →
+          </Link>
+          {modelsSearchHref && (
+            <Link className={styles.actionSecondary} to={modelsSearchHref}>
+              Related Models →
+            </Link>
+          )}
+        </div>
       </header>
+
+      <div className={styles.criteriaBar} aria-label="Filter matching datasets by criteria">
+        <div className={styles.criteriaSelects}>
+          <select
+            className={styles.criteriaSelect}
+            aria-label="Filter by CV task"
+            value={mlTaskFilter}
+            onChange={(e) => setMlTaskFilter(e.target.value)}
+          >
+            <option value="">All CV tasks</option>
+            {criteriaOptions.mlTasks.map(([val, cnt]) => (
+              <option key={val} value={val}>
+                {toDisplayLabel(val)} ({cnt})
+              </option>
+            ))}
+          </select>
+
+          {criteriaOptions.agFoci.length > 0 && (
+            <select
+              className={styles.criteriaSelect}
+              aria-label="Filter by agricultural focus"
+              value={agFocusFilter}
+              onChange={(e) => setAgFocusFilter(e.target.value)}
+            >
+              <option value="">All ag focus areas</option>
+              {criteriaOptions.agFoci.map(([val, cnt]) => (
+                <option key={val} value={val}>
+                  {AG_FOCUS_LABELS[val] ?? toDisplayLabel(val)} ({cnt})
+                </option>
+              ))}
+            </select>
+          )}
+
+          {criteriaOptions.modalities.length > 0 && (
+            <select
+              className={styles.criteriaSelect}
+              aria-label="Filter by sensor modality"
+              value={modalityFilter}
+              onChange={(e) => setModalityFilter(e.target.value)}
+            >
+              <option value="">All modalities</option>
+              {criteriaOptions.modalities.map(([val, cnt]) => (
+                <option key={val} value={val}>
+                  {toDisplayLabel(val)} ({cnt})
+                </option>
+              ))}
+            </select>
+          )}
+
+          {criteriaOptions.platforms.length > 0 && (
+            <select
+              className={styles.criteriaSelect}
+              aria-label="Filter by platform"
+              value={platformFilter}
+              onChange={(e) => setPlatformFilter(e.target.value)}
+            >
+              <option value="">All platforms</option>
+              {criteriaOptions.platforms.map(([val, cnt]) => (
+                <option key={val} value={val}>
+                  {toDisplayLabel(val)} ({cnt})
+                </option>
+              ))}
+            </select>
+          )}
+
+          <label className={styles.criteriaToggle}>
+            <input
+              type="checkbox"
+              checked={loadableOnly}
+              onChange={(e) => setLoadableOnly(e.target.checked)}
+            />
+            AgML / HF loadable only
+          </label>
+
+          {hasCriteriaFilters && (
+            <button
+              type="button"
+              className={styles.criteriaReset}
+              onClick={() => {
+                setMlTaskFilter('');
+                setAgFocusFilter('');
+                setModalityFilter('');
+                setPlatformFilter('');
+                setLoadableOnly(false);
+              }}
+            >
+              Reset
+            </button>
+          )}
+        </div>
+      </div>
+
+      {codeOpen && (
+        <section className={styles.codePanel} aria-label="Load matching datasets in Python">
+          <div className={styles.codePanelHeader}>
+            <div className={styles.codeTabs} role="tablist" aria-label="Loader snippet format">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={codeTab === 'api'}
+                className={`${styles.codeTab} ${codeTab === 'api' ? styles.codeTabActive : ''}`}
+                onClick={() => setCodeTab('api')}
+              >
+                AgML Collection API
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={codeTab === 'explicit'}
+                className={`${styles.codeTab} ${codeTab === 'explicit' ? styles.codeTabActive : ''}`}
+                onClick={() => setCodeTab('explicit')}
+              >
+                Explicit Dataset List ({shownDatasets.length})
+              </button>
+            </div>
+            <button type="button" className={styles.copyCodeButton} onClick={handleCopyCode}>
+              {copied ? 'Copied!' : 'Copy snippet'}
+            </button>
+          </div>
+          <p className={styles.codeMeta}>
+            {loadableDatasets.length.toLocaleString()} via AgML / Hugging Face
+            {externalCount > 0 ? ` · ${externalCount.toLocaleString()} via original external repositories (load_external_dataset)` : ''}
+          </p>
+          <pre className={styles.codeBlock}>
+            <code>{activeCode}</code>
+          </pre>
+        </section>
+      )}
 
       {labels.length > 0 && (
         <div className={styles.labelBlock}>
@@ -470,6 +743,7 @@ export default function DatasetExplorePage() {
     }, true);
 
   // Dataset modal (same behavior as the search page).
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [openName, setOpenName] = useState<string | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const openDataset = useCallback((name: string, trigger?: HTMLButtonElement) => {
@@ -521,12 +795,26 @@ export default function DatasetExplorePage() {
             />
             Include iNatAg species
           </label>
+          <button
+            type="button"
+            className={styles.aboutButton}
+            aria-expanded={aboutOpen}
+            onClick={() => setAboutOpen((prev) => !prev)}
+          >
+            {aboutOpen ? 'Hide taxonomy info ▴' : 'About taxonomy ▾'}
+          </button>
           <Link className={styles.backLink} to="/datasets">
             Dataset search →
           </Link>
         </div>
 
-        <TaxonomyAbout kind={kind} taxonomy={taxonomy} inatagSpecies={inatag ? Object.keys(inatag).length : 0} />
+        <TaxonomyAbout
+          kind={kind}
+          taxonomy={taxonomy}
+          inatagSpecies={inatag ? Object.keys(inatag).length : 0}
+          open={aboutOpen}
+          onClose={() => setAboutOpen(false)}
+        />
 
         {loadError && <p className={styles.status}>Error: {loadError.message}</p>}
         {!loadError && (loading || !tree || !selected) && <p className={styles.status}>Loading taxonomy…</p>}

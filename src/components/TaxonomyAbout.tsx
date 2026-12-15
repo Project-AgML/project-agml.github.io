@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import type { CropTaxonomy, TreeKind } from '../lib/taxonomy';
 import styles from './TaxonomyAbout.module.css';
@@ -7,7 +7,6 @@ import styles from './TaxonomyAbout.module.css';
 // from, and what to keep in mind. Counts are computed from the live mapping table so the text
 // doesn't drift as labels are added.
 
-const STORAGE_KEY = 'agml-explore-about-open';
 const ISSUES_URL = 'https://github.com/Project-AgML/project-agml.github.io/issues';
 
 interface Stats {
@@ -143,45 +142,31 @@ export function TaxonomyAbout({
   kind,
   taxonomy,
   inatagSpecies,
+  open,
+  onClose,
 }: {
   kind: TreeKind;
   taxonomy: CropTaxonomy | null;
   inatagSpecies: number;
+  open: boolean;
+  onClose: () => void;
 }) {
-  // Open by default; remember if this viewer collapses it. Storage can be unavailable (private
-  // windows, blocked site data), so every access is guarded.
-  const [open, setOpen] = useState(true);
-  useEffect(() => {
-    try {
-      if (window.localStorage.getItem(STORAGE_KEY) === '0') setOpen(false);
-    } catch {
-      /* ignore */
-    }
-  }, []);
-  const toggle = () =>
-    setOpen((prev) => {
-      try {
-        window.localStorage.setItem(STORAGE_KEY, prev ? '0' : '1');
-      } catch {
-        /* ignore */
-      }
-      return !prev;
-    });
-
   const stats = useMemo(() => (taxonomy ? computeStats(taxonomy) : null), [taxonomy]);
   const tableUrl = useBaseUrl('/data/taxonomy/crop_taxonomy.json');
   const content = stats ? contentFor(kind, stats, inatagSpecies) : null;
+
+  if (!open) return null;
 
   return (
     <section className={styles.about} aria-label="About this taxonomy">
       <div className={styles.head}>
         <p className={styles.summary}>{content?.summary ?? 'Loading taxonomy…'}</p>
-        <button type="button" className={styles.toggle} aria-expanded={open} onClick={toggle}>
-          {open ? 'Hide details ▴' : 'How this taxonomy was built ▾'}
+        <button type="button" className={styles.toggle} aria-expanded={open} onClick={onClose}>
+          Hide details ▴
         </button>
       </div>
 
-      {open && content && stats && (
+      {content && stats && (
         <div className={styles.body}>
           <div className={styles.column}>
             <h3 className={styles.heading}>What it shows</h3>

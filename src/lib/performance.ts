@@ -11,6 +11,7 @@ export interface PerformanceEntry {
   link: string | null;
   notes: string | null;
   variant: 'zero-shot' | 'fine-tuned' | null;
+  sampling: string;
   optimized: boolean;
   splitBreakdown: string | null;
   trainPercentage: number | null;
@@ -69,6 +70,11 @@ function toText(value: unknown): string | null {
   return trimmed ? trimmed : null;
 }
 
+function normalizeSampling(value: unknown): string {
+  const text = toText(value);
+  return text ? text.toLowerCase() : 'full';
+}
+
 function normalizeEntry(raw: unknown): PerformanceEntry | null {
   if (!isRecord(raw)) return null;
   const model = toText(raw.model ?? raw.model_name ?? raw.name);
@@ -84,6 +90,7 @@ function normalizeEntry(raw: unknown): PerformanceEntry | null {
     link: toText(raw.link ?? raw.url ?? raw.source_link),
     notes: toText(raw.notes),
     variant: raw.variant === 'zero-shot' || raw.variant === 'fine-tuned' ? raw.variant : null,
+    sampling: normalizeSampling(raw.sampling ?? raw.evaluation_protocol),
     optimized: isOptimized(raw.optimized),
     splitBreakdown: toText(raw.split_breakdown),
     trainPercentage: toNumber(raw.train_percentage),
@@ -93,7 +100,7 @@ function normalizeEntry(raw: unknown): PerformanceEntry | null {
     platform: toText(raw.platform ?? raw.device),
     metrics: [],
     metricCategories: [],
-    categoryScores: { f1: null, map: null, precision: null, recall: null },
+    categoryScores: { f1: null, map: null, precision: null, recall: null, miou: null },
   };
 }
 
@@ -156,6 +163,7 @@ export interface CategoryScores {
   map: number | null;
   precision: number | null;
   recall: number | null;
+  miou: number | null;
 }
 
 export const METRIC_LABELS: Record<keyof CategoryScores, string> = {
@@ -163,7 +171,29 @@ export const METRIC_LABELS: Record<keyof CategoryScores, string> = {
   map: 'mAP',
   precision: 'Precision',
   recall: 'Recall',
+  miou: 'mIoU',
 };
+
+function isMiouMetricKey(key: string): boolean {
+  return /^(m_?iou|mean_iou)$/i.test(key);
+}
+
+// Hub ids are case-insensitive and some result files spell a checkpoint differently (qwen/ vs
+// Qwen/). Mirrors MODEL_ID_ALIASES in scripts/generate-datasets.mjs — keep in sync.
+const MODEL_ID_ALIASES: Record<string, string> = {
+  'qwen/qwen3.6-27b-fp8': 'Qwen/Qwen3.6-27B-FP8',
+};
+
+export function canonicalModelId(model: string): string {
+  const trimmed = model.trim();
+  return MODEL_ID_ALIASES[trimmed.toLowerCase()] ?? trimmed;
+}
+
+// A rerun that scores unanswered VLM samples as wrong supersedes an older record of the same run
+// (which dropped them, so read higher). Mirrors prefersOver in scripts/generate-datasets.mjs.
+function isRescored(entry: Record<string, unknown>): boolean {
+  return isRecord(entry.metrics) && (entry.metrics as Record<string, unknown>).unanswered_scored_as_wrong === true;
+}
 
 // Every run can report several metric families at once (F1, mAP, precision, recall),
 // independent of the single metric resolveMetricKey picks for the legacy per-dataset rank.
@@ -175,8 +205,13 @@ function computeCategoryScores(metrics: Record<string, unknown>): CategoryScores
   let map: number | null = null;
   let precision: number | null = null;
   let recall: number | null = null;
+  let miou: number | null = null;
   for (const [key, value] of Object.entries(metrics)) {
     if (!isFiniteNumber(value)) continue;
+    if (isMiouMetricKey(key)) {
+      miou = miou == null ? value : Math.max(miou, value);
+      continue;
+    }
     if (isMapMetricKey(key)) {
       map = map == null ? value : Math.max(map, value);
       continue;
@@ -193,7 +228,7 @@ function computeCategoryScores(metrics: Record<string, unknown>): CategoryScores
         break;
     }
   }
-  return { f1, map, precision, recall };
+  return { f1, map, precision, recall, miou };
 }
 
 function formatMapMetricLabel(key: string): string {
@@ -286,10 +321,18 @@ function buildSplitBreakdown(entry: Record<string, unknown>, finetune: unknown):
   const testSamples = isFiniteNumber(entry.num_samples) ? entry.num_samples : null;
   const trainSamples = isRecord(finetune) && isFiniteNumber(finetune.train_samples) ? finetune.train_samples : null;
   const valSamples = isRecord(finetune) && isFiniteNumber(finetune.val_samples) ? finetune.val_samples : null;
-  const total = (trainSamples ?? 0) + (testSamples ?? 0) + (valSamples ?? 0);
+  // A zero-shot run on a subsample (entry.sample) is shown as its share of the full split it was
+  // drawn from, e.g. 500 of 2616 images -> "-/19/-", not as 100% of what was evaluated.
+  const sampledFrom = isRecord(entry.sample) && isFiniteNumber(entry.sample.samples_before) ? entry.sample.samples_before : null;
+  const evaluated = (trainSamples ?? 0) + (testSamples ?? 0) + (valSamples ?? 0);
+  const total = !isRecord(finetune) && sampledFrom != null && sampledFrom > evaluated ? sampledFrom : evaluated;
   if (!total) return null;
 
-  const toShare = (value: number | null) => (value != null ? ((value / total) * 100).toFixed(0) : '-');
+  const toShare = (value: number | null) => {
+    if (value == null) return '-';
+    const pct = (value / total) * 100;
+    return pct > 0 && pct < 1 ? '<1' : pct.toFixed(0);
+  };
   return `${toShare(trainSamples)}/${toShare(testSamples)}/${toShare(valSamples)}`;
 }
 
@@ -312,10 +355,11 @@ function makeLeaderboardRow(
   const metricValues = collectMetrics(metrics);
 
   return {
-    model: (entry.model as string).trim(),
+    model: canonicalModelId(entry.model as string),
     score: metrics[metricKey] as number,
     benchmarkId: isFiniteNumber(entry.benchmark_id) ? entry.benchmark_id : null,
     variant,
+    sampling: normalizeSampling(entry.sampling ?? entry.evaluation_protocol),
     date: toText(entry.timestamp)?.slice(0, 10) ?? null,
     submitted_by: null,
     link: null,
@@ -338,11 +382,17 @@ function makeLeaderboardRow(
   };
 }
 
-// A model can appear multiple times per dataset (repeated runs, or a fine-tuned run alongside a
-// zero-shot one). The leaderboard shows the best zero-shot result and the best fine-tuned result
-// per model, side by side, rather than collapsing to a single row.
+// A model can appear multiple times per dataset (repeated runs, fine-tuned alongside zero-shot,
+// or sampled protocols like "10_per_class" alongside full-dataset runs). Keep the best result
+// per (model, variant, sampling) so different protocols never overwrite one another.
 function buildLeaderboardFromRawResults(rawResults: unknown[]): DatasetPerformance {
-  type ScoredEntry = { entry: Record<string, unknown>; metricKey: string; score: number; isFinetune: boolean };
+  type ScoredEntry = {
+    entry: Record<string, unknown>;
+    metricKey: string;
+    score: number;
+    variant: 'zero-shot' | 'fine-tuned';
+    sampling: string;
+  };
   const scored: ScoredEntry[] = [];
 
   for (const raw of rawResults) {
@@ -356,23 +406,23 @@ function buildLeaderboardFromRawResults(rawResults: unknown[]): DatasetPerforman
       entry: raw,
       metricKey,
       score: raw.metrics[metricKey] as number,
-      isFinetune: isRecord(raw.finetune),
+      variant: isRecord(raw.finetune) ? 'fine-tuned' : 'zero-shot',
+      sampling: normalizeSampling(raw.sampling ?? raw.evaluation_protocol),
     });
   }
 
-  const byModel = new Map<string, { zeroShot: ScoredEntry | null; fineTuned: ScoredEntry | null }>();
+  const byKey = new Map<string, ScoredEntry>();
   for (const item of scored) {
-    const model = (item.entry.model as string).trim();
-    const group = byModel.get(model) ?? { zeroShot: null, fineTuned: null };
-    const slot = item.isFinetune ? 'fineTuned' : 'zeroShot';
-    if (!group[slot] || item.score > group[slot]!.score) group[slot] = item;
-    byModel.set(model, group);
+    const model = canonicalModelId(item.entry.model as string);
+    const key = `${model}|||${item.variant}|||${item.sampling}`;
+    const existing = byKey.get(key);
+    const newer = existing ? isRescored(item.entry) !== isRescored(existing.entry) : false;
+    if (!existing || (newer ? isRescored(item.entry) : item.score > existing.score)) byKey.set(key, item);
   }
 
   const rows: Omit<PerformanceEntry, 'rank'>[] = [];
-  for (const group of byModel.values()) {
-    if (group.zeroShot) rows.push(makeLeaderboardRow(group.zeroShot.entry, group.zeroShot.metricKey, 'zero-shot'));
-    if (group.fineTuned) rows.push(makeLeaderboardRow(group.fineTuned.entry, group.fineTuned.metricKey, 'fine-tuned'));
+  for (const item of byKey.values()) {
+    rows.push(makeLeaderboardRow(item.entry, item.metricKey, item.variant));
   }
 
   rows.sort((a, b) => (b.score ?? -Infinity) - (a.score ?? -Infinity));
@@ -404,6 +454,7 @@ export interface CategoryPercentiles {
   map: number | null;
   precision: number | null;
   recall: number | null;
+  miou: number | null;
 }
 
 export interface GlobalPerformanceRecord {
@@ -415,11 +466,18 @@ export interface GlobalPerformanceRecord {
   machine_learning_task: string | null;
   benchmarkId: number | null;
   variant: 'zero-shot' | 'fine-tuned' | null;
+  sampling: string;
   optimized: boolean;
   platform: string | null;
   splitBreakdown: string | null;
   datasetConfig: string | null;
   notes: string | null;
+  /** Images the run was scored on. */
+  n: number | null;
+  /** Chance-level macro-F1 (1/K) for classification; null elsewhere or when K is unknown. */
+  chance: number | null;
+  /** Share of images a VLM gave no usable answer for. */
+  skipRate: number | null;
 }
 
 export function globalResultTypeKey(record: { variant: 'zero-shot' | 'fine-tuned' | null; optimized: boolean }): string | null {
@@ -441,6 +499,7 @@ function normalizeCategoryPercentiles(raw: unknown): CategoryPercentiles {
     map: toNumber(record.map),
     precision: toNumber(record.precision),
     recall: toNumber(record.recall),
+    miou: toNumber(record.miou),
   };
 }
 
@@ -451,6 +510,7 @@ function normalizeCategoryScores(raw: unknown): CategoryScores {
     map: toNumber(record.map),
     precision: toNumber(record.precision),
     recall: toNumber(record.recall),
+    miou: toNumber(record.miou),
   };
 }
 
@@ -460,7 +520,7 @@ function normalizeGlobalPerformanceRecord(raw: unknown): GlobalPerformanceRecord
   const dataset = toText(raw.dataset);
   const percentiles = normalizeCategoryPercentiles(raw.percentiles);
   if (!model || !dataset) return null;
-  if (percentiles.f1 == null && percentiles.map == null && percentiles.precision == null && percentiles.recall == null) return null;
+  if (percentiles.f1 == null && percentiles.map == null && percentiles.precision == null && percentiles.recall == null && percentiles.miou == null) return null;
 
   const cropTypes = Array.isArray(raw.crop_types)
     ? raw.crop_types.filter((entry): entry is string => typeof entry === 'string' && entry.trim().length > 0)
@@ -477,11 +537,15 @@ function normalizeGlobalPerformanceRecord(raw: unknown): GlobalPerformanceRecord
     machine_learning_task: toText(raw.machine_learning_task),
     benchmarkId: toNumber(raw.benchmarkId),
     variant,
+    sampling: normalizeSampling(raw.sampling ?? raw.evaluation_protocol),
     optimized: Boolean(raw.optimized),
     platform: toText(raw.platform),
     splitBreakdown: toText(raw.splitBreakdown),
     datasetConfig: toText(raw.datasetConfig),
     notes: toText(raw.notes),
+    n: toNumber(raw.n),
+    chance: toNumber(raw.chance),
+    skipRate: toNumber(raw.skipRate),
   };
 }
 
@@ -493,9 +557,10 @@ export interface GlobalLeaderboardFilterOptions {
   optimizedValues?: ('optimized' | 'not-optimized')[];
   platforms?: string[];
   datasets?: string[];
+  samplings?: string[];
 }
 
-function filterGlobalRecords(
+export function filterGlobalRecords(
   records: GlobalPerformanceRecord[],
   options: GlobalLeaderboardFilterOptions
 ): GlobalPerformanceRecord[] {
@@ -507,6 +572,7 @@ function filterGlobalRecords(
     optimizedValues = [],
     platforms = [],
     datasets = [],
+    samplings = [],
   } = options;
 
   return records.filter((record) => {
@@ -526,6 +592,7 @@ function filterGlobalRecords(
     }
     if (platforms.length && !(record.platform && platforms.includes(record.platform))) return false;
     if (datasets.length && !datasets.includes(record.dataset)) return false;
+    if (samplings.length && !samplings.includes(record.sampling)) return false;
     return true;
   });
 }
@@ -574,13 +641,28 @@ export interface ModelComparisonDatasetRank {
   dataset: string;
   score: number;
   rank: number;
+  /** Images behind this score, chance level, VLM skip rate (from the same record as `score`). */
+  n: number | null;
+  chance: number | null;
+  skipRate: number | null;
 }
+
+/** A score is "near chance" when it is under 1.5x the chance-level macro-F1. */
+export function isNearChance(score: number, chance: number | null): boolean {
+  return chance != null && score < 1.5 * chance;
+}
+
+export const SMALL_SAMPLE_N = 30;
 
 export interface ModelComparisonEntry {
   id: string;
   model: string;
   task: string | null;
   avgRank: number;
+  /** Mean of the metric over the shared datasets (the same datasets the rank uses). */
+  meanScore: number;
+  /** Shared datasets where this model's score is near chance (classification only). */
+  nearChanceCount: number;
   datasetRanks: ModelComparisonDatasetRank[];
 }
 
@@ -606,6 +688,7 @@ function computeModelComparisonFromFiltered(
   const idSet = new Set(selectedIds);
   const infoById = new Map<string, { model: string; task: string | null }>();
   const scoreByIdDataset = new Map<string, Map<string, number>>(selectedIds.map((id) => [id, new Map()]));
+  const recordByIdDataset = new Map<string, Map<string, GlobalPerformanceRecord>>(selectedIds.map((id) => [id, new Map()]));
   for (const record of filtered) {
     const id = modelOptionId(record.model, record.machine_learning_task);
     if (!idSet.has(id)) continue;
@@ -614,7 +697,10 @@ function computeModelComparisonFromFiltered(
     const score = record.scores[metric];
     if (score == null) continue;
     const existing = byDataset.get(record.dataset);
-    if (existing == null || score > existing) byDataset.set(record.dataset, score);
+    if (existing == null || score > existing) {
+      byDataset.set(record.dataset, score);
+      recordByIdDataset.get(id)!.set(record.dataset, record);
+    }
   }
 
   const perIdDatasets: Set<string>[] = selectedIds.map((id) => new Set(scoreByIdDataset.get(id)!.keys()));
@@ -636,19 +722,30 @@ function computeModelComparisonFromFiltered(
     scored.forEach((item, index) => {
       if (index > 0 && item.score < scored[index - 1].score) rank = index + 1;
       rankTotals.set(item.id, rankTotals.get(item.id)! + rank);
-      datasetRanksById.get(item.id)!.push({ dataset, score: item.score, rank });
+      const source = recordByIdDataset.get(item.id)!.get(dataset);
+      datasetRanksById.get(item.id)!.push({
+        dataset,
+        score: item.score,
+        rank,
+        n: source?.n ?? null,
+        chance: source?.chance ?? null,
+        skipRate: source?.skipRate ?? null,
+      });
     });
   }
 
   const entries: ModelComparisonEntry[] = selectedIds
     .map((id) => {
       const info = infoById.get(id)!;
+      const ranks = datasetRanksById.get(id)!;
       return {
         id,
         model: info.model,
         task: info.task,
         avgRank: rankTotals.get(id)! / datasets.length,
-        datasetRanks: datasetRanksById.get(id)!,
+        meanScore: ranks.reduce((sum, d) => sum + d.score, 0) / ranks.length,
+        nearChanceCount: ranks.filter((d) => isNearChance(d.score, d.chance)).length,
+        datasetRanks: ranks,
       };
     })
     .sort((a, b) => a.avgRank - b.avgRank);
@@ -665,7 +762,7 @@ export function computeModelComparison(
   return computeModelComparisonFromFiltered(filterGlobalRecords(records, options), selectedIds, metric);
 }
 
-const COMPARISON_CATEGORY_KEYS: (keyof CategoryScores)[] = ['f1', 'map', 'precision', 'recall'];
+const COMPARISON_CATEGORY_KEYS: (keyof CategoryScores)[] = ['f1', 'map', 'precision', 'recall', 'miou'];
 
 export type CategoryComparisons = Record<keyof CategoryScores, ModelComparisonResult>;
 
@@ -690,6 +787,7 @@ export interface ModelComparisonDatasetDetail {
   scores: CategoryScores;
   ranks: CategoryScores;
   variant: 'zero-shot' | 'fine-tuned' | null;
+  sampling: string;
   optimized: boolean;
   platform: string | null;
   splitBreakdown: string | null;
@@ -765,7 +863,7 @@ export function computeModelComparisonDetail(
       // for that category on this dataset — substituting the winner's score in place of this id's
       // own (possibly different-record) entry in comparisons[key], so the rank always matches the
       // score displayed alongside it.
-      const ranks: CategoryScores = { f1: null, map: null, precision: null, recall: null };
+      const ranks: CategoryScores = { f1: null, map: null, precision: null, recall: null, miou: null };
       COMPARISON_CATEGORY_KEYS.forEach((key) => {
         const winnerScore = winner.scores[key];
         if (winnerScore == null) return;
@@ -792,6 +890,7 @@ export function computeModelComparisonDetail(
         scores: winner.scores,
         ranks,
         variant: winner.variant,
+        sampling: winner.sampling,
         optimized: winner.optimized,
         platform: winner.platform,
         splitBreakdown: winner.splitBreakdown,

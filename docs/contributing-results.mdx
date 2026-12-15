@@ -1,11 +1,11 @@
 ---
-title: Contributing Leaderboard Results
+title: Contributing Benchmark Results
 sidebar_position: 5
 ---
 
-## Contributing Leaderboard Results
+## Contributing Benchmark Results
 
-The [leaderboard](/leaderboard) is built from per-dataset JSON files under
+The [Benchmarks](/leaderboard) tab is built from per-dataset JSON files under
 [`static/data/performance/`](https://github.com/Project-AgML/project-agml.github.io/tree/main/static/data/performance)
 — one file per dataset, named after the dataset (e.g. `ash_gourd_disease_classification.json`), each holding a
 JSON array of raw benchmark run records. `index.json` and `global.json` in that same directory are generated
@@ -55,7 +55,7 @@ Each element of a dataset's JSON array describes a single model evaluated on tha
 | `task` | **Yes** | One of `classification`, `detection`, `segmentation` — determines which `metrics` key is used as the row's primary score (see below). |
 | `result_type` | Optional | Free-text label such as `"zero-shot"`; informational only — whether a run is treated as zero-shot or fine-tuned is actually determined by the presence of a `finetune` object (see [Fine-tuned runs](#fine-tuned-runs)). |
 | `optimized` | Optional | `"yes"` or `"no"` (string, not boolean) — whether the model was run with inference optimizations. |
-| `train_pct` / `test_pct` / `val_pct` | Optional | Informational split percentages; not used to compute `splitBreakdown` (that's derived from sample counts instead — see `num_samples` and `finetune.train_samples`/`val_samples`). |
+| `train_pct` / `test_pct` / `val_pct` | Optional | Informational split percentages; not used to compute `splitBreakdown` (that's derived from sample counts instead — see `num_samples`, `sample.samples_before` and `finetune.train_samples`/`val_samples`). For a subsampled zero-shot run, `test_pct` is the evaluated share of the split (e.g. `19.11` for 500 of 2616 images). |
 | `num_samples` | Recommended | Number of samples the model was evaluated on. Shown in the row's notes and used as the "test" share of the split breakdown. |
 | `device` | Recommended | The hardware platform the run used, e.g. `"cuda"`. Shown as the row's platform. |
 | `inference_time_seconds` / `inference_time_seconds_per_image` | Optional | Timing info. |
@@ -136,7 +136,7 @@ npm run generate-datasets
 ```
 
 This also runs automatically before `npm start` and `npm run build`. After regenerating, build or run the site
-locally and check the [leaderboard page](/leaderboard) and the affected dataset's leaderboard tab to confirm your
+locally and check the [Benchmarks page](/leaderboard) and the affected dataset's Benchmarks tab to confirm your
 results appear with the expected score, platform, and split breakdown.
 
 ### Opening the Pull Request

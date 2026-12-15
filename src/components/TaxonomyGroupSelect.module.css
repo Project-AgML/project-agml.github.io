@@ -1,0 +1,113 @@
+/* Mirrors the datasets page's "Group by Taxonomy" box so the two selectors look the same. */
+.box {
+  margin-bottom: 1.4rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--agml-border);
+}
+
+.label {
+  margin: 0 0 0.5rem;
+  font-family: var(--ifm-code-font-family);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--agml-muted);
+}
+
+.kindRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  border: 1px solid var(--agml-border-strong);
+  border-radius: 6px;
+  padding: 2px;
+  background: var(--agml-surface-strong);
+  margin-bottom: 0.55rem;
+}
+
+.kindButton {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--agml-muted);
+  font-family: var(--ifm-code-font-family);
+  font-size: 0.68rem;
+  padding: 0.28rem 0.2rem;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.kindButtonActive {
+  background: var(--agml-accent-soft);
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+.select {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--agml-border-strong);
+  background: var(--agml-surface-strong);
+  color: var(--agml-text);
+  font-family: var(--ifm-code-font-family);
+  font-size: 0.78rem;
+  padding: 0.5rem 0.6rem;
+  cursor: pointer;
+}
+
+.select:focus {
+  outline: none;
+  border-color: var(--ifm-color-primary);
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.45rem;
+  font-size: 0.74rem;
+  color: var(--agml-muted);
+}
+
+.crumbItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.crumbItem strong {
+  color: var(--agml-text);
+}
+
+.crumbLink,
+.crumbClear {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--ifm-color-primary);
+  cursor: pointer;
+}
+
+.crumbLink:hover {
+  text-decoration: underline;
+}
+
+.crumbClear {
+  margin-left: auto;
+  color: var(--agml-muted);
+}
+
+.crumbClear:hover {
+  color: var(--agml-text);
+}
+
+.hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.7rem;
+  color: var(--agml-muted);
+}

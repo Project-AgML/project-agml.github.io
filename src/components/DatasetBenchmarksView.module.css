@@ -1,0 +1,106 @@
+.datasetTable [role='row'] {
+  grid-template-columns:
+    minmax(220px, 2.3fr)
+    minmax(76px, 0.75fr)
+    minmax(84px, 0.8fr)
+    minmax(84px, 0.8fr)
+    minmax(84px, 0.8fr)
+    minmax(90px, 0.85fr)
+    minmax(84px, 0.8fr)
+    minmax(94px, 0.85fr);
+}
+
+.datasetCell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.chevron {
+  font-size: 0.65rem;
+  color: var(--agml-muted);
+}
+
+.subMeta {
+  font-size: 0.72rem;
+  color: var(--agml-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.overallScore {
+  font-family: var(--ifm-code-font-family);
+  font-weight: 700;
+  color: var(--ifm-color-primary);
+}
+
+.axisScore {
+  font-family: var(--ifm-code-font-family);
+  font-weight: 500;
+  color: var(--agml-text);
+}
+
+.monoCell {
+  font-family: var(--ifm-code-font-family);
+  font-size: 0.8rem;
+  color: var(--agml-muted);
+}
+
+.detailRow {
+  padding: 0.9rem 1rem 1rem;
+  border-top: 1px solid var(--agml-border);
+  background: var(--agml-surface-soft);
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem 1.75rem;
+}
+
+.detailHeading {
+  font-family: var(--ifm-code-font-family);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--agml-muted);
+  margin: 0 0 0.4rem;
+}
+
+.detailLine {
+  font-size: 0.8rem;
+  color: var(--agml-text);
+  margin: 0 0 0.25rem;
+  line-height: 1.45;
+}
+
+.detailFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--agml-border);
+}
+
+.detailMeta {
+  font-family: var(--ifm-code-font-family);
+  font-size: 0.74rem;
+  color: var(--agml-muted);
+}
+
+.openDatasetLink {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.openDatasetLink:hover {
+  text-decoration: underline;
+}

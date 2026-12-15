@@ -111,7 +111,6 @@ function ModelCard({ model, onOpen }: { model: ExternalModel; onOpen: (trigger: 
               {toDisplayLabel(task)}
             </span>
           ))}
-          {isUnverified(model) && <span className={styles.unverifiedBadge}>Unverified metrics</span>}
           {model.publisher_type === 'community' && <span className={cardStyles.tag}>Community</span>}
         </div>
         {model.summary && <p className={styles.cardSummary}>{model.summary}</p>}
@@ -238,7 +237,7 @@ export default function ModelBrowserPage() {
           <strong>External models — not benchmarked by AgML.</strong> These open-weight models are hosted by their
           authors, not by AgML or the <code>agml</code> package. Metrics are copied from each source and are
           unverified; they are kept separate from, and are not comparable to, the{' '}
-          <Link to="/leaderboard">AgML leaderboard</Link>.
+          <Link to="/leaderboard">AgML Benchmarks</Link>.
           {catalog.last_updated && <> Catalog updated {catalog.last_updated}.</>}{' '}
           <Link to="/docs/contributing-models">Add a model</Link>.
         </div>

@@ -146,7 +146,7 @@ export function ModelDetailModal({
           <p className={styles.disclaimer}>
             AgML does not host this model and has not benchmarked it. Every number below is copied from the cited
             source ({VERIFICATION_LABELS[model.verification].toLowerCase()}) and is not comparable to the{' '}
-            <Link to="/leaderboard">AgML leaderboard</Link>. Check the source's split and protocol before relying on it.
+            <Link to="/leaderboard">AgML Benchmarks</Link>. Check the source's split and protocol before relying on it.
           </p>
         )}
 

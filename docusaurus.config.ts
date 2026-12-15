@@ -61,6 +61,10 @@ const config: Config = {
     },
     navbar: {
       title: 'AgML',
+      logo: {
+        alt: 'AgML',
+        src: 'img/agml/agml-logo-mark.png',
+      },
       items: [
         {
           type: 'docSidebar',
@@ -68,10 +72,23 @@ const config: Config = {
           position: 'left',
           label: 'Docs',
         },
+        {
+          type: 'html',
+          position: 'left',
+          className: 'navbar__divider',
+          value: '<span aria-hidden="true"></span>',
+        },
         {to: '/datasets', label: 'Datasets', position: 'left', activeBaseRegex: '^/datasets/?$'},
-        {to: '/datasets/explore', label: 'Explore', position: 'left'},
         {to: '/models', label: 'Models', position: 'left'},
-        {to: '/leaderboard', label: 'Leaderboard', position: 'left'},
+        {to: '/leaderboard', label: 'Benchmarks', position: 'left'},
+        {
+          type: 'html',
+          position: 'left',
+          className: 'navbar__divider',
+          value: '<span aria-hidden="true"></span>',
+        },
+        {to: '/ag-stats', label: 'Ag Stats', position: 'left'},
+        {to: '/datasets/explore', label: 'Explore', position: 'right'},
         {
           href: 'https://github.com/Project-AgML/AgML',
           label: 'View on GitHub',

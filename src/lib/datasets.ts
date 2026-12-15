@@ -9,6 +9,9 @@ export interface Dataset {
     machine_learning_task: string | null;
     // A single string on vision datasets; a list of tasks on VLM (image-text-to-text) datasets.
     agricultural_task: string | string[] | null;
+    // Derived: orthogonal agricultural focus topics stripped of redundant CV task suffixes
+    // (e.g. disease_classification / disease_detection -> "disease_and_stress").
+    display_ag_focus?: string[] | null;
     location: string | string[] | null;
     country: string | string[] | null;
     // Derived: `country`, falling back to `location` when country wasn't extracted. Used for the
@@ -33,6 +36,7 @@ export interface Dataset {
     augmented_num_images: number | null;
     augmented_zip_size_bytes: number | null;
     documentation: string | null;
+    description?: string | null;
     classes: string | null;
     stats_mean: number[] | null;
     stats_std: number[] | null;
@@ -143,6 +147,87 @@ function toStringArray(value: unknown): string[] | null {
     return parts.length ? parts : null;
 }
 
+export function isNonRgbDataset(dataset: Dataset): boolean {
+    const mod = String(dataset.sensor_modality ?? "").trim().toLowerCase();
+    return Boolean(mod) && mod !== "rgb" && mod !== "none";
+}
+
+export function isGroundTruthDataset(dataset: Dataset): boolean {
+    const task = String(dataset.machine_learning_task ?? "").trim().toLowerCase();
+    const ann = String(dataset.annotation_format ?? "").trim().toLowerCase();
+    return task === "ground_truth" || ann === "numericmeasurements";
+}
+
+export const AG_FOCUS_LABELS: Record<string, string> = {
+    disease_and_stress: "Disease & Stress",
+    crop_and_plant_id: "Crop & Plant ID",
+    weeds: "Weeds",
+    phenotyping_and_traits: "Phenotyping & Traits",
+    variety_and_cultivar: "Variety & Cultivar",
+    land_use_and_mapping: "Land Use & Mapping",
+    maturity_and_ripeness: "Maturity & Ripeness",
+    quality_and_grading: "Quality & Grading",
+    pest_and_damage: "Pest & Damage",
+    trees_and_forestry: "Trees & Forestry",
+    fruit_and_yield: "Fruit & Yield",
+};
+
+export function normalizeAgFocus(
+    agriculturalTask: string | string[] | null,
+): string[] | null {
+    const rawList = Array.isArray(agriculturalTask)
+        ? agriculturalTask
+        : agriculturalTask
+          ? [agriculturalTask]
+          : [];
+    const foci = new Set<string>();
+    for (const raw of rawList) {
+        const t = raw.trim().toLowerCase().replace(/\s+/g, "_");
+        if (!t) continue;
+        if (t.includes("weed")) foci.add("weeds");
+        if (t.includes("disease") || t.includes("stress"))
+            foci.add("disease_and_stress");
+        if (t.includes("pest") || t.includes("damage"))
+            foci.add("pest_and_damage");
+        if (t.includes("variety")) foci.add("variety_and_cultivar");
+        if (t.includes("maturity") || t.includes("growth_stage"))
+            foci.add("maturity_and_ripeness");
+        if (t.includes("quality")) foci.add("quality_and_grading");
+        if (
+            t.includes("phenotyp") ||
+            t.includes("organ") ||
+            t.includes("root") ||
+            t.includes("leaf_") ||
+            t.includes("trait") ||
+            t.includes("germination")
+        ) {
+            foci.add("phenotyping_and_traits");
+        }
+        if (
+            t.includes("fruit") ||
+            t.includes("yield") ||
+            t.includes("counting")
+        ) {
+            foci.add("fruit_and_yield");
+        }
+        if (t.includes("tree") || t.includes("forest"))
+            foci.add("trees_and_forestry");
+        if (t.includes("land_use")) foci.add("land_use_and_mapping");
+        if (
+            t === "crop_detection" ||
+            t === "crop_classification" ||
+            t === "crop_segmentation" ||
+            t === "crop_monitoring" ||
+            t === "crop_and_weed_segmentation" ||
+            t === "plant_classification" ||
+            t === "plant_segmentation"
+        ) {
+            foci.add("crop_and_plant_id");
+        }
+    }
+    return foci.size > 0 ? Array.from(foci).sort() : null;
+}
+
 function normalizeLocation(value: unknown): string | string[] | null {
     if (Array.isArray(value)) return toStringArray(value);
     return firstString(value);
@@ -183,13 +268,16 @@ function normalizeDataset(raw: unknown): Dataset | null {
     const qaType = toStringArray(raw.qa_type);
     const isVlm = isVlmTask(mlTask) || Boolean(qaType?.length);
 
+    const agriculturalTask =
+        toStringArray(raw.agricultural_task) ??
+        firstString(raw.agricultural_task, raw.ag_task);
+
     return {
         name,
         machine_learning_task: mlTask,
         source: firstString(raw.source),
-        agricultural_task:
-            toStringArray(raw.agricultural_task) ??
-            firstString(raw.agricultural_task, raw.ag_task),
+        agricultural_task: agriculturalTask,
+        display_ag_focus: normalizeAgFocus(agriculturalTask),
         location,
         country,
         display_location: country ?? location,
@@ -237,6 +325,7 @@ function normalizeDataset(raw: unknown): Dataset | null {
             raw.doc_url,
             raw.url,
         ),
+        description: firstString(raw.description),
         classes: toText(raw.classes),
         stats_mean: toNumberArray(raw.stats_mean ?? stats?.mean),
         stats_std: toNumberArray(raw.stats_std ?? stats?.std),
@@ -281,6 +370,8 @@ function mergeDataset(current: Dataset, incoming: Dataset): Dataset {
         source: current.source ?? incoming.source,
         agricultural_task:
             current.agricultural_task ?? incoming.agricultural_task,
+        display_ag_focus:
+            current.display_ag_focus ?? incoming.display_ag_focus,
         location: current.location ?? incoming.location,
         country: current.country ?? incoming.country,
         display_location: current.display_location ?? incoming.display_location,
@@ -315,6 +406,7 @@ function mergeDataset(current: Dataset, incoming: Dataset): Dataset {
             current.augmented_zip_size_bytes ??
             incoming.augmented_zip_size_bytes,
         documentation: current.documentation ?? incoming.documentation,
+        description: current.description ?? incoming.description,
         classes: current.classes ?? incoming.classes,
         stats_mean: current.stats_mean ?? incoming.stats_mean,
         stats_std: current.stats_std ?? incoming.stats_std,
