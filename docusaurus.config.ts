@@ -80,7 +80,7 @@ const config: Config = {
         },
         {to: '/datasets', label: 'Datasets', position: 'left', activeBaseRegex: '^/datasets/?$'},
         {to: '/models', label: 'Models', position: 'left'},
-        {to: '/leaderboard', label: 'Benchmarks', position: 'left'},
+        {to: '/benchmarks', label: 'Benchmarks', position: 'left', activeBaseRegex: '^/(benchmarks|leaderboard)'},
         {
           type: 'html',
           position: 'left',

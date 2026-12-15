@@ -1,0 +1,400 @@
+.back {
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+
+.header {
+	margin: 1rem 0 1.1rem;
+}
+
+.tags {
+	display: flex;
+	gap: 0.45rem;
+}
+
+.tag,
+.tagMuted {
+	font-family: var(--ifm-code-font-family);
+	font-size: 0.72rem;
+	font-weight: 600;
+	border-radius: 6px;
+	padding: 0.25rem 0.55rem;
+	border: 1px solid transparent;
+	background: var(--agml-bm-mid-soft);
+	color: var(--agml-bm-mid-text);
+}
+
+.tagMuted {
+	background: var(--agml-surface-soft);
+	border-color: var(--agml-border);
+	color: var(--agml-muted);
+}
+
+.title {
+	font-size: 2.1rem;
+	margin: 0.25rem 0 0.4rem;
+	letter-spacing: -0.02em;
+}
+
+.subtitle {
+	margin: 0;
+	max-width: 820px;
+	color: var(--agml-muted);
+}
+
+.stack {
+	display: flex;
+	flex-direction: column;
+	gap: 1.1rem;
+}
+
+.scope {
+	margin: 0;
+	font-family: var(--ifm-code-font-family);
+	font-size: 0.8rem;
+	color: var(--agml-muted);
+}
+
+/* chart */
+.chart {
+	margin: 0;
+	padding: 1.1rem 1.2rem 0.9rem;
+	border: 1px solid var(--agml-border);
+	border-radius: 12px;
+	background: var(--agml-surface-strong);
+}
+
+.bars {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.barRow,
+.axis {
+	display: grid;
+	grid-template-columns: 1.6rem minmax(140px, 230px) 1fr 3.2rem;
+	align-items: center;
+	gap: 0.6rem;
+}
+
+.barRow {
+	padding: 2px 0;
+	border-radius: 6px;
+}
+
+.barRow:hover {
+	background: var(--agml-surface-soft);
+}
+
+.rank {
+	font-family: var(--ifm-code-font-family);
+	font-size: 0.72rem;
+	color: var(--agml-muted);
+	text-align: right;
+}
+
+.barLabel {
+	font-size: 0.84rem;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.track {
+	position: relative;
+	height: 18px;
+	background: var(--agml-bm-track);
+	border-radius: 4px;
+}
+
+.bar {
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	background: var(--ifm-color-primary);
+	border-radius: 0 4px 4px 0;
+}
+
+.barRef {
+	background: repeating-linear-gradient(135deg, var(--agml-muted) 0 3px, transparent 3px 6px);
+	opacity: 0.65;
+}
+
+.whisker {
+	position: absolute;
+	top: 50%;
+	height: 2px;
+	margin-top: -1px;
+	background: var(--agml-text);
+	opacity: 0.75;
+}
+
+.whisker::before,
+.whisker::after {
+	content: '';
+	position: absolute;
+	top: -4px;
+	width: 2px;
+	height: 10px;
+	background: var(--agml-text);
+}
+
+.whisker::before { left: 0; }
+.whisker::after { right: 0; }
+
+.chanceLine {
+	position: absolute;
+	top: -3px;
+	bottom: -3px;
+	width: 0;
+	border-left: 2px dashed var(--agml-bm-poor-dash);
+}
+
+.barValue {
+	font-family: var(--ifm-code-font-family);
+	font-size: 0.8rem;
+	text-align: right;
+}
+
+.refDivider {
+	margin: 0.5rem 0 0.1rem;
+	padding-top: 0.5rem;
+	border-top: 1px solid var(--agml-bm-hair);
+	font-family: var(--ifm-code-font-family);
+	font-size: 0.66rem;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--agml-muted);
+}
+
+.refRow .barLabel {
+	color: var(--agml-muted);
+	font-style: italic;
+}
+
+.axis {
+	margin-top: 0.2rem;
+}
+
+.axisTicks {
+	position: relative;
+	height: 1rem;
+	font-family: var(--ifm-code-font-family);
+	font-size: 0.66rem;
+	color: var(--agml-muted);
+}
+
+.axisTicks span {
+	position: absolute;
+	transform: translateX(-50%);
+}
+
+.tooltip {
+	position: absolute;
+	right: 4rem;
+	z-index: 5;
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	padding: 0.55rem 0.75rem;
+	border: 1px solid var(--agml-border-strong);
+	border-radius: 8px;
+	background: var(--agml-surface-strong);
+	box-shadow: var(--agml-shadow-strong);
+	font-size: 0.78rem;
+	pointer-events: none;
+}
+
+.tooltip code {
+	font-size: 0.7rem;
+	background: transparent;
+	border: none;
+	padding: 0;
+	color: var(--agml-muted);
+}
+
+.chartNote {
+	margin: 0.7rem 0 0;
+	font-size: 0.75rem;
+	color: var(--agml-muted);
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.chanceSwatch {
+	display: inline-block;
+	width: 0;
+	height: 12px;
+	border-left: 2px dashed var(--agml-bm-poor-dash);
+}
+
+.table {
+	width: 100%;
+	display: table;
+	margin: 0;
+	border-collapse: collapse;
+	font-size: 0.85rem;
+}
+
+.table th,
+.table td {
+	border: none;
+	border-bottom: 1px solid var(--agml-bm-hair);
+	padding: 0.55rem 0.8rem;
+	text-align: left;
+	vertical-align: top;
+}
+
+.table thead th {
+	font-family: var(--ifm-code-font-family);
+	font-size: 0.7rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--agml-muted);
+	background: var(--agml-surface);
+	white-space: nowrap;
+}
+
+.table tr {
+	background: transparent;
+	border: none;
+}
+
+.table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.dense td,
+.dense th {
+	padding: 0.4rem 0.6rem;
+	font-size: 0.8rem;
+}
+
+.nameCell {
+	min-width: 180px;
+}
+
+.modelId {
+	display: block;
+	margin-top: 0.1rem;
+	font-family: var(--ifm-code-font-family);
+	font-size: 0.68rem;
+	color: var(--agml-muted);
+}
+
+.num,
+.numMuted {
+	text-align: right !important;
+	font-family: var(--ifm-code-font-family);
+	white-space: nowrap;
+}
+
+.numMuted {
+	color: var(--agml-muted);
+}
+
+.ci {
+	display: block;
+	font-size: 0.68rem;
+	color: var(--agml-muted);
+}
+
+.best {
+	font-weight: 700;
+	color: var(--agml-bm-good-text);
+}
+
+.refTr td {
+	color: var(--agml-muted);
+	background: var(--agml-surface-soft);
+}
+
+.refTr .nameCell {
+	font-style: italic;
+}
+
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.7rem;
+}
+
+.footnotes {
+	margin-top: 1rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--agml-border);
+	font-size: 0.8rem;
+	color: var(--agml-muted);
+	max-width: 900px;
+}
+
+.footnotes p {
+	margin: 0 0 0.6rem;
+}
+
+@media (max-width: 720px) {
+	.barRow,
+	.axis {
+		grid-template-columns: 1.2rem minmax(90px, 130px) 1fr 2.8rem;
+	}
+	.tooltip { right: 0.5rem; }
+}
+
+.modelName {
+	font-family: var(--ifm-code-font-family);
+	font-weight: 500;
+	color: var(--agml-text);
+}
+
+.optionMeta {
+	margin-left: auto;
+	font-family: var(--ifm-code-font-family);
+	font-size: 0.68rem;
+	color: var(--agml-muted);
+}
+
+.radio {
+	border-radius: 50%;
+}
+
+.groupHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.groupHead .clearButton,
+.groupHead p {
+	margin: 0;
+}
+
+.optionName {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.main {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+	min-width: 0;
+}
+
+.main > * {
+	margin-top: 0 !important;
+}
+
+/* Numeric sort headers sit flush right, over their right-aligned values. */
+.sortRight {
+	justify-content: flex-end !important;
+	text-align: right !important;
+}

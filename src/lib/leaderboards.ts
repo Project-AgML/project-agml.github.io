@@ -17,6 +17,8 @@ export interface LeaderboardMatchCriteria {
    * images/class) from `k`-exemplar visual prompting (`k` cropped object boxes/class, no training).
    */
   fewShotMode?: 'shot' | 'exemplar';
+  /** Inference-optimized runs only (true) or unoptimized only (false); omitted matches both. */
+  optimized?: boolean;
 }
 
 export interface LeaderboardDefinition {
@@ -33,6 +35,7 @@ export interface LeaderboardDefinition {
   lockedFilters: {
     mlTask?: boolean;
     tuned?: boolean;
+    optimized?: boolean;
   };
 }
 
@@ -216,6 +219,49 @@ export const LEADERBOARD_DEFINITIONS: LeaderboardDefinition[] = [
   },
 ];
 
+const FULL_TASKS: Record<string, { title: string; badgeKind: LeaderboardBadgeKind; noun: string }> = {
+  image_classification: { title: 'Image Classification', badgeKind: 'classification', noun: 'classification' },
+  object_detection: { title: 'Object Detection', badgeKind: 'detection', noun: 'object detection' },
+  semantic_segmentation: { title: 'Semantic Segmentation', badgeKind: 'segmentation', noun: 'segmentation' },
+};
+
+/**
+ * A full-dataset leaderboard for one task / training variant / inference setting, as linked from the
+ * Full-Dataset cards on /benchmarks (`/leaderboard?task=object_detection&variant=zero-shot&optimized=no`).
+ * Only records evaluated on the whole split (`sampling` "full") match, so sampled and few-shot runs
+ * never appear on a full-dataset board.
+ */
+export function fullLeaderboardFromQuery(
+  task: string | null,
+  variant: string | null,
+  optimized: string | null
+): LeaderboardDefinition | null {
+  const meta = task ? FULL_TASKS[task] : undefined;
+  if (!task || !meta) return null;
+  const v = variant === 'fine-tuned' ? 'fine-tuned' : variant === 'zero-shot' ? 'zero-shot' : null;
+  const opt = optimized === 'yes' ? true : optimized === 'no' ? false : undefined;
+  const how = [v === 'fine-tuned' ? 'Fine-Tuned' : v === 'zero-shot' ? 'Zero-Shot' : null, opt ? 'Optimized' : null]
+    .filter(Boolean)
+    .join(' ');
+  return {
+    id: `full-${task}-${v ?? 'any'}-${opt == null ? 'any' : opt ? 'optimized' : 'unoptimized'}`,
+    title: how ? `${how} ${meta.title}` : meta.title,
+    shortTitle: `${how ? `${how} ` : ''}${meta.title} (Full)`,
+    scopeLabel: 'Full datasets',
+    group: 'full',
+    badge: meta.title,
+    badgeKind: meta.badgeKind,
+    description: `Compare ${how ? `${how.toLowerCase()} ` : ''}${meta.noun} models evaluated across entire AgML ${meta.noun} datasets.`,
+    match: {
+      mlTasks: [task],
+      ...(v ? { variants: [v] } : {}),
+      sampling: 'full',
+      ...(opt != null ? { optimized: opt } : {}),
+    },
+    lockedFilters: { mlTask: true, tuned: v != null, optimized: opt != null },
+  };
+}
+
 const EXEMPLAR_MODEL_RE = /\(\d+-exemplar\)\s*$/i;
 
 export function getLeaderboardById(id: string | null | undefined): LeaderboardDefinition | null {
@@ -227,7 +273,8 @@ export function recordMatchesLeaderboard(
   record: GlobalPerformanceRecord,
   leaderboard: LeaderboardDefinition
 ): boolean {
-  const { mlTasks, variants, sampling, fewShotMode } = leaderboard.match;
+  const { mlTasks, variants, sampling, fewShotMode, optimized } = leaderboard.match;
+  if (optimized != null && Boolean(record.optimized) !== optimized) return false;
   if (mlTasks?.length && !(record.machine_learning_task && mlTasks.includes(record.machine_learning_task))) {
     return false;
   }

@@ -138,7 +138,7 @@ function HomepageHero() {
           <Link className={styles.primaryButton} to="/datasets">
             Search datasets
           </Link>
-          <Link className={styles.secondaryButton} to="/leaderboard">
+          <Link className={styles.secondaryButton} to="/benchmarks">
             Browse benchmarks
           </Link>
           <Link className={styles.secondaryButton} to="/datasets/explore">

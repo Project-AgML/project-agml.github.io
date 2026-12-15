@@ -19,14 +19,7 @@ const sidebars: SidebarsConfig = {
       label: 'Guide',
       collapsible: false,
       className: 'sidebarCategoryLabel',
-      items: ['index', 'contributing-data', 'contributing-results', 'contributing-models', 'development'],
-    },
-    {
-      type: 'category',
-      label: 'Ag Stats',
-      collapsible: false,
-      className: 'sidebarCategoryLabel',
-      items: ['ag-stats/index', 'ag-stats/nass', 'ag-stats/calicropyield'],
+      items: ['index', 'benchmarks', 'contributing-data', 'contributing-results', 'contributing-models', 'development'],
     },
     {
       type: 'category',

@@ -19,7 +19,7 @@ export const COUNTRY_ISO3: Record<string, string> = {
   algeria: 'DZA', australia: 'AUS', austria: 'AUT', bangladesh: 'BGD', belgium: 'BEL', belize: 'BLZ',
   benin: 'BEN', brazil: 'BRA', 'brunei darussalam': 'BRN', brunei: 'BRN', bulgaria: 'BGR',
   'burkina faso': 'BFA', cameroon: 'CMR', canada: 'CAN', 'central african republic': 'CAF', china: 'CHN',
-  colombia: 'COL', croatia: 'HRV', cuba: 'CUB', 'czech republic': 'CZE', czechia: 'CZE',
+  colombia: 'COL', croatia: 'HRV', cyprus: 'CYP', hungary: 'HUN', ireland: 'IRL', lithuania: 'LTU', luxembourg: 'LUX', cuba: 'CUB', 'czech republic': 'CZE', czechia: 'CZE',
   "côte d'ivoire": 'CIV', "cote d'ivoire": 'CIV', 'ivory coast': 'CIV', denmark: 'DNK', ecuador: 'ECU',
   estonia: 'EST', ethiopia: 'ETH', finland: 'FIN', france: 'FRA', gabon: 'GAB', germany: 'DEU',
   ghana: 'GHA', greece: 'GRC', 'guinea-bissau': 'GNB', guyana: 'GUY', india: 'IND', indonesia: 'IDN',

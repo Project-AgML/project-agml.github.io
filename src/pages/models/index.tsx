@@ -237,7 +237,7 @@ export default function ModelBrowserPage() {
           <strong>External models — not benchmarked by AgML.</strong> These open-weight models are hosted by their
           authors, not by AgML or the <code>agml</code> package. Metrics are copied from each source and are
           unverified; they are kept separate from, and are not comparable to, the{' '}
-          <Link to="/leaderboard">AgML Benchmarks</Link>.
+          <Link to="/benchmarks">AgML Benchmarks</Link>.
           {catalog.last_updated && <> Catalog updated {catalog.last_updated}.</>}{' '}
           <Link to="/docs/contributing-models">Add a model</Link>.
         </div>

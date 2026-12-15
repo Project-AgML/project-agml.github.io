@@ -244,7 +244,7 @@ export function DatasetBenchmarksView({
 
       <div className={pageStyles.boardHeaderBar}>
         <div className={pageStyles.boardHeaderLeft}>
-          <Link to="/leaderboard" className={pageStyles.backLink}>
+          <Link to="/benchmarks?tab=datasets" className={pageStyles.backLink}>
             ← All benchmarks
           </Link>
           <span className={pageStyles.boardHeaderDivider} aria-hidden="true">/</span>

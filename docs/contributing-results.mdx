@@ -5,7 +5,11 @@ sidebar_position: 5
 
 ## Contributing Benchmark Results
 
-The [Benchmarks](/leaderboard) tab is built from per-dataset JSON files under
+This page covers the full-dataset leaderboard and the in-house sampled and few-shot boards. Results on a subsampled
+benchmark version such as `agml-full-v1` come from agml-bench instead, see
+[Adding results to the subsampled leaderboard](/docs/benchmarks#adding-results-to-the-subsampled-leaderboard).
+
+The full-dataset and Sampled & Few-Shot boards on [Benchmarks](/benchmarks) are built from per-dataset JSON files under
 [`static/data/performance/`](https://github.com/Project-AgML/project-agml.github.io/tree/main/static/data/performance)
 — one file per dataset, named after the dataset (e.g. `ash_gourd_disease_classification.json`), each holding a
 JSON array of raw benchmark run records. `index.json` and `global.json` in that same directory are generated
@@ -136,7 +140,7 @@ npm run generate-datasets
 ```
 
 This also runs automatically before `npm start` and `npm run build`. After regenerating, build or run the site
-locally and check the [Benchmarks page](/leaderboard) and the affected dataset's Benchmarks tab to confirm your
+locally and check the [Benchmarks page](/benchmarks) and the affected dataset's Benchmarks tab to confirm your
 results appear with the expected score, platform, and split breakdown.
 
 ### Opening the Pull Request

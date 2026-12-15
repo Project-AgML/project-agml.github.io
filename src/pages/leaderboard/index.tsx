@@ -1,7 +1,7 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
-import { useLocation } from '@docusaurus/router';
+import { Redirect, useLocation } from '@docusaurus/router';
 import {
   computeModelComparisonDetail,
   computeModelComparisons,
@@ -15,6 +15,7 @@ import {
 import type { CategoryComparisons, CategoryScores, GlobalPerformanceRecord, ModelOption } from '../../lib/performance';
 import {
   filterRecordsForLeaderboard,
+  fullLeaderboardFromQuery,
   getLeaderboardById,
   LEADERBOARD_DEFINITIONS,
   summarizeLeaderboard,
@@ -125,177 +126,6 @@ function CheckboxFilterGroup({
           </label>
         ))}
       </div>
-    </div>
-  );
-}
-
-type HubCategory = 'full' | 'sampled' | 'datasets';
-
-const HUB_CATEGORIES: { id: HubCategory; label: string; description: string }[] = [
-  {
-    id: 'full',
-    label: 'Full-Dataset Models',
-    description: 'Models evaluated across every image in each benchmarked AgML dataset.',
-  },
-  {
-    id: 'sampled',
-    label: 'Sampled Models',
-    description: 'Stratified subset evaluations (e.g., 10 samples per class) for faster, broader model coverage.',
-  },
-  {
-    id: 'datasets',
-    label: 'Dataset Quality',
-    description: 'Structural quality, content difficulty, diversity, and annotation reliability across AgML datasets.',
-  },
-];
-
-function LeaderboardHub({
-  summaries,
-  datasetBenchmarkCount,
-  loading,
-  error,
-}: {
-  summaries: Map<string, LeaderboardSummary>;
-  datasetBenchmarkCount: number;
-  loading: boolean;
-  error: Error | null;
-}) {
-  const [activeCategory, setActiveCategory] = useState<HubCategory>('full');
-  const currentMeta = HUB_CATEGORIES.find((c) => c.id === activeCategory) ?? HUB_CATEGORIES[0];
-
-  const boardsForCategory = useMemo(
-    () =>
-      activeCategory === 'datasets'
-        ? []
-        : LEADERBOARD_DEFINITIONS.filter((board) => board.group === activeCategory),
-    [activeCategory]
-  );
-
-  return (
-    <div className={styles.hub}>
-      <header className={styles.hubHeader}>
-        <div className={styles.hubHeaderRow}>
-          <div>
-            <h1 className={styles.hubTitle}>AgML Benchmarks</h1>
-            <p className={styles.hubSubtitle}>
-              Select a benchmark category to explore model leaderboards or dataset quality evaluations.
-            </p>
-          </div>
-          <div className={styles.hubCategoryTabs} role="tablist" aria-label="Benchmark category">
-            {HUB_CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                role="tab"
-                aria-selected={activeCategory === cat.id}
-                className={`${styles.hubCategoryTab} ${activeCategory === cat.id ? styles.hubCategoryTabActive : ''}`}
-                onClick={() => setActiveCategory(cat.id)}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-        </div>
-        <p className={styles.hubCategoryDesc}>{currentMeta.description}</p>
-      </header>
-
-      {loading && <p className={styles.status}>Loading benchmarks…</p>}
-      {error && <p className={styles.status}>Error: {error.message}</p>}
-
-      {!loading && !error && activeCategory !== 'datasets' && (
-        <div className={styles.hubGrid}>
-          {boardsForCategory.map((board) => {
-            const summary = summaries.get(board.id) ?? {
-              recordCount: 0,
-              modelCount: 0,
-              datasetCount: 0,
-              hasData: false,
-            };
-
-            const cardContent = (
-              <>
-                <div className={styles.hubCardTop}>
-                  <span className={`${styles.taskBadge} ${badgeClassName(board.badgeKind)}`}>{board.badge}</span>
-                  <span className={styles.scopePill}>{board.scopeLabel}</span>
-                  {!summary.hasData && <span className={styles.comingSoonPill}>Coming soon</span>}
-                </div>
-                <h3 className={styles.hubCardTitle}>{board.title}</h3>
-                <p className={styles.hubCardDescription}>{board.description}</p>
-                <div className={styles.hubCardFooter}>
-                  {summary.hasData ? (
-                    <>
-                      <span className={styles.hubCardStats}>
-                        {summary.modelCount} model{summary.modelCount === 1 ? '' : 's'} · {summary.datasetCount}{' '}
-                        dataset{summary.datasetCount === 1 ? '' : 's'}
-                      </span>
-                      <span className={styles.hubCardAction}>Open leaderboard →</span>
-                    </>
-                  ) : (
-                    <span className={styles.hubCardStats}>Benchmark results coming soon</span>
-                  )}
-                </div>
-              </>
-            );
-
-            if (!summary.hasData) {
-              return (
-                <div key={board.id} className={`${styles.hubCard} ${styles.hubCardDisabled}`} aria-disabled="true">
-                  {cardContent}
-                </div>
-              );
-            }
-
-            return (
-              <Link
-                key={board.id}
-                to={`/leaderboard?type=${encodeURIComponent(board.id)}`}
-                className={styles.hubCard}
-              >
-                {cardContent}
-              </Link>
-            );
-          })}
-        </div>
-      )}
-
-      {!loading && !error && activeCategory === 'datasets' && (
-        <div className={styles.hubGrid}>
-          <Link
-            to={`/leaderboard?type=${encodeURIComponent(DATASET_BENCHMARKS_TYPE)}`}
-            className={styles.hubCard}
-          >
-            <div className={styles.hubCardTop}>
-              <span className={`${styles.taskBadge} ${styles.badgeClassification}`}>Image Classification</span>
-              <span className={styles.scopePill}>Dataset quality</span>
-            </div>
-            <h3 className={styles.hubCardTitle}>Image Classification Dataset Quality</h3>
-            <p className={styles.hubCardDescription}>
-              Sortable quality scores (Structural, Difficulty, Diversity, Annotation), duplicate rates, class imbalance, and label noise across benchmarked classification datasets.
-            </p>
-            <div className={styles.hubCardFooter}>
-              <span className={styles.hubCardStats}>
-                {datasetBenchmarkCount.toLocaleString()} dataset{datasetBenchmarkCount === 1 ? '' : 's'} · 4 quality axes
-              </span>
-              <span className={styles.hubCardAction}>Open benchmarks →</span>
-            </div>
-          </Link>
-
-          <div className={`${styles.hubCard} ${styles.hubCardDisabled}`} aria-disabled="true">
-            <div className={styles.hubCardTop}>
-              <span className={`${styles.taskBadge} ${styles.badgeDetection}`}>Object Detection</span>
-              <span className={styles.scopePill}>Dataset quality</span>
-              <span className={styles.comingSoonPill}>Coming soon</span>
-            </div>
-            <h3 className={styles.hubCardTitle}>Object Detection Dataset Quality</h3>
-            <p className={styles.hubCardDescription}>
-              Box geometry, class balance, duplicate, and annotation reliability benchmarks for AgML object detection datasets.
-            </p>
-            <div className={styles.hubCardFooter}>
-              <span className={styles.hubCardStats}>Benchmark pipeline in progress</span>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
@@ -696,7 +526,7 @@ function ScopedLeaderboardView({
 
       <div className={styles.boardHeaderBar}>
         <div className={styles.boardHeaderLeft}>
-          <Link to="/leaderboard" className={styles.backLink}>
+          <Link to={`/benchmarks?tab=${leaderboard.group}`} className={styles.backLink}>
             ← All benchmarks
           </Link>
           <span className={styles.boardHeaderDivider} aria-hidden="true">/</span>
@@ -787,13 +617,15 @@ function ScopedLeaderboardView({
               formatOption={(value) => (value === 'tuned' ? 'Tuned' : 'Not tuned')}
             />
           )}
-          <CheckboxFilterGroup
-            label="Optimized"
-            options={['optimized', 'not-optimized']}
-            selected={optimizedValues}
-            onToggle={(value) => toggleValue(setOptimizedValues, value as 'optimized' | 'not-optimized')}
-            formatOption={(value) => (value === 'optimized' ? 'Optimized' : 'Not optimized')}
-          />
+          {!leaderboard.lockedFilters.optimized && (
+            <CheckboxFilterGroup
+              label="Optimized"
+              options={['optimized', 'not-optimized']}
+              selected={optimizedValues}
+              onToggle={(value) => toggleValue(setOptimizedValues, value as 'optimized' | 'not-optimized')}
+              formatOption={(value) => (value === 'optimized' ? 'Optimized' : 'Not optimized')}
+            />
+          )}
           {platformOptions.length > 0 && (
             <CheckboxFilterGroup
               label="Platform"
@@ -1169,16 +1001,19 @@ export default function GlobalLeaderboardPage() {
   const { data: datasetBenchmarks, loading: benchmarksLoading } = useAllBenchmarks();
   const location = useLocation();
 
-  const typeParam = useMemo(() => {
-    const params = new URLSearchParams(location.search);
-    return params.get('type');
-  }, [location.search]);
+  const params = useMemo(() => new URLSearchParams(location.search), [location.search]);
+  const typeParam = params.get('type');
 
   const isDatasetBenchmarks = typeParam === DATASET_BENCHMARKS_TYPE;
 
+  // ?type=<board id> opens one of the boards in LEADERBOARD_DEFINITIONS (sampled, few-shot, ...);
+  // ?task=&variant=&optimized= is a full-dataset board as linked from the Full-Dataset cards on /benchmarks.
   const activeLeaderboard = useMemo(
-    () => (isDatasetBenchmarks ? null : getLeaderboardById(typeParam)),
-    [typeParam, isDatasetBenchmarks]
+    () =>
+      isDatasetBenchmarks
+        ? null
+        : getLeaderboardById(typeParam) ?? fullLeaderboardFromQuery(params.get('task'), params.get('variant'), params.get('optimized')),
+    [typeParam, isDatasetBenchmarks, params]
   );
 
   const summaries = useMemo(() => {
@@ -1189,17 +1024,19 @@ export default function GlobalLeaderboardPage() {
     return map;
   }, [records]);
 
+  // The switcher lists sibling boards of the same group; full-dataset boards are picked from the /benchmarks hub.
   const activeBoards = useMemo(
-    () => LEADERBOARD_DEFINITIONS.filter((board) => summaries.get(board.id)?.hasData),
-    [summaries]
+    () =>
+      activeLeaderboard && activeLeaderboard.group !== 'full'
+        ? LEADERBOARD_DEFINITIONS.filter((board) => board.group === activeLeaderboard.group && summaries.get(board.id)?.hasData)
+        : [],
+    [summaries, activeLeaderboard]
   );
 
   const scopedRecords = useMemo(
     () => (activeLeaderboard ? filterRecordsForLeaderboard(records, activeLeaderboard) : []),
     [records, activeLeaderboard]
   );
-
-  const datasetBenchmarkCount = useMemo(() => Object.keys(datasetBenchmarks).length, [datasetBenchmarks]);
 
   const pageTitle = isDatasetBenchmarks
     ? 'Dataset Benchmarks'
@@ -1226,12 +1063,8 @@ export default function GlobalLeaderboardPage() {
             error={error}
           />
         ) : (
-          <LeaderboardHub
-            summaries={summaries}
-            datasetBenchmarkCount={datasetBenchmarkCount}
-            loading={loading}
-            error={error}
-          />
+          // The hub lives on /benchmarks (full-dataset, agml-bench subsampled, sampled & few-shot, dataset quality).
+          <Redirect to="/benchmarks" />
         )}
       </div>
     </Layout>
