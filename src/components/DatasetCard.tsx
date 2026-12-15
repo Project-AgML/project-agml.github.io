@@ -1,4 +1,4 @@
-import { formatPrimaryLocation, isNonRgbDataset, isVlmTask, type Dataset } from '../lib/datasets';
+import { formatDisplayLocation, formatPrimaryLocation, isNonRgbDataset, isVlmTask, type Dataset } from '../lib/datasets';
 import { toDisplayLabel, toNameTitleCase } from '../lib/labelOverrides';
 import styles from './DatasetCard.module.css';
 
@@ -97,16 +97,29 @@ export function DatasetCard({
           {showModalityTag && (
             <span className={styles.modalityTag}>{toDisplayLabel(sensor_modality!)}</span>
           )}
-          {agTasks.slice(0, MAX_CARD_AG_TASKS).map((task) => (
-            <span key={task} className={styles.tag}>{toDisplayLabel(task)}</span>
-          ))}
-          {agTasks.length > MAX_CARD_AG_TASKS && (
-            <span className={styles.tag}>+{agTasks.length - MAX_CARD_AG_TASKS} more</span>
+          {/* VLM datasets list many agricultural tasks: the card shows a count, the modal lists them (from main). */}
+          {isVlm && agTasks.length > 1 ? (
+            <span className={styles.tag} title={agTasks.map(toDisplayLabel).join(', ')}>
+              {agTasks.length} Agricultural Tasks
+            </span>
+          ) : (
+            <>
+              {agTasks.slice(0, MAX_CARD_AG_TASKS).map((task) => (
+                <span key={task} className={styles.tag}>{toDisplayLabel(task)}</span>
+              ))}
+              {agTasks.length > MAX_CARD_AG_TASKS && (
+                <span className={styles.tag}>+{agTasks.length - MAX_CARD_AG_TASKS} more</span>
+              )}
+            </>
           )}
           {fallbackCrops.map((crop) => (
             <span key={crop} className={styles.tag}>{toDisplayLabel(crop)}</span>
           ))}
-          {primaryLocation && <span className={styles.tag}>{primaryLocation}</span>}
+          {primaryLocation && (
+            <span className={styles.tag} title={formatDisplayLocation(dataset.display_location)}>
+              {primaryLocation}
+            </span>
+          )}
         </div>
         {description && <p className={styles.cardBlurb}>{description}</p>}
         <div className={styles.cardFooter}>
