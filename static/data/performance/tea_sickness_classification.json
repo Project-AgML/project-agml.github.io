@@ -1,0 +1,592 @@
+[
+  {
+    "timestamp": "2026-12-01T06:10:26.451339+00:00",
+    "dataset": "Project-AgML/tea_sickness_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 29.46,
+    "inference_time_seconds_per_image": 0.368213,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.126529,
+      "precision": 0.089828,
+      "recall": 0.25,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Anthracnose, algal leaf, bird eye spot, brown blight, gray light, healthy, red leaf spot, white spot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Anthracnose, algal leaf, bird eye spot, brown blight, gray light, healthy, red leaf spot, white spot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 885,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-01T09:56:53.021454+00:00",
+    "dataset": "Project-AgML/tea_sickness_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 275.28,
+    "inference_time_seconds_per_image": 3.441058,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.130764,
+      "precision": 0.108424,
+      "recall": 0.179167,
+      "skipped_samples": 3,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Anthracnose, algal leaf, bird eye spot, brown blight, gray light, healthy, red leaf spot, white spot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Anthracnose, algal leaf, bird eye spot, brown blight, gray light, healthy, red leaf spot, white spot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 885,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:33:24.955789+00:00",
+    "dataset": "Project-AgML/tea_sickness_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 7.02,
+    "inference_time_seconds_per_image": 0.087697,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.085897,
+      "precision": 0.111029,
+      "recall": 0.125
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 885,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:33:34.794239+00:00",
+    "dataset": "Project-AgML/tea_sickness_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.31,
+    "inference_time_seconds_per_image": 0.066365,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.096213,
+      "precision": 0.091226,
+      "recall": 0.125
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 885,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:33:45.533120+00:00",
+    "dataset": "Project-AgML/tea_sickness_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.83,
+    "inference_time_seconds_per_image": 0.072852,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.026316,
+      "precision": 0.015152,
+      "recall": 0.1
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 885,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:50:20.215288+00:00",
+    "dataset": "Project-AgML/tea_sickness_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 10.46,
+    "inference_time_seconds_per_image": 0.130788,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.024185,
+      "precision": 0.016125,
+      "recall": 0.0625
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 885,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:15:50.902918+00:00",
+    "dataset": "Project-AgML/tea_sickness_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 4.61,
+    "inference_time_seconds_per_image": 0.057577,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.052523,
+      "precision": 0.080943,
+      "recall": 0.125
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 885,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:00:31.790997+00:00",
+    "dataset": "Project-AgML/tea_sickness_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "microsoft/resnet-50",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 5.52,
+    "inference_time_seconds_per_image": 0.069057,
+    "train_time_seconds": 152.38,
+    "train_time_seconds_per_image": 1.90475,
+    "metrics": {
+      "f1": 0.177976,
+      "precision": 0.275758,
+      "recall": 0.2125
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=80, test_samples=80.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 80,
+      "test_samples": 80,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 152.38
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 885,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:10:50.455940+00:00",
+    "dataset": "Project-AgML/tea_sickness_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/vit-base-patch16-224",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 3.39,
+    "inference_time_seconds_per_image": 0.042413,
+    "train_time_seconds": 157.68,
+    "train_time_seconds_per_image": 1.971,
+    "metrics": {
+      "f1": 0.756545,
+      "precision": 0.763362,
+      "recall": 0.7625
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=80, test_samples=80.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 80,
+      "test_samples": 80,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 157.68
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 885,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:26:41.169208+00:00",
+    "dataset": "Project-AgML/tea_sickness_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.24,
+    "inference_time_seconds_per_image": 0.040456,
+    "train_time_seconds": 149.58,
+    "train_time_seconds_per_image": 1.86975,
+    "metrics": {
+      "f1": 0.624445,
+      "precision": 0.643055,
+      "recall": 0.625
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=80, test_samples=80.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 80,
+      "test_samples": 80,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 149.58
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 885,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:14:35.336928+00:00",
+    "dataset": "Project-AgML/tea_sickness_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 12.45,
+    "inference_time_seconds_per_image": 0.155636,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.125504,
+      "precision": 0.130762,
+      "recall": 0.25,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Anthracnose, algal leaf, bird eye spot, brown blight, gray light, healthy, red leaf spot, white spot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Anthracnose, algal leaf, bird eye spot, brown blight, gray light, healthy, red leaf spot, white spot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 885,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:41:17.808424+00:00",
+    "dataset": "Project-AgML/tea_sickness_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 17.4,
+    "inference_time_seconds_per_image": 0.217476,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.143396,
+      "precision": 0.113531,
+      "recall": 0.225,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: Anthracnose, algal leaf, bird eye spot, brown blight, gray light, healthy, red leaf spot, white spot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Anthracnose, algal leaf, bird eye spot, brown blight, gray light, healthy, red leaf spot, white spot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 885,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:04:42.492421+00:00",
+    "dataset": "Project-AgML/tea_sickness_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 141.4,
+    "inference_time_seconds_per_image": 1.767493,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.137559,
+      "precision": 0.187224,
+      "recall": 0.2375,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Anthracnose, algal leaf, bird eye spot, brown blight, gray light, healthy, red leaf spot, white spot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Anthracnose, algal leaf, bird eye spot, brown blight, gray light, healthy, red leaf spot, white spot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 885,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:12:56.978125+00:00",
+    "dataset": "Project-AgML/tea_sickness_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 38.3,
+    "inference_time_seconds_per_image": 0.478774,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.148284,
+      "precision": 0.115981,
+      "recall": 0.275,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Anthracnose, algal leaf, bird eye spot, brown blight, gray light, healthy, red leaf spot, white spot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Anthracnose, algal leaf, bird eye spot, brown blight, gray light, healthy, red leaf spot, white spot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 885,
+      "samples_after": 80
+    }
+  }
+]

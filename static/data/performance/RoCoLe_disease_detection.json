@@ -1,0 +1,1552 @@
+[
+  {
+    "timestamp": "2026-12-01T10:24:47.388321+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 9.94,
+    "inference_time_seconds_per_image": 0.993571,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0,
+      "true_positives": 0,
+      "false_positives": 32,
+      "false_negatives": 10
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the healthy, red_spider_mite, rust_level_1, rust_level_2, rust_level_3, rust_level_4. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: healthy, red_spider_mite, rust_level_1, rust_level_2, rust_level_3, rust_level_4). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:37:17.683339+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.28,
+    "inference_time_seconds_per_image": 0.228199,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 5e-06,
+      "mAP_50": 4.7e-05,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:37:22.233410+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "IDEA-Research/grounding-dino-base",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.24,
+    "inference_time_seconds_per_image": 0.12375,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 2.1e-05,
+      "mAP_50": 0.000106,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:37:25.588823+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8s-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.6,
+    "inference_time_seconds_per_image": 0.260071,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.0,
+      "mAP_50": 0.0,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:37:30.489758+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.29,
+    "inference_time_seconds_per_image": 0.228614,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.0,
+      "mAP_50": 0.0,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=robusta coffee).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:37:34.653555+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "IDEA-Research/grounding-dino-base",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.22,
+    "inference_time_seconds_per_image": 0.122309,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 1.5e-05,
+      "mAP_50": 0.000152,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=robusta coffee).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:37:38.196276+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8s-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.8,
+    "inference_time_seconds_per_image": 0.279935,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 3.4e-05,
+      "mAP_50": 0.000344,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=robusta coffee).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:41:01.826418+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.65,
+    "inference_time_seconds_per_image": 0.164794,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.0,
+      "mAP_50": 0.0,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:41:05.758844+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8l-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 3.03,
+    "inference_time_seconds_per_image": 0.302722,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.0,
+      "mAP_50": 0.0,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:41:07.968948+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.26,
+    "inference_time_seconds_per_image": 0.126122,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.0,
+      "mAP_50": 0.0,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=robusta coffee).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:41:12.077515+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8l-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 3.03,
+    "inference_time_seconds_per_image": 0.303062,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 8.5e-05,
+      "mAP_50": 0.000851,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=robusta coffee).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:01:49.793735+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/sam3",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 7.25,
+    "inference_time_seconds_per_image": 0.724521,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.0,
+      "mAP_50": 0.0,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:01:59.385284+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/sam3",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 6.53,
+    "inference_time_seconds_per_image": 0.653392,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.0,
+      "mAP_50": 0.0,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=robusta coffee).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:09:08.677964+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 10.66,
+    "inference_time_seconds_per_image": 1.066453,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.0,
+      "mAP_50": 0.0,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.066s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.066,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:09:13.101272+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 3.22,
+    "inference_time_seconds_per_image": 0.321837,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.0,
+      "mAP_50": 0.0,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=3 across 2 class(es), seed=42, embed_time=0.137s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 3,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.137,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:09:15.815730+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.68,
+    "inference_time_seconds_per_image": 0.167873,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 6.1e-05,
+      "mAP_50": 0.00061,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=5 across 2 class(es), seed=42, embed_time=0.171s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 5,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.171,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:18:41.387503+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.21,
+    "inference_time_seconds_per_image": 0.221053,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.0,
+      "mAP_50": 0.0,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:18:46.636384+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.29,
+    "inference_time_seconds_per_image": 0.228558,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.0,
+      "mAP_50": 0.0,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=robusta coffee).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:28:22.487494+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 2.43,
+    "inference_time_seconds_per_image": 0.243111,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.0,
+      "mAP_50": 0.0,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.048s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.048,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:28:24.322637+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 1.0,
+    "inference_time_seconds_per_image": 0.100038,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.0,
+      "mAP_50": 0.0,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=3 across 2 class(es), seed=42, embed_time=0.08s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 3,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.08,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:28:26.205767+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 1.07,
+    "inference_time_seconds_per_image": 0.107447,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.0,
+      "mAP_50": 0.0,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=5 across 2 class(es), seed=42, embed_time=0.106s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 5,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.106,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:39:30.897663+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 2.31,
+    "inference_time_seconds_per_image": 0.23128,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.0,
+      "mAP_50": 0.0,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.178s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.178,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:39:36.111541+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 2.4,
+    "inference_time_seconds_per_image": 0.239865,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.000113,
+      "mAP_50": 0.001125,
+      "precision_at_iou50": 0.0005,
+      "recall_at_iou50": 0.1,
+      "f1_at_iou50": 0.000995
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=3 across 2 class(es), seed=42, embed_time=0.218s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 3,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.218,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:39:41.286813+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 2.47,
+    "inference_time_seconds_per_image": 0.247429,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 3.9e-05,
+      "mAP_50": 0.00039,
+      "precision_at_iou50": 0.0005,
+      "recall_at_iou50": 0.1,
+      "f1_at_iou50": 0.000995
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=5 across 2 class(es), seed=42, embed_time=0.238s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 5,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.238,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:46:44.383574+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.04,
+    "inference_time_seconds_per_image": 0.30431,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.0,
+      "mAP_50": 0.0,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.195s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.195,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:46:50.620405+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.19,
+    "inference_time_seconds_per_image": 0.319018,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.000121,
+      "mAP_50": 0.001207,
+      "precision_at_iou50": 0.0005,
+      "recall_at_iou50": 0.1,
+      "f1_at_iou50": 0.000995
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=3 across 2 class(es), seed=42, embed_time=0.307s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 3,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.307,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:46:57.056440+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.41,
+    "inference_time_seconds_per_image": 0.341182,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.000128,
+      "mAP_50": 0.001275,
+      "precision_at_iou50": 0.0005,
+      "recall_at_iou50": 0.1,
+      "f1_at_iou50": 0.000995
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=5 across 2 class(es), seed=42, embed_time=0.444s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 5,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.444,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:56:15.200815+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolo11s.pt",
+    "task": "detection",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 3.7,
+    "inference_time_seconds_per_image": 0.370064,
+    "train_time_seconds": 24.62,
+    "train_time_seconds_per_image": 2.462,
+    "metrics": {
+      "mAP": 0.0,
+      "mAP_50": 0.0,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=0.001, weight_decay=0.01, epochs=50, batch_size=8, amp=torch.bfloat16, seed=42, train_samples=10, test_samples=10.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 10,
+      "test_samples": 10,
+      "epochs": 50,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 8,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 24.62
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:04:56.353682+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "PekingU/rtdetr_v2_r101vd",
+    "task": "detection",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.62,
+    "inference_time_seconds_per_image": 0.061818,
+    "train_time_seconds": 11.24,
+    "train_time_seconds_per_image": 1.124,
+    "metrics": {
+      "mAP": 0.0,
+      "mAP_50": 0.0,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=4, amp=torch.bfloat16, seed=42, train_samples=10, test_samples=10.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 10,
+      "test_samples": 10,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 4,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 11.24
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:19:36.726911+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.75,
+    "inference_time_seconds_per_image": 0.274528,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0,
+      "true_positives": 0,
+      "false_positives": 6,
+      "false_negatives": 10
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the healthy, red_spider_mite, rust_level_1, rust_level_2, rust_level_3, rust_level_4. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: healthy, red_spider_mite, rust_level_1, rust_level_2, rust_level_3, rust_level_4). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:09:38.826137+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 45.37,
+    "inference_time_seconds_per_image": 4.537229,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0,
+      "true_positives": 0,
+      "false_positives": 61,
+      "false_negatives": 10
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the healthy, red_spider_mite, rust_level_1, rust_level_2, rust_level_3, rust_level_4 in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: healthy, red_spider_mite, rust_level_1, rust_level_2, rust_level_3, rust_level_4). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:34:24.079403+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 29.03,
+    "inference_time_seconds_per_image": 2.902972,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0,
+      "true_positives": 0,
+      "false_positives": 6,
+      "false_negatives": 10
+    },
+    "notes": "kimi_instruct detection prompt: 'Detect every instance of the healthy, red_spider_mite, rust_level_1, rust_level_2, rust_level_3, rust_level_4 in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: healthy, red_spider_mite, rust_level_1, rust_level_2, rust_level_3, rust_level_4). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:35:35.281088+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 21.42,
+    "inference_time_seconds_per_image": 2.142035,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0,
+      "true_positives": 0,
+      "false_positives": 53,
+      "false_negatives": 10
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the healthy, red_spider_mite, rust_level_1, rust_level_2, rust_level_3, rust_level_4 in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: healthy, red_spider_mite, rust_level_1, rust_level_2, rust_level_3, rust_level_4). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:00:02.751488+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 56.9,
+    "inference_time_seconds_per_image": 5.690266,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0,
+      "true_positives": 0,
+      "false_positives": 84,
+      "false_negatives": 10
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the healthy, red_spider_mite, rust_level_1, rust_level_2, rust_level_3, rust_level_4 in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: healthy, red_spider_mite, rust_level_1, rust_level_2, rust_level_3, rust_level_4). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-15T02:56:45.374733+00:00",
+    "dataset": "Project-AgML/RoCoLe_disease_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 36.08,
+    "inference_time_seconds_per_image": 3.608009,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 10
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the healthy, red_spider_mite, rust_level_1, rust_level_2, rust_level_3, rust_level_4. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: healthy, red_spider_mite, rust_level_1, rust_level_2, rust_level_3, rust_level_4). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1560,
+      "samples_after": 10
+    }
+  }
+]

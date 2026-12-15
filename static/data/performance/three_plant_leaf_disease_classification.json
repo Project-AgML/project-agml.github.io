@@ -52,5 +52,595 @@
       "skipped_samples": 0
     },
     "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Anthracnose, Caterpillars_Infestation, Cercospora_Leaf, Citrus, Healthy_Leaf, Heathy_Leaf, Leaf_Curl, Leaf_Spot, Sooty_Mold. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Anthracnose, Caterpillars_Infestation, Cercospora_Leaf, Citrus, Healthy_Leaf, Heathy_Leaf, Leaf_Curl, Leaf_Spot, Sooty_Mold), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
+  },
+  {
+    "timestamp": "2026-12-01T06:10:26.086072+00:00",
+    "dataset": "Project-AgML/three_plant_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 90,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 20.75,
+    "inference_time_seconds_per_image": 0.230571,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.319949,
+      "precision": 0.360197,
+      "recall": 0.388889,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Anthracnose, Caterpillars_Infestation, Cercospora_Leaf, Citrus, Healthy_Leaf, Heathy_Leaf, Leaf_Curl, Leaf_Spot, Sooty_Mold. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Anthracnose, Caterpillars_Infestation, Cercospora_Leaf, Citrus, Healthy_Leaf, Heathy_Leaf, Leaf_Curl, Leaf_Spot, Sooty_Mold), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 3941,
+      "samples_after": 90
+    }
+  },
+  {
+    "timestamp": "2026-12-01T09:54:18.368902+00:00",
+    "dataset": "Project-AgML/three_plant_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 90,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 36.29,
+    "inference_time_seconds_per_image": 0.403234,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.315387,
+      "precision": 0.372989,
+      "recall": 0.344444,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Anthracnose, Caterpillars_Infestation, Cercospora_Leaf, Citrus, Healthy_Leaf, Heathy_Leaf, Leaf_Curl, Leaf_Spot, Sooty_Mold. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Anthracnose, Caterpillars_Infestation, Cercospora_Leaf, Citrus, Healthy_Leaf, Heathy_Leaf, Leaf_Curl, Leaf_Spot, Sooty_Mold), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 3941,
+      "samples_after": 90
+    }
+  },
+  {
+    "timestamp": "2026-12-01T15:58:44.209687+00:00",
+    "dataset": "Project-AgML/three_plant_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 90,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.59,
+    "inference_time_seconds_per_image": 0.00656,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.072016,
+      "precision": 0.04662,
+      "recall": 0.166667
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 3941,
+      "samples_after": 90
+    }
+  },
+  {
+    "timestamp": "2026-12-01T15:58:48.937498+00:00",
+    "dataset": "Project-AgML/three_plant_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 90,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.44,
+    "inference_time_seconds_per_image": 0.004872,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.045565,
+      "precision": 0.051323,
+      "recall": 0.055556
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 3941,
+      "samples_after": 90
+    }
+  },
+  {
+    "timestamp": "2026-12-01T15:58:54.793673+00:00",
+    "dataset": "Project-AgML/three_plant_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 90,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.2,
+    "inference_time_seconds_per_image": 0.01328,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.111963,
+      "precision": 0.111652,
+      "recall": 0.188889
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 3941,
+      "samples_after": 90
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:28:59.549706+00:00",
+    "dataset": "Project-AgML/three_plant_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 90,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.62,
+    "inference_time_seconds_per_image": 0.00688,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.081092,
+      "precision": 0.153232,
+      "recall": 0.144444
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 3941,
+      "samples_after": 90
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:02:55.388806+00:00",
+    "dataset": "Project-AgML/three_plant_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 90,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.48,
+    "inference_time_seconds_per_image": 0.005282,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.119915,
+      "precision": 0.184436,
+      "recall": 0.188889
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 3941,
+      "samples_after": 90
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:23:28.603258+00:00",
+    "dataset": "Project-AgML/three_plant_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "microsoft/resnet-50",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 90,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.59,
+    "inference_time_seconds_per_image": 0.039936,
+    "train_time_seconds": 25.45,
+    "train_time_seconds_per_image": 0.282778,
+    "metrics": {
+      "f1": 0.11953,
+      "precision": 0.207143,
+      "recall": 0.155556
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=90, test_samples=90.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 90,
+      "test_samples": 90,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 25.45
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 3941,
+      "samples_after": 90
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:40:25.325377+00:00",
+    "dataset": "Project-AgML/three_plant_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/vit-base-patch16-224",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 90,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 5.81,
+    "inference_time_seconds_per_image": 0.064571,
+    "train_time_seconds": 21.13,
+    "train_time_seconds_per_image": 0.234778,
+    "metrics": {
+      "f1": 0.910207,
+      "precision": 0.914815,
+      "recall": 0.911111
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=90, test_samples=90.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 90,
+      "test_samples": 90,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 21.13
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 3941,
+      "samples_after": 90
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:55:53.804829+00:00",
+    "dataset": "Project-AgML/three_plant_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 90,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 1.55,
+    "inference_time_seconds_per_image": 0.017217,
+    "train_time_seconds": 21.26,
+    "train_time_seconds_per_image": 0.236222,
+    "metrics": {
+      "f1": 0.844194,
+      "precision": 0.856722,
+      "recall": 0.844444
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=90, test_samples=90.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 90,
+      "test_samples": 90,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 21.26
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 3941,
+      "samples_after": 90
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:16:02.843461+00:00",
+    "dataset": "Project-AgML/three_plant_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 90,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.81,
+    "inference_time_seconds_per_image": 0.064533,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.064472,
+      "precision": 0.047395,
+      "recall": 0.155556,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Anthracnose, Caterpillars_Infestation, Cercospora_Leaf, Citrus, Healthy_Leaf, Heathy_Leaf, Leaf_Curl, Leaf_Spot, Sooty_Mold. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Anthracnose, Caterpillars_Infestation, Cercospora_Leaf, Citrus, Healthy_Leaf, Heathy_Leaf, Leaf_Curl, Leaf_Spot, Sooty_Mold), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 3941,
+      "samples_after": 90
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:42:17.685096+00:00",
+    "dataset": "Project-AgML/three_plant_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 90,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 10.66,
+    "inference_time_seconds_per_image": 0.118406,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.093122,
+      "precision": 0.255397,
+      "recall": 0.166667,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: Anthracnose, Caterpillars_Infestation, Cercospora_Leaf, Citrus, Healthy_Leaf, Heathy_Leaf, Leaf_Curl, Leaf_Spot, Sooty_Mold. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Anthracnose, Caterpillars_Infestation, Cercospora_Leaf, Citrus, Healthy_Leaf, Heathy_Leaf, Leaf_Curl, Leaf_Spot, Sooty_Mold), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 3941,
+      "samples_after": 90
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:07:56.651967+00:00",
+    "dataset": "Project-AgML/three_plant_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 90,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 29.75,
+    "inference_time_seconds_per_image": 0.330593,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.360615,
+      "precision": 0.418246,
+      "recall": 0.411111,
+      "skipped_samples": 1,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Anthracnose, Caterpillars_Infestation, Cercospora_Leaf, Citrus, Healthy_Leaf, Heathy_Leaf, Leaf_Curl, Leaf_Spot, Sooty_Mold. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Anthracnose, Caterpillars_Infestation, Cercospora_Leaf, Citrus, Healthy_Leaf, Heathy_Leaf, Leaf_Curl, Leaf_Spot, Sooty_Mold), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 3941,
+      "samples_after": 90
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:14:44.937057+00:00",
+    "dataset": "Project-AgML/three_plant_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 90,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 31.58,
+    "inference_time_seconds_per_image": 0.350907,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.320191,
+      "precision": 0.409465,
+      "recall": 0.377778,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Anthracnose, Caterpillars_Infestation, Cercospora_Leaf, Citrus, Healthy_Leaf, Heathy_Leaf, Leaf_Curl, Leaf_Spot, Sooty_Mold. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Anthracnose, Caterpillars_Infestation, Cercospora_Leaf, Citrus, Healthy_Leaf, Heathy_Leaf, Leaf_Curl, Leaf_Spot, Sooty_Mold), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 3941,
+      "samples_after": 90
+    }
   }
 ]

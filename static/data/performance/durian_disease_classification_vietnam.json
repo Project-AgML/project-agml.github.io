@@ -52,5 +52,595 @@
       "skipped_samples": 76
     },
     "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Leaf_Algal, Leaf_Blight, Leaf_Colletotrichum, Leaf_Healthy, Leaf_Phomopsis, Leaf_Rhizoctonia. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Leaf_Algal, Leaf_Blight, Leaf_Colletotrichum, Leaf_Healthy, Leaf_Phomopsis, Leaf_Rhizoctonia), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
+  },
+  {
+    "timestamp": "2026-12-01T05:16:18.384626+00:00",
+    "dataset": "Project-AgML/durian_disease_classification_vietnam",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 5.36,
+    "inference_time_seconds_per_image": 0.089272,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.249919,
+      "precision": 0.23048,
+      "recall": 0.333333,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Leaf_Algal, Leaf_Blight, Leaf_Colletotrichum, Leaf_Healthy, Leaf_Phomopsis, Leaf_Rhizoctonia. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Leaf_Algal, Leaf_Blight, Leaf_Colletotrichum, Leaf_Healthy, Leaf_Phomopsis, Leaf_Rhizoctonia), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2595,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-01T08:33:57.451636+00:00",
+    "dataset": "Project-AgML/durian_disease_classification_vietnam",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 47.14,
+    "inference_time_seconds_per_image": 0.785591,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.356144,
+      "precision": 0.422619,
+      "recall": 0.37037,
+      "skipped_samples": 1,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Leaf_Algal, Leaf_Blight, Leaf_Colletotrichum, Leaf_Healthy, Leaf_Phomopsis, Leaf_Rhizoctonia. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Leaf_Algal, Leaf_Blight, Leaf_Colletotrichum, Leaf_Healthy, Leaf_Phomopsis, Leaf_Rhizoctonia), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2595,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-01T13:15:08.425607+00:00",
+    "dataset": "Project-AgML/durian_disease_classification_vietnam",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.66,
+    "inference_time_seconds_per_image": 0.010984,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.089827,
+      "precision": 0.202899,
+      "recall": 0.183333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2595,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-01T13:15:12.881510+00:00",
+    "dataset": "Project-AgML/durian_disease_classification_vietnam",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.24,
+    "inference_time_seconds_per_image": 0.004059,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.039801,
+      "precision": 0.023392,
+      "recall": 0.133333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2595,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-01T13:15:18.023871+00:00",
+    "dataset": "Project-AgML/durian_disease_classification_vietnam",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.74,
+    "inference_time_seconds_per_image": 0.012405,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.095045,
+      "precision": 0.064198,
+      "recall": 0.183333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2595,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:22:53.926988+00:00",
+    "dataset": "Project-AgML/durian_disease_classification_vietnam",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.27,
+    "inference_time_seconds_per_image": 0.004573,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.228389,
+      "precision": 0.22791,
+      "recall": 0.266667
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2595,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:58:42.467650+00:00",
+    "dataset": "Project-AgML/durian_disease_classification_vietnam",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 1.4,
+    "inference_time_seconds_per_image": 0.023342,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.046667,
+      "precision": 0.029167,
+      "recall": 0.116667
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2595,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:21:01.686508+00:00",
+    "dataset": "Project-AgML/durian_disease_classification_vietnam",
+    "dataset_config": null,
+    "split": "train",
+    "model": "microsoft/resnet-50",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.87,
+    "inference_time_seconds_per_image": 0.014501,
+    "train_time_seconds": 9.75,
+    "train_time_seconds_per_image": 0.1625,
+    "metrics": {
+      "f1": 0.207712,
+      "precision": 0.37987,
+      "recall": 0.233333
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=60, test_samples=60.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 60,
+      "test_samples": 60,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 9.75
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2595,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:44:12.378289+00:00",
+    "dataset": "Project-AgML/durian_disease_classification_vietnam",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/vit-base-patch16-224",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.18,
+    "inference_time_seconds_per_image": 0.003058,
+    "train_time_seconds": 5.13,
+    "train_time_seconds_per_image": 0.0855,
+    "metrics": {
+      "f1": 0.845866,
+      "precision": 0.855911,
+      "recall": 0.85
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=60, test_samples=60.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 60,
+      "test_samples": 60,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 5.13
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2595,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:59:50.462197+00:00",
+    "dataset": "Project-AgML/durian_disease_classification_vietnam",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.18,
+    "inference_time_seconds_per_image": 0.00294,
+    "train_time_seconds": 5.78,
+    "train_time_seconds_per_image": 0.096333,
+    "metrics": {
+      "f1": 0.739591,
+      "precision": 0.751221,
+      "recall": 0.75
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=60, test_samples=60.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 60,
+      "test_samples": 60,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 5.78
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2595,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:37:30.844134+00:00",
+    "dataset": "Project-AgML/durian_disease_classification_vietnam",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 4.42,
+    "inference_time_seconds_per_image": 0.073658,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.152292,
+      "precision": 0.106947,
+      "recall": 0.266667,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Leaf_Algal, Leaf_Blight, Leaf_Colletotrichum, Leaf_Healthy, Leaf_Phomopsis, Leaf_Rhizoctonia. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Leaf_Algal, Leaf_Blight, Leaf_Colletotrichum, Leaf_Healthy, Leaf_Phomopsis, Leaf_Rhizoctonia), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2595,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:52:35.698176+00:00",
+    "dataset": "Project-AgML/durian_disease_classification_vietnam",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 19.11,
+    "inference_time_seconds_per_image": 0.318505,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.156954,
+      "precision": 0.256372,
+      "recall": 0.233333,
+      "skipped_samples": 1,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Leaf_Algal, Leaf_Blight, Leaf_Colletotrichum, Leaf_Healthy, Leaf_Phomopsis, Leaf_Rhizoctonia. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Leaf_Algal, Leaf_Blight, Leaf_Colletotrichum, Leaf_Healthy, Leaf_Phomopsis, Leaf_Rhizoctonia), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2595,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:13:45.315560+00:00",
+    "dataset": "Project-AgML/durian_disease_classification_vietnam",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.94,
+    "inference_time_seconds_per_image": 0.098993,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.204545,
+      "precision": 0.173203,
+      "recall": 0.283333,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: Leaf_Algal, Leaf_Blight, Leaf_Colletotrichum, Leaf_Healthy, Leaf_Phomopsis, Leaf_Rhizoctonia. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Leaf_Algal, Leaf_Blight, Leaf_Colletotrichum, Leaf_Healthy, Leaf_Phomopsis, Leaf_Rhizoctonia), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2595,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-15T02:36:39.217683+00:00",
+    "dataset": "Project-AgML/durian_disease_classification_vietnam",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 40.25,
+    "inference_time_seconds_per_image": 0.670842,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.250762,
+      "precision": 0.356061,
+      "recall": 0.35,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Leaf_Algal, Leaf_Blight, Leaf_Colletotrichum, Leaf_Healthy, Leaf_Phomopsis, Leaf_Rhizoctonia. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Leaf_Algal, Leaf_Blight, Leaf_Colletotrichum, Leaf_Healthy, Leaf_Phomopsis, Leaf_Rhizoctonia), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2595,
+      "samples_after": 60
+    }
   }
 ]

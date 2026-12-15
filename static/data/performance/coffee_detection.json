@@ -1,0 +1,1552 @@
+[
+  {
+    "timestamp": "2026-12-01T10:40:51.792130+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 22.51,
+    "inference_time_seconds_per_image": 2.250528,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.166667,
+      "recall_at_iou50": 0.015152,
+      "f1_at_iou50": 0.027778,
+      "true_positives": 9,
+      "false_positives": 45,
+      "false_negatives": 585
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the unripe, ripening, ripe, spoiled, coffee_tree. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: unripe, ripening, ripe, spoiled, coffee_tree). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:37:44.842666+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.04,
+    "inference_time_seconds_per_image": 0.104416,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.175669,
+      "mAP_50": 0.260972,
+      "precision_at_iou50": 0.666667,
+      "recall_at_iou50": 0.006734,
+      "f1_at_iou50": 0.013333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:37:50.413755+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "IDEA-Research/grounding-dino-base",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.95,
+    "inference_time_seconds_per_image": 0.194942,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.175759,
+      "mAP_50": 0.239426,
+      "precision_at_iou50": 0.25,
+      "recall_at_iou50": 0.010101,
+      "f1_at_iou50": 0.019417
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:37:55.093019+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8s-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.72,
+    "inference_time_seconds_per_image": 0.271808,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.096396,
+      "mAP_50": 0.149577,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:37:59.461448+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.11,
+    "inference_time_seconds_per_image": 0.11145,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.190214,
+      "mAP_50": 0.277689,
+      "precision_at_iou50": 1.0,
+      "recall_at_iou50": 0.010101,
+      "f1_at_iou50": 0.02
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=coffee).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:38:04.743517+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "IDEA-Research/grounding-dino-base",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.45,
+    "inference_time_seconds_per_image": 0.145226,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.208112,
+      "mAP_50": 0.259839,
+      "precision_at_iou50": 0.347826,
+      "recall_at_iou50": 0.013468,
+      "f1_at_iou50": 0.025932
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=coffee).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:38:09.097779+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8s-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.93,
+    "inference_time_seconds_per_image": 0.293434,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.178974,
+      "mAP_50": 0.252247,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=coffee).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:41:15.875618+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.91,
+    "inference_time_seconds_per_image": 0.190953,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.125943,
+      "mAP_50": 0.208844,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:41:20.241933+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8l-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 2.9,
+    "inference_time_seconds_per_image": 0.289747,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.01837,
+      "mAP_50": 0.026441,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:41:23.291997+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.41,
+    "inference_time_seconds_per_image": 0.141135,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.153197,
+      "mAP_50": 0.229334,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=coffee).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:41:27.677947+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8l-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 2.89,
+    "inference_time_seconds_per_image": 0.289224,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.10597,
+      "mAP_50": 0.149288,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=coffee).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:02:10.374534+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/sam3",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.72,
+    "inference_time_seconds_per_image": 0.571618,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.180559,
+      "mAP_50": 0.26931,
+      "precision_at_iou50": 0.030717,
+      "recall_at_iou50": 0.015152,
+      "f1_at_iou50": 0.020293
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:02:19.047515+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/sam3",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.03,
+    "inference_time_seconds_per_image": 0.502581,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.084842,
+      "mAP_50": 0.121302,
+      "precision_at_iou50": 0.75,
+      "recall_at_iou50": 0.005051,
+      "f1_at_iou50": 0.010033
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=coffee).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:12:22.853668+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.77,
+    "inference_time_seconds_per_image": 0.177223,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.30018,
+      "mAP_50": 0.400015,
+      "precision_at_iou50": 0.571429,
+      "recall_at_iou50": 0.020779,
+      "f1_at_iou50": 0.0401
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=2 across 2 class(es), seed=42, embed_time=0.053s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 2,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.053,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:12:25.693809+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.99,
+    "inference_time_seconds_per_image": 0.098521,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.219033,
+      "mAP_50": 0.409065,
+      "precision_at_iou50": 0.333333,
+      "recall_at_iou50": 0.02381,
+      "f1_at_iou50": 0.044444
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.112s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.112,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:12:28.989041+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.21,
+    "inference_time_seconds_per_image": 0.121103,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.208643,
+      "mAP_50": 0.27136,
+      "precision_at_iou50": 0.666667,
+      "recall_at_iou50": 0.016985,
+      "f1_at_iou50": 0.033126
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=10 across 2 class(es), seed=42, embed_time=0.192s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 10,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.192,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:18:51.503392+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.19,
+    "inference_time_seconds_per_image": 0.118598,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.206151,
+      "mAP_50": 0.301428,
+      "precision_at_iou50": 0.307692,
+      "recall_at_iou50": 0.013468,
+      "f1_at_iou50": 0.025806
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:18:55.916164+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.18,
+    "inference_time_seconds_per_image": 0.118284,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.211885,
+      "mAP_50": 0.373091,
+      "precision_at_iou50": 1.0,
+      "recall_at_iou50": 0.011785,
+      "f1_at_iou50": 0.023295
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=coffee).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:30:33.987424+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.66,
+    "inference_time_seconds_per_image": 0.065684,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.334423,
+      "mAP_50": 0.457567,
+      "precision_at_iou50": 0.8,
+      "recall_at_iou50": 0.020779,
+      "f1_at_iou50": 0.040506
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=2 across 2 class(es), seed=42, embed_time=0.031s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 2,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.031,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:30:36.062375+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.62,
+    "inference_time_seconds_per_image": 0.062328,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.152047,
+      "mAP_50": 0.319412,
+      "precision_at_iou50": 0.277778,
+      "recall_at_iou50": 0.019841,
+      "f1_at_iou50": 0.037037
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.059s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.059,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:30:38.357361+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.84,
+    "inference_time_seconds_per_image": 0.083752,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.18126,
+      "mAP_50": 0.242448,
+      "precision_at_iou50": 0.5,
+      "recall_at_iou50": 0.016985,
+      "f1_at_iou50": 0.032854
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=10 across 2 class(es), seed=42, embed_time=0.101s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 10,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.101,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:43:35.902026+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.82,
+    "inference_time_seconds_per_image": 0.082485,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.149069,
+      "mAP_50": 0.232393,
+      "precision_at_iou50": 0.004,
+      "recall_at_iou50": 0.020779,
+      "f1_at_iou50": 0.006709
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=2 across 2 class(es), seed=42, embed_time=0.055s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 2,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.055,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:43:40.095303+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.76,
+    "inference_time_seconds_per_image": 0.076101,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.057375,
+      "mAP_50": 0.106509,
+      "precision_at_iou50": 0.003577,
+      "recall_at_iou50": 0.027778,
+      "f1_at_iou50": 0.006338
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.085s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.085,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:43:44.405445+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 1.06,
+    "inference_time_seconds_per_image": 0.105758,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.045895,
+      "mAP_50": 0.07595,
+      "precision_at_iou50": 0.004632,
+      "recall_at_iou50": 0.019108,
+      "f1_at_iou50": 0.007457
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=10 across 2 class(es), seed=42, embed_time=0.129s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 10,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.129,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:51:50.555414+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.43,
+    "inference_time_seconds_per_image": 0.142992,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.274586,
+      "mAP_50": 0.457567,
+      "precision_at_iou50": 0.004,
+      "recall_at_iou50": 0.020779,
+      "f1_at_iou50": 0.006709
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=2 across 2 class(es), seed=42, embed_time=0.124s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 2,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.124,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:51:55.929850+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.46,
+    "inference_time_seconds_per_image": 0.146046,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.156076,
+      "mAP_50": 0.339439,
+      "precision_at_iou50": 0.005447,
+      "recall_at_iou50": 0.027778,
+      "f1_at_iou50": 0.009109
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.364s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.364,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:52:01.633657+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.92,
+    "inference_time_seconds_per_image": 0.191846,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.172482,
+      "mAP_50": 0.241795,
+      "precision_at_iou50": 0.007673,
+      "recall_at_iou50": 0.019108,
+      "f1_at_iou50": 0.010949
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=10 across 2 class(es), seed=42, embed_time=0.622s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 10,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.622,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:55:39.443340+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolo11s.pt",
+    "task": "detection",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.56,
+    "inference_time_seconds_per_image": 0.156371,
+    "train_time_seconds": 26.91,
+    "train_time_seconds_per_image": 2.691,
+    "metrics": {
+      "mAP": 0.321916,
+      "mAP_50": 0.450239,
+      "precision_at_iou50": 0.292308,
+      "recall_at_iou50": 0.040512,
+      "f1_at_iou50": 0.071161
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=0.001, weight_decay=0.01, epochs=50, batch_size=8, amp=torch.bfloat16, seed=42, train_samples=10, test_samples=10.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 10,
+      "test_samples": 10,
+      "epochs": 50,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 8,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 26.91
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:07:50.336670+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "PekingU/rtdetr_v2_r101vd",
+    "task": "detection",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.7,
+    "inference_time_seconds_per_image": 0.069508,
+    "train_time_seconds": 7.33,
+    "train_time_seconds_per_image": 0.733,
+    "metrics": {
+      "mAP": 0.037885,
+      "mAP_50": 0.05377,
+      "precision_at_iou50": 0.004102,
+      "recall_at_iou50": 0.010661,
+      "f1_at_iou50": 0.005924
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=4, amp=torch.bfloat16, seed=42, train_samples=10, test_samples=10.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 10,
+      "test_samples": 10,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 4,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 7.33
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:11:55.357088+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 1.59,
+    "inference_time_seconds_per_image": 0.15856,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 1.0,
+      "recall_at_iou50": 0.013468,
+      "f1_at_iou50": 0.026578,
+      "true_positives": 8,
+      "false_positives": 0,
+      "false_negatives": 586
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the unripe, ripening, ripe, spoiled, coffee_tree. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: unripe, ripening, ripe, spoiled, coffee_tree). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:39:37.230974+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 26.01,
+    "inference_time_seconds_per_image": 2.600535,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.071429,
+      "recall_at_iou50": 0.003367,
+      "f1_at_iou50": 0.006431,
+      "true_positives": 2,
+      "false_positives": 26,
+      "false_negatives": 592
+    },
+    "notes": "kimi_instruct detection prompt: 'Detect every instance of the unripe, ripening, ripe, spoiled, coffee_tree in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: unripe, ripening, ripe, spoiled, coffee_tree). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:41:35.596662+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 21.96,
+    "inference_time_seconds_per_image": 2.196304,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.142857,
+      "recall_at_iou50": 0.015152,
+      "f1_at_iou50": 0.027397,
+      "true_positives": 9,
+      "false_positives": 54,
+      "false_negatives": 585
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the unripe, ripening, ripe, spoiled, coffee_tree in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: unripe, ripening, ripe, spoiled, coffee_tree). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:45:15.393138+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 42.6,
+    "inference_time_seconds_per_image": 4.259682,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.310345,
+      "recall_at_iou50": 0.015152,
+      "f1_at_iou50": 0.028892,
+      "true_positives": 9,
+      "false_positives": 20,
+      "false_negatives": 585
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the unripe, ripening, ripe, spoiled, coffee_tree in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: unripe, ripening, ripe, spoiled, coffee_tree). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:44:27.992995+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 607.46,
+    "inference_time_seconds_per_image": 60.745647,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.183673,
+      "recall_at_iou50": 0.015152,
+      "f1_at_iou50": 0.027994,
+      "true_positives": 9,
+      "false_positives": 40,
+      "false_negatives": 585
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the unripe, ripening, ripe, spoiled, coffee_tree in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: unripe, ripening, ripe, spoiled, coffee_tree). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-15T02:42:48.459815+00:00",
+    "dataset": "Project-AgML/coffee_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 56.81,
+    "inference_time_seconds_per_image": 5.680984,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.132353,
+      "recall_at_iou50": 0.015152,
+      "f1_at_iou50": 0.02719,
+      "true_positives": 9,
+      "false_positives": 59,
+      "false_negatives": 585
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the unripe, ripening, ripe, spoiled, coffee_tree. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: unripe, ripening, ripe, spoiled, coffee_tree). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 3254,
+      "samples_after": 10
+    }
+  }
+]

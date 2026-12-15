@@ -1,0 +1,1485 @@
+[
+  {
+    "timestamp": "2026-12-01T11:42:42.222444+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 24.58,
+    "inference_time_seconds_per_image": 2.457936,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.329545,
+      "recall_at_iou50": 0.169591,
+      "f1_at_iou50": 0.223938,
+      "true_positives": 29,
+      "false_positives": 59,
+      "false_negatives": 142
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the sugar_beet, weed. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: sugar_beet, weed). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:05:38.795469+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.4,
+    "inference_time_seconds_per_image": 0.139587,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.077089,
+      "mAP_50": 0.183481,
+      "precision_at_iou50": 0.5,
+      "recall_at_iou50": 0.02924,
+      "f1_at_iou50": 0.055249
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:05:50.317167+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "IDEA-Research/grounding-dino-base",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.16,
+    "inference_time_seconds_per_image": 0.115945,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.094278,
+      "mAP_50": 0.231991,
+      "precision_at_iou50": 0.291925,
+      "recall_at_iou50": 0.274854,
+      "f1_at_iou50": 0.283133
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:06:01.407455+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8s-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.44,
+    "inference_time_seconds_per_image": 0.243724,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.010144,
+      "mAP_50": 0.026104,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:06:14.059449+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.61,
+    "inference_time_seconds_per_image": 0.16094,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.070573,
+      "mAP_50": 0.156258,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=sugar beet).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:06:26.240566+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "IDEA-Research/grounding-dino-base",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.8,
+    "inference_time_seconds_per_image": 0.079829,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.084196,
+      "mAP_50": 0.213307,
+      "precision_at_iou50": 0.29878,
+      "recall_at_iou50": 0.28655,
+      "f1_at_iou50": 0.292537
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=sugar beet).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:06:37.917104+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8s-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.58,
+    "inference_time_seconds_per_image": 0.258232,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.016554,
+      "mAP_50": 0.048397,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=sugar beet).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:56:18.296507+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.24,
+    "inference_time_seconds_per_image": 0.123519,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.024273,
+      "mAP_50": 0.063821,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:56:31.679022+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8l-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 2.8,
+    "inference_time_seconds_per_image": 0.279782,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.018057,
+      "mAP_50": 0.044551,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:56:43.719267+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.14,
+    "inference_time_seconds_per_image": 0.114456,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.016629,
+      "mAP_50": 0.043251,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=sugar beet).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:56:57.070190+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8l-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 2.77,
+    "inference_time_seconds_per_image": 0.277182,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.009012,
+      "mAP_50": 0.027459,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=sugar beet).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:04:29.185580+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/sam3",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 1.72,
+    "inference_time_seconds_per_image": 0.171621,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.0907,
+      "mAP_50": 0.164846,
+      "precision_at_iou50": 0.24359,
+      "recall_at_iou50": 0.333333,
+      "f1_at_iou50": 0.281481
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:04:41.684761+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/sam3",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 1.3,
+    "inference_time_seconds_per_image": 0.129984,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.046922,
+      "mAP_50": 0.102138,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=sugar beet).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:18:05.695438+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.24,
+    "inference_time_seconds_per_image": 0.123803,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.134587,
+      "mAP_50": 0.236717,
+      "precision_at_iou50": 0.444444,
+      "recall_at_iou50": 0.084211,
+      "f1_at_iou50": 0.141593
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=2 across 2 class(es), seed=42, embed_time=0.048s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 2,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.048,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:18:20.711254+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.98,
+    "inference_time_seconds_per_image": 0.198333,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.175018,
+      "mAP_50": 0.335518,
+      "precision_at_iou50": 0.551724,
+      "recall_at_iou50": 0.230769,
+      "f1_at_iou50": 0.325424
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.142s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.142,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:18:33.985083+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.99,
+    "inference_time_seconds_per_image": 0.098622,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.187452,
+      "mAP_50": 0.30778,
+      "precision_at_iou50": 0.60396,
+      "recall_at_iou50": 0.306533,
+      "f1_at_iou50": 0.406667
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=10 across 2 class(es), seed=42, embed_time=0.231s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 10,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.231,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:24:57.202602+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.32,
+    "inference_time_seconds_per_image": 0.13178,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.062664,
+      "mAP_50": 0.154346,
+      "precision_at_iou50": 0.205882,
+      "recall_at_iou50": 0.081871,
+      "f1_at_iou50": 0.117155
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:25:11.432838+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.38,
+    "inference_time_seconds_per_image": 0.138355,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.08638,
+      "mAP_50": 0.192919,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=sugar beet).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:35:01.678523+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.68,
+    "inference_time_seconds_per_image": 0.067931,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.137967,
+      "mAP_50": 0.246923,
+      "precision_at_iou50": 0.619048,
+      "recall_at_iou50": 0.068421,
+      "f1_at_iou50": 0.123223
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=2 across 2 class(es), seed=42, embed_time=0.039s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 2,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.039,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:35:14.360728+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.78,
+    "inference_time_seconds_per_image": 0.078461,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.180199,
+      "mAP_50": 0.319929,
+      "precision_at_iou50": 0.590164,
+      "recall_at_iou50": 0.346154,
+      "f1_at_iou50": 0.436364
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.112s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.112,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:35:27.104744+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.77,
+    "inference_time_seconds_per_image": 0.077468,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.109897,
+      "mAP_50": 0.180286,
+      "precision_at_iou50": 0.470588,
+      "recall_at_iou50": 0.201005,
+      "f1_at_iou50": 0.28169
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=10 across 2 class(es), seed=42, embed_time=0.181s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 10,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.181,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:36:34.407657+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.94,
+    "inference_time_seconds_per_image": 0.094183,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.043908,
+      "mAP_50": 0.109196,
+      "precision_at_iou50": 0.0585,
+      "recall_at_iou50": 0.615789,
+      "f1_at_iou50": 0.106849
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=2 across 2 class(es), seed=42, embed_time=0.055s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 2,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.055,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:36:45.633888+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.12,
+    "inference_time_seconds_per_image": 0.111932,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.092584,
+      "mAP_50": 0.178056,
+      "precision_at_iou50": 0.064,
+      "recall_at_iou50": 0.615385,
+      "f1_at_iou50": 0.115942
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.225s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.225,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:36:56.621628+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.09,
+    "inference_time_seconds_per_image": 0.108556,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.091291,
+      "mAP_50": 0.163524,
+      "precision_at_iou50": 0.0665,
+      "recall_at_iou50": 0.668342,
+      "f1_at_iou50": 0.120964
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=10 across 2 class(es), seed=42, embed_time=0.14s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 10,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.14,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:53:14.192151+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.4,
+    "inference_time_seconds_per_image": 0.139797,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.110218,
+      "mAP_50": 0.223524,
+      "precision_at_iou50": 0.091008,
+      "recall_at_iou50": 0.878947,
+      "f1_at_iou50": 0.164938
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=2 across 2 class(es), seed=42, embed_time=0.103s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 2,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.103,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:53:26.273887+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.91,
+    "inference_time_seconds_per_image": 0.190819,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.130711,
+      "mAP_50": 0.256155,
+      "precision_at_iou50": 0.0905,
+      "recall_at_iou50": 0.870192,
+      "f1_at_iou50": 0.163949
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.576s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.576,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:53:38.155724+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.9,
+    "inference_time_seconds_per_image": 0.189919,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.146632,
+      "mAP_50": 0.256137,
+      "precision_at_iou50": 0.086072,
+      "recall_at_iou50": 0.829146,
+      "f1_at_iou50": 0.155955
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=10 across 2 class(es), seed=42, embed_time=0.6s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 10,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.6,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:09:25.124053+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 34.57,
+    "inference_time_seconds_per_image": 3.45684,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.356322,
+      "recall_at_iou50": 0.181287,
+      "f1_at_iou50": 0.24031,
+      "true_positives": 31,
+      "false_positives": 56,
+      "false_negatives": 140
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the sugar_beet, weed. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: sugar_beet, weed). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:58:01.223799+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 99.44,
+    "inference_time_seconds_per_image": 9.943954,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.505882,
+      "recall_at_iou50": 0.251462,
+      "f1_at_iou50": 0.335938,
+      "true_positives": 43,
+      "false_positives": 42,
+      "false_negatives": 128
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the sugar_beet, weed in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: sugar_beet, weed). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:06:20.675223+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 25.54,
+    "inference_time_seconds_per_image": 2.553501,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.413462,
+      "recall_at_iou50": 0.251462,
+      "f1_at_iou50": 0.312727,
+      "true_positives": 43,
+      "false_positives": 61,
+      "false_negatives": 128
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the sugar_beet, weed in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: sugar_beet, weed). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:19:35.369909+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 39.08,
+    "inference_time_seconds_per_image": 3.908393,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.039604,
+      "recall_at_iou50": 0.023392,
+      "f1_at_iou50": 0.029412,
+      "true_positives": 4,
+      "false_positives": 97,
+      "false_negatives": 167
+    },
+    "notes": "kimi_instruct detection prompt: 'Detect every instance of the sugar_beet, weed in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: sugar_beet, weed). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:45:15.646361+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 57.43,
+    "inference_time_seconds_per_image": 5.742503,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.525773,
+      "recall_at_iou50": 0.298246,
+      "f1_at_iou50": 0.380597,
+      "true_positives": 51,
+      "false_positives": 46,
+      "false_negatives": 120
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the sugar_beet, weed in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: sugar_beet, weed). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:00:38.483410+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 61.09,
+    "inference_time_seconds_per_image": 6.108803,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.343137,
+      "recall_at_iou50": 0.204678,
+      "f1_at_iou50": 0.25641,
+      "true_positives": 35,
+      "false_positives": 67,
+      "false_negatives": 136
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the sugar_beet, weed in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: sugar_beet, weed). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:37:11.025427+00:00",
+    "dataset": "Project-AgML/sugar_beet_weed_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 6.14,
+    "inference_time_seconds_per_image": 0.6136,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.206897,
+      "recall_at_iou50": 0.070175,
+      "f1_at_iou50": 0.104803,
+      "true_positives": 12,
+      "false_positives": 46,
+      "false_negatives": 159
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the sugar_beet, weed. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: sugar_beet, weed). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 18593,
+      "samples_after": 10
+    }
+  }
+]

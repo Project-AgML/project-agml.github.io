@@ -52,5 +52,595 @@
       "skipped_samples": 1
     },
     "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Dry Leaf, Healthy Leaf, Leaf Blotch, Rhizome Disease Root, Rhizome Healthy Root. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Dry Leaf, Healthy Leaf, Leaf Blotch, Rhizome Disease Root, Rhizome Healthy Root), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
+  },
+  {
+    "timestamp": "2026-12-01T06:19:03.900387+00:00",
+    "dataset": "Project-AgML/turmeric_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 25.84,
+    "inference_time_seconds_per_image": 0.516763,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.685128,
+      "precision": 0.746786,
+      "recall": 0.7,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Dry Leaf, Healthy Leaf, Leaf Blotch, Rhizome Disease Root, Rhizome Healthy Root. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Dry Leaf, Healthy Leaf, Leaf Blotch, Rhizome Disease Root, Rhizome Healthy Root), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1063,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-01T10:07:00.383787+00:00",
+    "dataset": "Project-AgML/turmeric_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 36.65,
+    "inference_time_seconds_per_image": 0.733074,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.691122,
+      "precision": 0.797647,
+      "recall": 0.72,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Dry Leaf, Healthy Leaf, Leaf Blotch, Rhizome Disease Root, Rhizome Healthy Root. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Dry Leaf, Healthy Leaf, Leaf Blotch, Rhizome Disease Root, Rhizome Healthy Root), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1063,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-01T13:21:37.159735+00:00",
+    "dataset": "Project-AgML/turmeric_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.58,
+    "inference_time_seconds_per_image": 0.011679,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.72619,
+      "precision": 0.853968,
+      "recall": 0.76
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1063,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-01T13:21:41.671715+00:00",
+    "dataset": "Project-AgML/turmeric_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.52,
+    "inference_time_seconds_per_image": 0.010313,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.066667,
+      "precision": 0.04,
+      "recall": 0.2
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1063,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-01T13:21:46.989825+00:00",
+    "dataset": "Project-AgML/turmeric_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.89,
+    "inference_time_seconds_per_image": 0.017897,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.22663,
+      "precision": 0.186713,
+      "recall": 0.3
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1063,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:25:26.706283+00:00",
+    "dataset": "Project-AgML/turmeric_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.25,
+    "inference_time_seconds_per_image": 0.024949,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.414713,
+      "precision": 0.459762,
+      "recall": 0.48
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1063,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:00:35.773503+00:00",
+    "dataset": "Project-AgML/turmeric_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.57,
+    "inference_time_seconds_per_image": 0.011362,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.627544,
+      "precision": 0.728758,
+      "recall": 0.66
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1063,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:33:46.949156+00:00",
+    "dataset": "Project-AgML/turmeric_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "microsoft/resnet-50",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.88,
+    "inference_time_seconds_per_image": 0.037614,
+    "train_time_seconds": 21.95,
+    "train_time_seconds_per_image": 0.439,
+    "metrics": {
+      "f1": 0.347009,
+      "precision": 0.321238,
+      "recall": 0.44
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=50, test_samples=50.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 50,
+      "test_samples": 50,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 21.95
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1063,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:55:34.781171+00:00",
+    "dataset": "Project-AgML/turmeric_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/vit-base-patch16-224",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.48,
+    "inference_time_seconds_per_image": 0.009542,
+    "train_time_seconds": 18.85,
+    "train_time_seconds_per_image": 0.377,
+    "metrics": {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=50, test_samples=50.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 50,
+      "test_samples": 50,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 18.85
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1063,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:12:33.511373+00:00",
+    "dataset": "Project-AgML/turmeric_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.45,
+    "inference_time_seconds_per_image": 0.008997,
+    "train_time_seconds": 20.67,
+    "train_time_seconds_per_image": 0.4134,
+    "metrics": {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=50, test_samples=50.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 50,
+      "test_samples": 50,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 20.67
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1063,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:46:31.772370+00:00",
+    "dataset": "Project-AgML/turmeric_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 11.85,
+    "inference_time_seconds_per_image": 0.23708,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.797342,
+      "precision": 0.836667,
+      "recall": 0.8,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: Dry Leaf, Healthy Leaf, Leaf Blotch, Rhizome Disease Root, Rhizome Healthy Root. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Dry Leaf, Healthy Leaf, Leaf Blotch, Rhizome Disease Root, Rhizome Healthy Root), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1063,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:17:23.939218+00:00",
+    "dataset": "Project-AgML/turmeric_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 30.44,
+    "inference_time_seconds_per_image": 0.60881,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.786667,
+      "precision": 0.866667,
+      "recall": 0.8,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Dry Leaf, Healthy Leaf, Leaf Blotch, Rhizome Disease Root, Rhizome Healthy Root. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Dry Leaf, Healthy Leaf, Leaf Blotch, Rhizome Disease Root, Rhizome Healthy Root), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1063,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:21:45.048297+00:00",
+    "dataset": "Project-AgML/turmeric_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 21.67,
+    "inference_time_seconds_per_image": 0.43347,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.705604,
+      "precision": 0.827652,
+      "recall": 0.74,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Dry Leaf, Healthy Leaf, Leaf Blotch, Rhizome Disease Root, Rhizome Healthy Root. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Dry Leaf, Healthy Leaf, Leaf Blotch, Rhizome Disease Root, Rhizome Healthy Root), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1063,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:10:45.838069+00:00",
+    "dataset": "Project-AgML/turmeric_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.18,
+    "inference_time_seconds_per_image": 0.063525,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.711295,
+      "precision": 0.853748,
+      "recall": 0.76,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Dry Leaf, Healthy Leaf, Leaf Blotch, Rhizome Disease Root, Rhizome Healthy Root. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Dry Leaf, Healthy Leaf, Leaf Blotch, Rhizome Disease Root, Rhizome Healthy Root), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1063,
+      "samples_after": 50
+    }
   }
 ]

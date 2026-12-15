@@ -1,0 +1,1485 @@
+[
+  {
+    "timestamp": "2026-12-01T11:38:47.265780+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 32.41,
+    "inference_time_seconds_per_image": 3.240936,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.09434,
+      "recall_at_iou50": 0.434783,
+      "f1_at_iou50": 0.155039,
+      "true_positives": 10,
+      "false_positives": 96,
+      "false_negatives": 13
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the flower, green, overripe, red, small g, turning red, white. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: flower, green, overripe, red, small g, turning red, white). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:42:33.776021+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.06,
+    "inference_time_seconds_per_image": 0.506402,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.026716,
+      "mAP_50": 0.048203,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:42:41.447437+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "IDEA-Research/grounding-dino-base",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 4.49,
+    "inference_time_seconds_per_image": 0.448582,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.16546,
+      "mAP_50": 0.269537,
+      "precision_at_iou50": 0.093458,
+      "recall_at_iou50": 0.434783,
+      "f1_at_iou50": 0.153846
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:42:45.965719+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8s-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.46,
+    "inference_time_seconds_per_image": 0.346073,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.051723,
+      "mAP_50": 0.075559,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:42:53.462262+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 4.71,
+    "inference_time_seconds_per_image": 0.471104,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.122278,
+      "mAP_50": 0.208627,
+      "precision_at_iou50": 0.109375,
+      "recall_at_iou50": 0.304348,
+      "f1_at_iou50": 0.16092
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=strawberry).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:43:00.375986+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "IDEA-Research/grounding-dino-base",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.73,
+    "inference_time_seconds_per_image": 0.372831,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.16546,
+      "mAP_50": 0.269537,
+      "precision_at_iou50": 0.093458,
+      "recall_at_iou50": 0.434783,
+      "f1_at_iou50": 0.153846
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=strawberry).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:43:04.974595+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8s-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.54,
+    "inference_time_seconds_per_image": 0.354456,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.050957,
+      "mAP_50": 0.073508,
+      "precision_at_iou50": 0.125,
+      "recall_at_iou50": 0.043478,
+      "f1_at_iou50": 0.064516
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=strawberry).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:43:54.903067+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 2.85,
+    "inference_time_seconds_per_image": 0.284513,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.038883,
+      "mAP_50": 0.078142,
+      "precision_at_iou50": 0.125,
+      "recall_at_iou50": 0.043478,
+      "f1_at_iou50": 0.064516
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:44:00.757215+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8l-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 4.75,
+    "inference_time_seconds_per_image": 0.475194,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.022102,
+      "mAP_50": 0.034037,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:44:05.035795+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 2.9,
+    "inference_time_seconds_per_image": 0.289919,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.037906,
+      "mAP_50": 0.076163,
+      "precision_at_iou50": 0.333333,
+      "recall_at_iou50": 0.043478,
+      "f1_at_iou50": 0.076923
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=strawberry).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:44:11.126679+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8l-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 4.79,
+    "inference_time_seconds_per_image": 0.478878,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.030424,
+      "mAP_50": 0.079251,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=strawberry).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:04:39.673695+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/sam3",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 16.13,
+    "inference_time_seconds_per_image": 1.613219,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.123534,
+      "mAP_50": 0.244241,
+      "precision_at_iou50": 0.035088,
+      "recall_at_iou50": 0.26087,
+      "f1_at_iou50": 0.061856
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:04:58.532118+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/sam3",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 15.47,
+    "inference_time_seconds_per_image": 1.546839,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.169353,
+      "mAP_50": 0.33055,
+      "precision_at_iou50": 0.044601,
+      "recall_at_iou50": 0.826087,
+      "f1_at_iou50": 0.084633
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=strawberry).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:15:59.998028+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 5.22,
+    "inference_time_seconds_per_image": 0.521583,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.04546,
+      "mAP_50": 0.1119,
+      "precision_at_iou50": 0.166667,
+      "recall_at_iou50": 0.086957,
+      "f1_at_iou50": 0.114286
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:16:07.866740+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 4.67,
+    "inference_time_seconds_per_image": 0.466993,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.120309,
+      "mAP_50": 0.257242,
+      "precision_at_iou50": 0.07563,
+      "recall_at_iou50": 0.391304,
+      "f1_at_iou50": 0.126761
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=strawberry).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:17:35.142640+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 3.6,
+    "inference_time_seconds_per_image": 0.360499,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.000917,
+      "mAP_50": 0.00277,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.201s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.201,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:17:41.540816+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 4.95,
+    "inference_time_seconds_per_image": 0.49487,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.056035,
+      "mAP_50": 0.140009,
+      "precision_at_iou50": 0.25,
+      "recall_at_iou50": 0.103448,
+      "f1_at_iou50": 0.146341
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=7 across 5 class(es), seed=42, embed_time=1.307s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 7,
+      "num_classes": 5,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 1.307,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:17:51.513283+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 7.78,
+    "inference_time_seconds_per_image": 0.777906,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.039847,
+      "mAP_50": 0.066149,
+      "precision_at_iou50": 0.25,
+      "recall_at_iou50": 0.074074,
+      "f1_at_iou50": 0.114286
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=10 across 6 class(es), seed=42, embed_time=1.599s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 10,
+      "num_classes": 6,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 1.599,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:34:33.771753+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 3.46,
+    "inference_time_seconds_per_image": 0.345682,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.000166,
+      "mAP_50": 0.000704,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.238s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.238,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:34:40.626488+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 5.61,
+    "inference_time_seconds_per_image": 0.56091,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.061373,
+      "mAP_50": 0.096668,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=7 across 5 class(es), seed=42, embed_time=1.755s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 7,
+      "num_classes": 5,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 1.755,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:34:48.355100+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 6.19,
+    "inference_time_seconds_per_image": 0.619351,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.03435,
+      "mAP_50": 0.064457,
+      "precision_at_iou50": 0.1,
+      "recall_at_iou50": 0.037037,
+      "f1_at_iou50": 0.054054
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=10 across 6 class(es), seed=42, embed_time=2.47s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 10,
+      "num_classes": 6,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 2.47,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:36:07.722614+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 4.44,
+    "inference_time_seconds_per_image": 0.444401,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.032528,
+      "mAP_50": 0.085959,
+      "precision_at_iou50": 0.005,
+      "recall_at_iou50": 0.178571,
+      "f1_at_iou50": 0.009728
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.016s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.016,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:36:15.626401+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 4.93,
+    "inference_time_seconds_per_image": 0.493302,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.049547,
+      "mAP_50": 0.110657,
+      "precision_at_iou50": 0.003814,
+      "recall_at_iou50": 0.655172,
+      "f1_at_iou50": 0.007585
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=7 across 5 class(es), seed=42, embed_time=0.344s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 7,
+      "num_classes": 5,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.344,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:36:23.101271+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 4.43,
+    "inference_time_seconds_per_image": 0.442585,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.058869,
+      "mAP_50": 0.105449,
+      "precision_at_iou50": 0.003495,
+      "recall_at_iou50": 0.740741,
+      "f1_at_iou50": 0.006958
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=10 across 6 class(es), seed=42, embed_time=0.21s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 10,
+      "num_classes": 6,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.21,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:52:45.332863+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 4.91,
+    "inference_time_seconds_per_image": 0.491193,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.053277,
+      "mAP_50": 0.122992,
+      "precision_at_iou50": 0.008264,
+      "recall_at_iou50": 0.178571,
+      "f1_at_iou50": 0.015798
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.117s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.117,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:52:53.662923+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.16,
+    "inference_time_seconds_per_image": 0.51555,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.053436,
+      "mAP_50": 0.116547,
+      "precision_at_iou50": 0.004371,
+      "recall_at_iou50": 0.689655,
+      "f1_at_iou50": 0.008686
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=7 across 5 class(es), seed=42, embed_time=0.396s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 7,
+      "num_classes": 5,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.396,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:53:02.130581+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.27,
+    "inference_time_seconds_per_image": 0.527294,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.071048,
+      "mAP_50": 0.13352,
+      "precision_at_iou50": 0.004011,
+      "recall_at_iou50": 0.814815,
+      "f1_at_iou50": 0.007983
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=10 across 6 class(es), seed=42, embed_time=0.569s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 10,
+      "num_classes": 6,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.569,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:07:11.111117+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 38.79,
+    "inference_time_seconds_per_image": 3.878629,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.209302,
+      "recall_at_iou50": 0.391304,
+      "f1_at_iou50": 0.272727,
+      "true_positives": 9,
+      "false_positives": 34,
+      "false_negatives": 14
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the flower, green, overripe, red, small g, turning red, white. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: flower, green, overripe, red, small g, turning red, white). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:55:20.801912+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 121.89,
+    "inference_time_seconds_per_image": 12.189438,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.1,
+      "recall_at_iou50": 0.478261,
+      "f1_at_iou50": 0.165414,
+      "true_positives": 11,
+      "false_positives": 99,
+      "false_negatives": 12
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the flower, green, overripe, red, small g, turning red, white in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: flower, green, overripe, red, small g, turning red, white). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:04:42.710804+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 31.12,
+    "inference_time_seconds_per_image": 3.112144,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.110294,
+      "recall_at_iou50": 0.652174,
+      "f1_at_iou50": 0.188679,
+      "true_positives": 15,
+      "false_positives": 121,
+      "false_negatives": 8
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the flower, green, overripe, red, small g, turning red, white in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: flower, green, overripe, red, small g, turning red, white). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:17:53.706639+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 27.43,
+    "inference_time_seconds_per_image": 2.74316,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0,
+      "true_positives": 0,
+      "false_positives": 63,
+      "false_negatives": 23
+    },
+    "notes": "kimi_instruct detection prompt: 'Detect every instance of the flower, green, overripe, red, small g, turning red, white in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: flower, green, overripe, red, small g, turning red, white). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:43:15.118003+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 55.11,
+    "inference_time_seconds_per_image": 5.511442,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.142857,
+      "recall_at_iou50": 0.608696,
+      "f1_at_iou50": 0.231405,
+      "true_positives": 14,
+      "false_positives": 84,
+      "false_negatives": 9
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the flower, green, overripe, red, small g, turning red, white in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: flower, green, overripe, red, small g, turning red, white). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:58:36.568956+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 57.54,
+    "inference_time_seconds_per_image": 5.75421,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.126316,
+      "recall_at_iou50": 0.521739,
+      "f1_at_iou50": 0.20339,
+      "true_positives": 12,
+      "false_positives": 83,
+      "false_negatives": 11
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the flower, green, overripe, red, small g, turning red, white in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: flower, green, overripe, red, small g, turning red, white). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:36:02.220687+00:00",
+    "dataset": "Project-AgML/strawberry_growth_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 7.9,
+    "inference_time_seconds_per_image": 0.789534,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.121622,
+      "recall_at_iou50": 0.391304,
+      "f1_at_iou50": 0.185567,
+      "true_positives": 9,
+      "false_positives": 65,
+      "false_negatives": 14
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the flower, green, overripe, red, small g, turning red, white. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: flower, green, overripe, red, small g, turning red, white). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1477,
+      "samples_after": 10
+    }
+  }
+]

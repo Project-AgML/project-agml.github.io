@@ -52,5 +52,439 @@
       "skipped_samples": 58
     },
     "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Healthy, MLN, MSV. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Healthy, MLN, MSV), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
+  },
+  {
+    "timestamp": "2026-12-01T05:37:38.749211+00:00",
+    "dataset": "Project-AgML/maize_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 30,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 24.97,
+    "inference_time_seconds_per_image": 0.832487,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.507783,
+      "precision": 0.426848,
+      "recall": 0.633333,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Healthy, MLN, MSV. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Healthy, MLN, MSV), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 9356,
+      "samples_after": 30
+    }
+  },
+  {
+    "timestamp": "2026-12-01T08:39:15.558952+00:00",
+    "dataset": "Project-AgML/maize_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 30,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 52.01,
+    "inference_time_seconds_per_image": 1.733632,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.791919,
+      "precision": 0.794444,
+      "recall": 0.8,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Healthy, MLN, MSV. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Healthy, MLN, MSV), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 9356,
+      "samples_after": 30
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:38:02.628046+00:00",
+    "dataset": "Project-AgML/maize_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 30,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.86,
+    "inference_time_seconds_per_image": 0.028831,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.240048,
+      "precision": 0.21118,
+      "recall": 0.333333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 9356,
+      "samples_after": 30
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:38:10.465051+00:00",
+    "dataset": "Project-AgML/maize_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 30,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.82,
+    "inference_time_seconds_per_image": 0.027325,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.325976,
+      "precision": 0.296296,
+      "recall": 0.4
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 9356,
+      "samples_after": 30
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:38:18.939210+00:00",
+    "dataset": "Project-AgML/maize_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 30,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.07,
+    "inference_time_seconds_per_image": 0.035644,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.166667,
+      "precision": 0.111111,
+      "recall": 0.333333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 9356,
+      "samples_after": 30
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:43:22.034327+00:00",
+    "dataset": "Project-AgML/maize_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 30,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 2.54,
+    "inference_time_seconds_per_image": 0.084666,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.100712,
+      "precision": 0.082935,
+      "recall": 0.133333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 9356,
+      "samples_after": 30
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:11:50.267080+00:00",
+    "dataset": "Project-AgML/maize_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 30,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.03,
+    "inference_time_seconds_per_image": 0.034479,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.282738,
+      "precision": 0.30303,
+      "recall": 0.366667
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 9356,
+      "samples_after": 30
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:44:11.150196+00:00",
+    "dataset": "Project-AgML/maize_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 30,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 4.78,
+    "inference_time_seconds_per_image": 0.159483,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.31216,
+      "precision": 0.269006,
+      "recall": 0.4,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Healthy, MLN, MSV. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Healthy, MLN, MSV), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 9356,
+      "samples_after": 30
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:34:04.165871+00:00",
+    "dataset": "Project-AgML/maize_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 30,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 31.62,
+    "inference_time_seconds_per_image": 1.054087,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.464444,
+      "precision": 0.393651,
+      "recall": 0.566667,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Healthy, MLN, MSV. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Healthy, MLN, MSV), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 9356,
+      "samples_after": 30
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:40:14.999855+00:00",
+    "dataset": "Project-AgML/maize_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 30,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.58,
+    "inference_time_seconds_per_image": 0.186119,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.28655,
+      "precision": 0.452381,
+      "recall": 0.4,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: Healthy, MLN, MSV. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Healthy, MLN, MSV), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 9356,
+      "samples_after": 30
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:51:40.774385+00:00",
+    "dataset": "Project-AgML/maize_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 30,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 33.81,
+    "inference_time_seconds_per_image": 1.126912,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.499767,
+      "precision": 0.5,
+      "recall": 0.566667,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Healthy, MLN, MSV. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Healthy, MLN, MSV), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 9356,
+      "samples_after": 30
+    }
   }
 ]

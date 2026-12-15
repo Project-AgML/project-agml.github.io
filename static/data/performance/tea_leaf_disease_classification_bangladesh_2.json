@@ -1,0 +1,592 @@
+[
+  {
+    "timestamp": "2026-12-01T06:11:02.021341+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_classification_bangladesh_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 40,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 21.74,
+    "inference_time_seconds_per_image": 0.543379,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.719974,
+      "precision": 0.807292,
+      "recall": 0.725,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Blight, Healthy_Leaf, Helopeltis, Red_Rust. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Blight, Healthy_Leaf, Helopeltis, Red_Rust), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2500,
+      "samples_after": 40
+    }
+  },
+  {
+    "timestamp": "2026-12-01T09:56:10.706356+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_classification_bangladesh_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 40,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 298.79,
+    "inference_time_seconds_per_image": 7.469831,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.767227,
+      "precision": 0.799784,
+      "recall": 0.775,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Blight, Healthy_Leaf, Helopeltis, Red_Rust. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Blight, Healthy_Leaf, Helopeltis, Red_Rust), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2500,
+      "samples_after": 40
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:32:00.568053+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_classification_bangladesh_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 40,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 6.19,
+    "inference_time_seconds_per_image": 0.154767,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.106383,
+      "precision": 0.067568,
+      "recall": 0.25
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2500,
+      "samples_after": 40
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:32:10.236183+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_classification_bangladesh_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 40,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 4.98,
+    "inference_time_seconds_per_image": 0.124548,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.113636,
+      "precision": 0.073529,
+      "recall": 0.25
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2500,
+      "samples_after": 40
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:32:20.255097+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_classification_bangladesh_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 40,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 4.93,
+    "inference_time_seconds_per_image": 0.123211,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.104167,
+      "precision": 0.065789,
+      "recall": 0.25
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2500,
+      "samples_after": 40
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:49:48.236364+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_classification_bangladesh_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 40,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 8.44,
+    "inference_time_seconds_per_image": 0.21107,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.275298,
+      "precision": 0.286458,
+      "recall": 0.375
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2500,
+      "samples_after": 40
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:15:30.104427+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_classification_bangladesh_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 40,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 4.74,
+    "inference_time_seconds_per_image": 0.118417,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.301136,
+      "precision": 0.323529,
+      "recall": 0.4
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2500,
+      "samples_after": 40
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:56:15.891933+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_classification_bangladesh_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "microsoft/resnet-50",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 40,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 6.74,
+    "inference_time_seconds_per_image": 0.168521,
+    "train_time_seconds": 184.8,
+    "train_time_seconds_per_image": 4.62,
+    "metrics": {
+      "f1": 0.276884,
+      "precision": 0.332692,
+      "recall": 0.3
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=40, test_samples=40.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 40,
+      "test_samples": 40,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 184.8
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2500,
+      "samples_after": 40
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:06:39.391256+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_classification_bangladesh_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/vit-base-patch16-224",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 40,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 3.76,
+    "inference_time_seconds_per_image": 0.093957,
+    "train_time_seconds": 192.71,
+    "train_time_seconds_per_image": 4.81775,
+    "metrics": {
+      "f1": 0.745235,
+      "precision": 0.771902,
+      "recall": 0.75
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=40, test_samples=40.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 40,
+      "test_samples": 40,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 192.71
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2500,
+      "samples_after": 40
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:22:41.861181+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_classification_bangladesh_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 40,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.57,
+    "inference_time_seconds_per_image": 0.08929,
+    "train_time_seconds": 182.95,
+    "train_time_seconds_per_image": 4.57375,
+    "metrics": {
+      "f1": 0.802005,
+      "precision": 0.808081,
+      "recall": 0.8
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=40, test_samples=40.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 40,
+      "test_samples": 40,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 182.95
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2500,
+      "samples_after": 40
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:26:02.315000+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_classification_bangladesh_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 40,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 9.04,
+    "inference_time_seconds_per_image": 0.225876,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.571023,
+      "precision": 0.57197,
+      "recall": 0.65,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Blight, Healthy_Leaf, Helopeltis, Red_Rust. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Blight, Healthy_Leaf, Helopeltis, Red_Rust), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2500,
+      "samples_after": 40
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:49:49.406027+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_classification_bangladesh_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 40,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 11.0,
+    "inference_time_seconds_per_image": 0.274921,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.799156,
+      "precision": 0.861345,
+      "recall": 0.8,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: Blight, Healthy_Leaf, Helopeltis, Red_Rust. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Blight, Healthy_Leaf, Helopeltis, Red_Rust), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2500,
+      "samples_after": 40
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:22:00.972344+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_classification_bangladesh_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 40,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 144.58,
+    "inference_time_seconds_per_image": 3.614587,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.678075,
+      "precision": 0.739583,
+      "recall": 0.675,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Blight, Healthy_Leaf, Helopeltis, Red_Rust. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Blight, Healthy_Leaf, Helopeltis, Red_Rust), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2500,
+      "samples_after": 40
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:29:25.933456+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_classification_bangladesh_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 40,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 32.2,
+    "inference_time_seconds_per_image": 0.80495,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.732633,
+      "precision": 0.855392,
+      "recall": 0.775,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Blight, Healthy_Leaf, Helopeltis, Red_Rust. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Blight, Healthy_Leaf, Helopeltis, Red_Rust), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2500,
+      "samples_after": 40
+    }
+  }
+]

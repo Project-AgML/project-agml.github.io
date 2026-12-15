@@ -9,15 +9,15 @@
     "task": "classification",
     "result_type": "zero-shot",
     "optimized": "no",
-    "train_pct": 0.0,
-    "test_pct": 100.0,
-    "val_pct": 0.0,
+    "train_pct": 0,
+    "test_pct": 100,
+    "val_pct": 0,
     "num_samples": 1411,
     "device": "cuda",
     "inference_time_seconds": 201.48,
     "inference_time_seconds_per_image": 0.142789,
-    "train_time_seconds": 0.0,
-    "train_time_seconds_per_image": 0.0,
+    "train_time_seconds": 0,
+    "train_time_seconds_per_image": 0,
     "metrics": {
       "f1": 0.202932,
       "precision": 0.263637,
@@ -25,5 +25,491 @@
       "skipped_samples": 0
     },
     "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Tea Algal Spot, Tea Brown Blight, Citruspot, Early_Mild_Spotting, Fungal_Infected, Tea Grey Blight, Healthy, Mild_Edge_Damage, Tea Red Spot, Senescent, Slightly_Diseased, Wrinkled_Leaf. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Tea Algal Spot, Tea Brown Blight, Citruspot, Early_Mild_Spotting, Fungal_Infected, Tea Grey Blight, Healthy, Mild_Edge_Damage, Tea Red Spot, Senescent, Slightly_Diseased, Wrinkled_Leaf), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
+  },
+  {
+    "timestamp": "2026-12-01T04:00:44.506266+00:00",
+    "dataset": "Project-AgML/Hibiscus_Tea_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 30.64,
+    "inference_time_seconds_per_image": 0.255337,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.186847,
+      "precision": 0.175593,
+      "recall": 0.266667,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Tea Algal Spot, Tea Brown Blight, Citruspot, Early_Mild_Spotting, Fungal_Infected, Tea Grey Blight, Healthy, Mild_Edge_Damage, Tea Red Spot, Senescent, Slightly_Diseased, Wrinkled_Leaf. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Tea Algal Spot, Tea Brown Blight, Citruspot, Early_Mild_Spotting, Fungal_Infected, Tea Grey Blight, Healthy, Mild_Edge_Damage, Tea Red Spot, Senescent, Slightly_Diseased, Wrinkled_Leaf), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1411,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-01T15:57:48.498178+00:00",
+    "dataset": "Project-AgML/Hibiscus_Tea_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 11.71,
+    "inference_time_seconds_per_image": 0.097576,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.070533,
+      "precision": 0.111947,
+      "recall": 0.141667
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1411,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-01T15:58:01.711020+00:00",
+    "dataset": "Project-AgML/Hibiscus_Tea_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 8.82,
+    "inference_time_seconds_per_image": 0.073482,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.028665,
+      "precision": 0.090759,
+      "recall": 0.083333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1411,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-01T15:58:16.051076+00:00",
+    "dataset": "Project-AgML/Hibiscus_Tea_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 9.55,
+    "inference_time_seconds_per_image": 0.07961,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.024951,
+      "precision": 0.014566,
+      "recall": 0.1
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1411,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:28:42.508500+00:00",
+    "dataset": "Project-AgML/Hibiscus_Tea_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 11.16,
+    "inference_time_seconds_per_image": 0.092993,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.032038,
+      "precision": 0.033894,
+      "recall": 0.083333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1411,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:02:46.899996+00:00",
+    "dataset": "Project-AgML/Hibiscus_Tea_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 7.71,
+    "inference_time_seconds_per_image": 0.064219,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.094012,
+      "precision": 0.075702,
+      "recall": 0.175
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1411,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-03T06:59:43.935506+00:00",
+    "dataset": "Project-AgML/Hibiscus_Tea_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 122.37,
+    "inference_time_seconds_per_image": 1.019765,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.212903,
+      "precision": 0.202866,
+      "recall": 0.265741,
+      "skipped_samples": 2,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Tea Algal Spot, Tea Brown Blight, Citruspot, Early_Mild_Spotting, Fungal_Infected, Tea Grey Blight, Healthy, Mild_Edge_Damage, Tea Red Spot, Senescent, Slightly_Diseased, Wrinkled_Leaf. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Tea Algal Spot, Tea Brown Blight, Citruspot, Early_Mild_Spotting, Fungal_Infected, Tea Grey Blight, Healthy, Mild_Edge_Damage, Tea Red Spot, Senescent, Slightly_Diseased, Wrinkled_Leaf), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1411,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:08:01.505193+00:00",
+    "dataset": "Project-AgML/Hibiscus_Tea_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 10.4,
+    "inference_time_seconds_per_image": 0.086651,
+    "train_time_seconds": 216.97,
+    "train_time_seconds_per_image": 1.808083,
+    "metrics": {
+      "f1": 0.436845,
+      "precision": 0.433121,
+      "recall": 0.475
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=120, test_samples=120.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 120,
+      "test_samples": 120,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 216.97
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1411,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:02:06.331611+00:00",
+    "dataset": "Project-AgML/Hibiscus_Tea_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 17.61,
+    "inference_time_seconds_per_image": 0.146742,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.112404,
+      "precision": 0.202336,
+      "recall": 0.158333,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Tea Algal Spot, Tea Brown Blight, Citruspot, Early_Mild_Spotting, Fungal_Infected, Tea Grey Blight, Healthy, Mild_Edge_Damage, Tea Red Spot, Senescent, Slightly_Diseased, Wrinkled_Leaf. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Tea Algal Spot, Tea Brown Blight, Citruspot, Early_Mild_Spotting, Fungal_Infected, Tea Grey Blight, Healthy, Mild_Edge_Damage, Tea Red Spot, Senescent, Slightly_Diseased, Wrinkled_Leaf), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1411,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:43:35.693996+00:00",
+    "dataset": "Project-AgML/Hibiscus_Tea_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 18.49,
+    "inference_time_seconds_per_image": 0.154068,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.048875,
+      "precision": 0.095411,
+      "recall": 0.1,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: Tea Algal Spot, Tea Brown Blight, Citruspot, Early_Mild_Spotting, Fungal_Infected, Tea Grey Blight, Healthy, Mild_Edge_Damage, Tea Red Spot, Senescent, Slightly_Diseased, Wrinkled_Leaf. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Tea Algal Spot, Tea Brown Blight, Citruspot, Early_Mild_Spotting, Fungal_Infected, Tea Grey Blight, Healthy, Mild_Edge_Damage, Tea Red Spot, Senescent, Slightly_Diseased, Wrinkled_Leaf), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1411,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:00:44.913217+00:00",
+    "dataset": "Project-AgML/Hibiscus_Tea_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 178.82,
+    "inference_time_seconds_per_image": 1.490196,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.163989,
+      "precision": 0.244048,
+      "recall": 0.225,
+      "skipped_samples": 2,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Tea Algal Spot, Tea Brown Blight, Citruspot, Early_Mild_Spotting, Fungal_Infected, Tea Grey Blight, Healthy, Mild_Edge_Damage, Tea Red Spot, Senescent, Slightly_Diseased, Wrinkled_Leaf. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Tea Algal Spot, Tea Brown Blight, Citruspot, Early_Mild_Spotting, Fungal_Infected, Tea Grey Blight, Healthy, Mild_Edge_Damage, Tea Red Spot, Senescent, Slightly_Diseased, Wrinkled_Leaf), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1411,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-15T02:30:22.115233+00:00",
+    "dataset": "Project-AgML/Hibiscus_Tea_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 57.59,
+    "inference_time_seconds_per_image": 0.479902,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.124588,
+      "precision": 0.222233,
+      "recall": 0.191667,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Tea Algal Spot, Tea Brown Blight, Citruspot, Early_Mild_Spotting, Fungal_Infected, Tea Grey Blight, Healthy, Mild_Edge_Damage, Tea Red Spot, Senescent, Slightly_Diseased, Wrinkled_Leaf. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Tea Algal Spot, Tea Brown Blight, Citruspot, Early_Mild_Spotting, Fungal_Infected, Tea Grey Blight, Healthy, Mild_Edge_Damage, Tea Red Spot, Senescent, Slightly_Diseased, Wrinkled_Leaf), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1411,
+      "samples_after": 120
+    }
   }
 ]

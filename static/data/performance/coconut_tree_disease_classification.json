@@ -9,15 +9,15 @@
     "task": "classification",
     "result_type": "zero-shot",
     "optimized": "no",
-    "train_pct": 0.0,
-    "test_pct": 100.0,
-    "val_pct": 0.0,
+    "train_pct": 0,
+    "test_pct": 100,
+    "val_pct": 0,
     "num_samples": 5798,
     "device": "cuda",
     "inference_time_seconds": 684.91,
     "inference_time_seconds_per_image": 0.118128,
-    "train_time_seconds": 0.0,
-    "train_time_seconds_per_image": 0.0,
+    "train_time_seconds": 0,
+    "train_time_seconds_per_image": 0,
     "metrics": {
       "f1": 0.534762,
       "precision": 0.723927,
@@ -36,15 +36,15 @@
     "task": "classification",
     "result_type": "zero-shot",
     "optimized": "no",
-    "train_pct": 0.0,
-    "test_pct": 100.0,
-    "val_pct": 0.0,
+    "train_pct": 0,
+    "test_pct": 100,
+    "val_pct": 0,
     "num_samples": 5798,
     "device": "cuda",
     "inference_time_seconds": 1979.74,
     "inference_time_seconds_per_image": 0.341452,
-    "train_time_seconds": 0.0,
-    "train_time_seconds_per_image": 0.0,
+    "train_time_seconds": 0,
+    "train_time_seconds_per_image": 0,
     "metrics": {
       "f1": 0.597149,
       "precision": 0.62509,
@@ -52,5 +52,595 @@
       "skipped_samples": 0
     },
     "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Bud_Root_Dropping, Bud_Rot, Gray_Leaf_Spot, Leaf_Rot, Stem_Bleeding. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bud_Root_Dropping, Bud_Rot, Gray_Leaf_Spot, Leaf_Rot, Stem_Bleeding), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
+  },
+  {
+    "timestamp": "2026-12-01T05:07:09.272634+00:00",
+    "dataset": "Project-AgML/coconut_tree_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 21.42,
+    "inference_time_seconds_per_image": 0.428361,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.515729,
+      "precision": 0.710023,
+      "recall": 0.54,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Bud_Root_Dropping, Bud_Rot, Gray_Leaf_Spot, Leaf_Rot, Stem_Bleeding. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bud_Root_Dropping, Bud_Rot, Gray_Leaf_Spot, Leaf_Rot, Stem_Bleeding), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5798,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:11:43.558533+00:00",
+    "dataset": "Project-AgML/coconut_tree_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.06,
+    "inference_time_seconds_per_image": 0.041244,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.153711,
+      "precision": 0.277209,
+      "recall": 0.22
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5798,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:11:48.880625+00:00",
+    "dataset": "Project-AgML/coconut_tree_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.42,
+    "inference_time_seconds_per_image": 0.008418,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.066667,
+      "precision": 0.04,
+      "recall": 0.2
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5798,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:11:54.972272+00:00",
+    "dataset": "Project-AgML/coconut_tree_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.81,
+    "inference_time_seconds_per_image": 0.016269,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.047059,
+      "precision": 0.029268,
+      "recall": 0.12
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5798,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:34:18.503720+00:00",
+    "dataset": "Project-AgML/coconut_tree_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 2.54,
+    "inference_time_seconds_per_image": 0.050852,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.334673,
+      "precision": 0.436189,
+      "recall": 0.36
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5798,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:04:52.637466+00:00",
+    "dataset": "Project-AgML/coconut_tree_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.51,
+    "inference_time_seconds_per_image": 0.010175,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.159497,
+      "precision": 0.192558,
+      "recall": 0.22
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5798,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-03T00:56:04.185605+00:00",
+    "dataset": "Project-AgML/coconut_tree_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 31.61,
+    "inference_time_seconds_per_image": 0.632111,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.564153,
+      "precision": 0.623217,
+      "recall": 0.54,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Bud_Root_Dropping, Bud_Rot, Gray_Leaf_Spot, Leaf_Rot, Stem_Bleeding. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bud_Root_Dropping, Bud_Rot, Gray_Leaf_Spot, Leaf_Rot, Stem_Bleeding), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5798,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:33:23.342297+00:00",
+    "dataset": "Project-AgML/coconut_tree_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "microsoft/resnet-50",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.87,
+    "inference_time_seconds_per_image": 0.037394,
+    "train_time_seconds": 20.14,
+    "train_time_seconds_per_image": 0.4028,
+    "metrics": {
+      "f1": 0.41228,
+      "precision": 0.55098,
+      "recall": 0.46
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=50, test_samples=50.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 50,
+      "test_samples": 50,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 20.14
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5798,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:51:46.694784+00:00",
+    "dataset": "Project-AgML/coconut_tree_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/vit-base-patch16-224",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 0.44,
+    "inference_time_seconds_per_image": 0.008713,
+    "train_time_seconds": 19.1,
+    "train_time_seconds_per_image": 0.382,
+    "metrics": {
+      "f1": 0.879365,
+      "precision": 0.884091,
+      "recall": 0.88
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=50, test_samples=50.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 50,
+      "test_samples": 50,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 19.1
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5798,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:06:55.335692+00:00",
+    "dataset": "Project-AgML/coconut_tree_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 0.39,
+    "inference_time_seconds_per_image": 0.007715,
+    "train_time_seconds": 18.3,
+    "train_time_seconds_per_image": 0.366,
+    "metrics": {
+      "f1": 0.875218,
+      "precision": 0.87904,
+      "recall": 0.88
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=50, test_samples=50.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 50,
+      "test_samples": 50,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 18.3
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5798,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:02:53.479407+00:00",
+    "dataset": "Project-AgML/coconut_tree_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 12.68,
+    "inference_time_seconds_per_image": 0.253666,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.363591,
+      "precision": 0.367619,
+      "recall": 0.42,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: Bud_Root_Dropping, Bud_Rot, Gray_Leaf_Spot, Leaf_Rot, Stem_Bleeding. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bud_Root_Dropping, Bud_Rot, Gray_Leaf_Spot, Leaf_Rot, Stem_Bleeding), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5798,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:26:11.347772+00:00",
+    "dataset": "Project-AgML/coconut_tree_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 30.34,
+    "inference_time_seconds_per_image": 0.606789,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.515039,
+      "precision": 0.615664,
+      "recall": 0.62,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Bud_Root_Dropping, Bud_Rot, Gray_Leaf_Spot, Leaf_Rot, Stem_Bleeding. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bud_Root_Dropping, Bud_Rot, Gray_Leaf_Spot, Leaf_Rot, Stem_Bleeding), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5798,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:02:54.255560+00:00",
+    "dataset": "Project-AgML/coconut_tree_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 6.15,
+    "inference_time_seconds_per_image": 0.122942,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.412794,
+      "precision": 0.755556,
+      "recall": 0.46,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Bud_Root_Dropping, Bud_Rot, Gray_Leaf_Spot, Leaf_Rot, Stem_Bleeding. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bud_Root_Dropping, Bud_Rot, Gray_Leaf_Spot, Leaf_Rot, Stem_Bleeding), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5798,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-07T08:19:15.372719+00:00",
+    "dataset": "Project-AgML/coconut_tree_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 21.02,
+    "inference_time_seconds_per_image": 0.420471,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.556532,
+      "precision": 0.718965,
+      "recall": 0.56,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Bud_Root_Dropping, Bud_Rot, Gray_Leaf_Spot, Leaf_Rot, Stem_Bleeding. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bud_Root_Dropping, Bud_Rot, Gray_Leaf_Spot, Leaf_Rot, Stem_Bleeding), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5798,
+      "samples_after": 50
+    }
   }
 ]

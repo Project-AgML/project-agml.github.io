@@ -1,0 +1,1552 @@
+[
+  {
+    "timestamp": "2026-12-01T10:40:34.331646+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 20.9,
+    "inference_time_seconds_per_image": 2.090371,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.666667,
+      "recall_at_iou50": 0.727273,
+      "f1_at_iou50": 0.695652,
+      "true_positives": 16,
+      "false_positives": 8,
+      "false_negatives": 6
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the Black Pod Rot, Cocoa, Pod Borer. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: Black Pod Rot, Cocoa, Pod Borer). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:02:38.281329+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.23,
+    "inference_time_seconds_per_image": 0.12291,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.062666,
+      "mAP_50": 0.115986,
+      "precision_at_iou50": 0.05,
+      "recall_at_iou50": 0.045455,
+      "f1_at_iou50": 0.047619
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:02:42.145869+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "IDEA-Research/grounding-dino-base",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.68,
+    "inference_time_seconds_per_image": 0.068415,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.268928,
+      "mAP_50": 0.379377,
+      "precision_at_iou50": 0.25,
+      "recall_at_iou50": 0.363636,
+      "f1_at_iou50": 0.296296
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:02:45.396707+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8s-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.45,
+    "inference_time_seconds_per_image": 0.245014,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.061156,
+      "mAP_50": 0.088252,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:02:49.358360+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.24,
+    "inference_time_seconds_per_image": 0.124165,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.07248,
+      "mAP_50": 0.14849,
+      "precision_at_iou50": 0.1,
+      "recall_at_iou50": 0.045455,
+      "f1_at_iou50": 0.0625
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=cocoa).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:02:53.390856+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "IDEA-Research/grounding-dino-base",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.68,
+    "inference_time_seconds_per_image": 0.067854,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.268928,
+      "mAP_50": 0.379377,
+      "precision_at_iou50": 0.25,
+      "recall_at_iou50": 0.363636,
+      "f1_at_iou50": 0.296296
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=cocoa).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:02:56.877563+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8s-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.65,
+    "inference_time_seconds_per_image": 0.265489,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.045332,
+      "mAP_50": 0.080712,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=cocoa).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:54:36.059403+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.07,
+    "inference_time_seconds_per_image": 0.106687,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.008885,
+      "mAP_50": 0.034563,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:54:39.721267+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8l-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 2.66,
+    "inference_time_seconds_per_image": 0.266358,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.067521,
+      "mAP_50": 0.108448,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:54:41.728385+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.91,
+    "inference_time_seconds_per_image": 0.090793,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.072735,
+      "mAP_50": 0.116756,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=cocoa).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:54:45.978100+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8l-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 2.69,
+    "inference_time_seconds_per_image": 0.269339,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.045743,
+      "mAP_50": 0.094385,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=cocoa).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:03:26.778343+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/sam3",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 1.89,
+    "inference_time_seconds_per_image": 0.189305,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.091419,
+      "mAP_50": 0.171617,
+      "precision_at_iou50": 1.0,
+      "recall_at_iou50": 0.045455,
+      "f1_at_iou50": 0.086957
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:03:32.255339+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/sam3",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 1.75,
+    "inference_time_seconds_per_image": 0.175274,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.131547,
+      "mAP_50": 0.215043,
+      "precision_at_iou50": 0.111111,
+      "recall_at_iou50": 0.045455,
+      "f1_at_iou50": 0.064516
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=cocoa).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:12:14.918052+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.97,
+    "inference_time_seconds_per_image": 0.096776,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.134807,
+      "mAP_50": 0.259199,
+      "precision_at_iou50": 0.705882,
+      "recall_at_iou50": 0.48,
+      "f1_at_iou50": 0.571429
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.022s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.022,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:12:16.674836+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.65,
+    "inference_time_seconds_per_image": 0.064997,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.220335,
+      "mAP_50": 0.315233,
+      "precision_at_iou50": 0.592593,
+      "recall_at_iou50": 0.571429,
+      "f1_at_iou50": 0.581818
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=4 across 2 class(es), seed=42, embed_time=0.085s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 4,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.085,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:12:18.654947+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.84,
+    "inference_time_seconds_per_image": 0.084422,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.192645,
+      "mAP_50": 0.302154,
+      "precision_at_iou50": 0.681818,
+      "recall_at_iou50": 0.517241,
+      "f1_at_iou50": 0.588235
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.124s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.124,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:22:04.796697+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.62,
+    "inference_time_seconds_per_image": 0.062354,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.097166,
+      "mAP_50": 0.209626,
+      "precision_at_iou50": 0.25,
+      "recall_at_iou50": 0.045455,
+      "f1_at_iou50": 0.076923
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:22:08.346612+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.65,
+    "inference_time_seconds_per_image": 0.065302,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.116171,
+      "mAP_50": 0.250696,
+      "precision_at_iou50": 0.125,
+      "recall_at_iou50": 0.090909,
+      "f1_at_iou50": 0.105263
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=cocoa).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:30:28.946235+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.38,
+    "inference_time_seconds_per_image": 0.037905,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.130426,
+      "mAP_50": 0.230801,
+      "precision_at_iou50": 0.625,
+      "recall_at_iou50": 0.2,
+      "f1_at_iou50": 0.30303
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.013s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.013,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:30:30.247568+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.44,
+    "inference_time_seconds_per_image": 0.044396,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.159461,
+      "mAP_50": 0.23173,
+      "precision_at_iou50": 0.666667,
+      "recall_at_iou50": 0.428571,
+      "f1_at_iou50": 0.521739
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=4 across 2 class(es), seed=42, embed_time=0.047s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 4,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.047,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:30:31.556524+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.45,
+    "inference_time_seconds_per_image": 0.045274,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.167475,
+      "mAP_50": 0.238291,
+      "precision_at_iou50": 0.684211,
+      "recall_at_iou50": 0.448276,
+      "f1_at_iou50": 0.541667
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.069s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.069,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:43:25.123255+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.4,
+    "inference_time_seconds_per_image": 0.040157,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.000609,
+      "mAP_50": 0.002539,
+      "precision_at_iou50": 0.008,
+      "recall_at_iou50": 0.32,
+      "f1_at_iou50": 0.01561
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.013s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.013,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:43:28.330460+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.55,
+    "inference_time_seconds_per_image": 0.05454,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.001502,
+      "mAP_50": 0.004226,
+      "precision_at_iou50": 0.005,
+      "recall_at_iou50": 0.357143,
+      "f1_at_iou50": 0.009862
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=4 across 2 class(es), seed=42, embed_time=0.039s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 4,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.039,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:43:31.502194+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.48,
+    "inference_time_seconds_per_image": 0.04767,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.00147,
+      "mAP_50": 0.004441,
+      "precision_at_iou50": 0.006,
+      "recall_at_iou50": 0.413793,
+      "f1_at_iou50": 0.011828
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.057s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.057,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:51:36.726804+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.95,
+    "inference_time_seconds_per_image": 0.095241,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.132023,
+      "mAP_50": 0.210377,
+      "precision_at_iou50": 0.016824,
+      "recall_at_iou50": 0.64,
+      "f1_at_iou50": 0.032787
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.05s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.05,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:51:40.870277+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.21,
+    "inference_time_seconds_per_image": 0.1208,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.013142,
+      "mAP_50": 0.022073,
+      "precision_at_iou50": 0.011878,
+      "recall_at_iou50": 0.75,
+      "f1_at_iou50": 0.023385
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=4 across 2 class(es), seed=42, embed_time=0.218s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 4,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.218,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:51:45.244563+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.25,
+    "inference_time_seconds_per_image": 0.125099,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.011784,
+      "mAP_50": 0.024488,
+      "precision_at_iou50": 0.012507,
+      "recall_at_iou50": 0.793103,
+      "f1_at_iou50": 0.024625
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.345s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.345,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:55:04.692766+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolo11s.pt",
+    "task": "detection",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.91,
+    "inference_time_seconds_per_image": 0.091463,
+    "train_time_seconds": 23.98,
+    "train_time_seconds_per_image": 2.398,
+    "metrics": {
+      "mAP": 0.166088,
+      "mAP_50": 0.370075,
+      "precision_at_iou50": 0.722222,
+      "recall_at_iou50": 0.481481,
+      "f1_at_iou50": 0.577778
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=0.001, weight_decay=0.01, epochs=50, batch_size=8, amp=torch.bfloat16, seed=42, train_samples=10, test_samples=10.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 10,
+      "test_samples": 10,
+      "epochs": 50,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 8,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 23.98
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:07:39.327329+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "PekingU/rtdetr_v2_r101vd",
+    "task": "detection",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.26,
+    "inference_time_seconds_per_image": 0.026116,
+    "train_time_seconds": 7.2,
+    "train_time_seconds_per_image": 0.72,
+    "metrics": {
+      "mAP": 0.002907,
+      "mAP_50": 0.01128,
+      "precision_at_iou50": 0.005634,
+      "recall_at_iou50": 0.148148,
+      "f1_at_iou50": 0.010855
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=4, amp=torch.bfloat16, seed=42, train_samples=10, test_samples=10.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 10,
+      "test_samples": 10,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 4,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 7.2
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:10:18.696133+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 1.84,
+    "inference_time_seconds_per_image": 0.183557,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.875,
+      "recall_at_iou50": 0.318182,
+      "f1_at_iou50": 0.466667,
+      "true_positives": 7,
+      "false_positives": 1,
+      "false_negatives": 15
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the Black Pod Rot, Cocoa, Pod Borer. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: Black Pod Rot, Cocoa, Pod Borer). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:38:09.760963+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 18.44,
+    "inference_time_seconds_per_image": 1.844474,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.111111,
+      "recall_at_iou50": 0.090909,
+      "f1_at_iou50": 0.1,
+      "true_positives": 2,
+      "false_positives": 16,
+      "false_negatives": 20
+    },
+    "notes": "kimi_instruct detection prompt: 'Detect every instance of the Black Pod Rot, Cocoa, Pod Borer in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: Black Pod Rot, Cocoa, Pod Borer). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:40:05.618608+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 19.81,
+    "inference_time_seconds_per_image": 1.981458,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.6,
+      "recall_at_iou50": 0.818182,
+      "f1_at_iou50": 0.692308,
+      "true_positives": 18,
+      "false_positives": 12,
+      "false_negatives": 4
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the Black Pod Rot, Cocoa, Pod Borer in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: Black Pod Rot, Cocoa, Pod Borer). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:43:32.673071+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 43.28,
+    "inference_time_seconds_per_image": 4.327527,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.625,
+      "recall_at_iou50": 0.681818,
+      "f1_at_iou50": 0.652174,
+      "true_positives": 15,
+      "false_positives": 9,
+      "false_negatives": 7
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the Black Pod Rot, Cocoa, Pod Borer in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: Black Pod Rot, Cocoa, Pod Borer). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:33:28.451697+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 32.36,
+    "inference_time_seconds_per_image": 3.236171,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.52,
+      "recall_at_iou50": 0.590909,
+      "f1_at_iou50": 0.553191,
+      "true_positives": 13,
+      "false_positives": 12,
+      "false_negatives": 9
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the Black Pod Rot, Cocoa, Pod Borer in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: Black Pod Rot, Cocoa, Pod Borer). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-15T02:39:51.256352+00:00",
+    "dataset": "Project-AgML/cocoa_pod_disease_gh_image_classification_2",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 37.79,
+    "inference_time_seconds_per_image": 3.778753,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.75,
+      "recall_at_iou50": 0.545455,
+      "f1_at_iou50": 0.631579,
+      "true_positives": 12,
+      "false_positives": 4,
+      "false_negatives": 10
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the Black Pod Rot, Cocoa, Pod Borer. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: Black Pod Rot, Cocoa, Pod Borer). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 2436,
+      "samples_after": 10
+    }
+  }
+]

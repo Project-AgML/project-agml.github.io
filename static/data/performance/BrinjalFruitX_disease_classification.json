@@ -9,15 +9,15 @@
     "task": "classification",
     "result_type": "zero-shot",
     "optimized": "no",
-    "train_pct": 0.0,
-    "test_pct": 100.0,
-    "val_pct": 0.0,
+    "train_pct": 0,
+    "test_pct": 100,
+    "val_pct": 0,
     "num_samples": 1823,
     "device": "cuda",
-    "inference_time_seconds": 227.0,
+    "inference_time_seconds": 227,
     "inference_time_seconds_per_image": 0.124518,
-    "train_time_seconds": 0.0,
-    "train_time_seconds_per_image": 0.0,
+    "train_time_seconds": 0,
+    "train_time_seconds_per_image": 0,
     "metrics": {
       "f1": 0.420983,
       "precision": 0.45542,
@@ -25,5 +25,595 @@
       "skipped_samples": 2
     },
     "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Brinjal Fruit Creaking, Healty Brinjal, Phomopsis Bright, Shoot and Fruit Borer, Wet Rot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Brinjal Fruit Creaking, Healty Brinjal, Phomopsis Bright, Shoot and Fruit Borer, Wet Rot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
+  },
+  {
+    "timestamp": "2026-12-01T03:48:53.015914+00:00",
+    "dataset": "Project-AgML/BrinjalFruitX_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 6.72,
+    "inference_time_seconds_per_image": 0.134444,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.412858,
+      "precision": 0.415714,
+      "recall": 0.46,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Brinjal Fruit Creaking, Healty Brinjal, Phomopsis Bright, Shoot and Fruit Borer, Wet Rot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Brinjal Fruit Creaking, Healty Brinjal, Phomopsis Bright, Shoot and Fruit Borer, Wet Rot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1823,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-01T13:19:27.617739+00:00",
+    "dataset": "Project-AgML/BrinjalFruitX_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.99,
+    "inference_time_seconds_per_image": 0.079886,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.207555,
+      "precision": 0.192121,
+      "recall": 0.32
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1823,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-01T13:19:33.805822+00:00",
+    "dataset": "Project-AgML/BrinjalFruitX_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.01,
+    "inference_time_seconds_per_image": 0.040295,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.066667,
+      "precision": 0.04,
+      "recall": 0.2
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1823,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-01T13:19:40.824624+00:00",
+    "dataset": "Project-AgML/BrinjalFruitX_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.41,
+    "inference_time_seconds_per_image": 0.048143,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.075472,
+      "precision": 0.046512,
+      "recall": 0.2
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1823,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:24:36.079588+00:00",
+    "dataset": "Project-AgML/BrinjalFruitX_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 4.07,
+    "inference_time_seconds_per_image": 0.081451,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.296443,
+      "precision": 0.583333,
+      "recall": 0.38
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1823,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:00:01.368547+00:00",
+    "dataset": "Project-AgML/BrinjalFruitX_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 2.13,
+    "inference_time_seconds_per_image": 0.042685,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.063158,
+      "precision": 0.038298,
+      "recall": 0.18
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1823,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-03T02:49:03.382077+00:00",
+    "dataset": "Project-AgML/BrinjalFruitX_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 44.06,
+    "inference_time_seconds_per_image": 0.881231,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.52054,
+      "precision": 0.527681,
+      "recall": 0.52,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Brinjal Fruit Creaking, Healty Brinjal, Phomopsis Bright, Shoot and Fruit Borer, Wet Rot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Brinjal Fruit Creaking, Healty Brinjal, Phomopsis Bright, Shoot and Fruit Borer, Wet Rot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1823,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:32:58.002752+00:00",
+    "dataset": "Project-AgML/BrinjalFruitX_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "microsoft/resnet-50",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 4.14,
+    "inference_time_seconds_per_image": 0.082859,
+    "train_time_seconds": 77.46,
+    "train_time_seconds_per_image": 1.5492,
+    "metrics": {
+      "f1": 0.191554,
+      "precision": 0.183333,
+      "recall": 0.28
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=50, test_samples=50.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 50,
+      "test_samples": 50,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 77.46
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1823,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:54:58.623783+00:00",
+    "dataset": "Project-AgML/BrinjalFruitX_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/vit-base-patch16-224",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.57,
+    "inference_time_seconds_per_image": 0.031478,
+    "train_time_seconds": 70.68,
+    "train_time_seconds_per_image": 1.4136,
+    "metrics": {
+      "f1": 0.644008,
+      "precision": 0.677695,
+      "recall": 0.66
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=50, test_samples=50.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 50,
+      "test_samples": 50,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 70.68
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1823,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:11:53.171039+00:00",
+    "dataset": "Project-AgML/BrinjalFruitX_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.65,
+    "inference_time_seconds_per_image": 0.033051,
+    "train_time_seconds": 76.31,
+    "train_time_seconds_per_image": 1.5262,
+    "metrics": {
+      "f1": 0.697836,
+      "precision": 0.776263,
+      "recall": 0.72
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=50, test_samples=50.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 50,
+      "test_samples": 50,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 76.31
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1823,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-07T02:58:55.832117+00:00",
+    "dataset": "Project-AgML/BrinjalFruitX_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 7.41,
+    "inference_time_seconds_per_image": 0.148159,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.366234,
+      "precision": 0.390909,
+      "recall": 0.42,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Brinjal Fruit Creaking, Healty Brinjal, Phomopsis Bright, Shoot and Fruit Borer, Wet Rot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Brinjal Fruit Creaking, Healty Brinjal, Phomopsis Bright, Shoot and Fruit Borer, Wet Rot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1823,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:32:30.121904+00:00",
+    "dataset": "Project-AgML/BrinjalFruitX_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 32.47,
+    "inference_time_seconds_per_image": 0.649482,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.533942,
+      "precision": 0.587616,
+      "recall": 0.6,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Brinjal Fruit Creaking, Healty Brinjal, Phomopsis Bright, Shoot and Fruit Borer, Wet Rot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Brinjal Fruit Creaking, Healty Brinjal, Phomopsis Bright, Shoot and Fruit Borer, Wet Rot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1823,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:38:55.216035+00:00",
+    "dataset": "Project-AgML/BrinjalFruitX_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 9.21,
+    "inference_time_seconds_per_image": 0.184255,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.501864,
+      "precision": 0.489416,
+      "recall": 0.54,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: Brinjal Fruit Creaking, Healty Brinjal, Phomopsis Bright, Shoot and Fruit Borer, Wet Rot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Brinjal Fruit Creaking, Healty Brinjal, Phomopsis Bright, Shoot and Fruit Borer, Wet Rot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1823,
+      "samples_after": 50
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:47:18.852783+00:00",
+    "dataset": "Project-AgML/BrinjalFruitX_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 73.29,
+    "inference_time_seconds_per_image": 1.465849,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.388333,
+      "precision": 0.377857,
+      "recall": 0.44,
+      "skipped_samples": 1,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Brinjal Fruit Creaking, Healty Brinjal, Phomopsis Bright, Shoot and Fruit Borer, Wet Rot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Brinjal Fruit Creaking, Healty Brinjal, Phomopsis Bright, Shoot and Fruit Borer, Wet Rot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1823,
+      "samples_after": 50
+    }
   }
 ]

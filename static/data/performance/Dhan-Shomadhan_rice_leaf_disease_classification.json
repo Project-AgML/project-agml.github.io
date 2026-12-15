@@ -1,0 +1,592 @@
+[
+  {
+    "timestamp": "2026-12-01T03:56:49.559966+00:00",
+    "dataset": "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 11.4,
+    "inference_time_seconds_per_image": 0.142554,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.100265,
+      "precision": 0.108775,
+      "recall": 0.15,
+      "skipped_samples": 1,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Brown Spot, Browon Spot, Leaf Scaled, Rice Blast, Rice Tungro, Rice Turgro, Shath Blight, Sheath Blight. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Brown Spot, Browon Spot, Leaf Scaled, Rice Blast, Rice Tungro, Rice Turgro, Shath Blight, Sheath Blight), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1106,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:24:14.465647+00:00",
+    "dataset": "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 6.67,
+    "inference_time_seconds_per_image": 0.083347,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.026515,
+      "precision": 0.015625,
+      "recall": 0.0875
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1106,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:24:23.187931+00:00",
+    "dataset": "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 4.19,
+    "inference_time_seconds_per_image": 0.052359,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.020161,
+      "precision": 0.012019,
+      "recall": 0.0625
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1106,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:24:33.230552+00:00",
+    "dataset": "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.01,
+    "inference_time_seconds_per_image": 0.062595,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.042614,
+      "precision": 0.030154,
+      "recall": 0.0875
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1106,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:46:59.755214+00:00",
+    "dataset": "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 9.69,
+    "inference_time_seconds_per_image": 0.121128,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.046186,
+      "precision": 0.037755,
+      "recall": 0.0875
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1106,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:13:12.649036+00:00",
+    "dataset": "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 7.84,
+    "inference_time_seconds_per_image": 0.09806,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.028479,
+      "precision": 0.020026,
+      "recall": 0.05
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1106,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-03T02:00:54.643380+00:00",
+    "dataset": "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 114.74,
+    "inference_time_seconds_per_image": 1.43431,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.103293,
+      "precision": 0.235991,
+      "recall": 0.1125,
+      "skipped_samples": 2,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Brown Spot, Browon Spot, Leaf Scaled, Rice Blast, Rice Tungro, Rice Turgro, Shath Blight, Sheath Blight. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Brown Spot, Browon Spot, Leaf Scaled, Rice Blast, Rice Tungro, Rice Turgro, Shath Blight, Sheath Blight), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1106,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:45:36.551528+00:00",
+    "dataset": "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "microsoft/resnet-50",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 7.68,
+    "inference_time_seconds_per_image": 0.096027,
+    "train_time_seconds": 248.42,
+    "train_time_seconds_per_image": 3.10525,
+    "metrics": {
+      "f1": 0.121668,
+      "precision": 0.193777,
+      "recall": 0.2
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=80, test_samples=80.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 80,
+      "test_samples": 80,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 248.42
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1106,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:54:21.533246+00:00",
+    "dataset": "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/vit-base-patch16-224",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.82,
+    "inference_time_seconds_per_image": 0.04774,
+    "train_time_seconds": 223.22,
+    "train_time_seconds_per_image": 2.79025,
+    "metrics": {
+      "f1": 0.590631,
+      "precision": 0.702811,
+      "recall": 0.625
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=80, test_samples=80.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 80,
+      "test_samples": 80,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 223.22
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1106,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:10:22.392305+00:00",
+    "dataset": "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 3.52,
+    "inference_time_seconds_per_image": 0.044036,
+    "train_time_seconds": 221.15,
+    "train_time_seconds_per_image": 2.764375,
+    "metrics": {
+      "f1": 0.646178,
+      "precision": 0.6856,
+      "recall": 0.65
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=80, test_samples=80.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 80,
+      "test_samples": 80,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 221.15
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1106,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-07T02:57:23.672565+00:00",
+    "dataset": "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 11.16,
+    "inference_time_seconds_per_image": 0.139446,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.086168,
+      "precision": 0.133611,
+      "recall": 0.1375,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Brown Spot, Browon Spot, Leaf Scaled, Rice Blast, Rice Tungro, Rice Turgro, Shath Blight, Sheath Blight. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Brown Spot, Browon Spot, Leaf Scaled, Rice Blast, Rice Tungro, Rice Turgro, Shath Blight, Sheath Blight), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1106,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:40:24.448524+00:00",
+    "dataset": "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 16.06,
+    "inference_time_seconds_per_image": 0.200785,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.041814,
+      "precision": 0.033268,
+      "recall": 0.125,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: Brown Spot, Browon Spot, Leaf Scaled, Rice Blast, Rice Tungro, Rice Turgro, Shath Blight, Sheath Blight. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Brown Spot, Browon Spot, Leaf Scaled, Rice Blast, Rice Tungro, Rice Turgro, Shath Blight, Sheath Blight), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1106,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:50:04.614802+00:00",
+    "dataset": "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 144.6,
+    "inference_time_seconds_per_image": 1.80744,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.072701,
+      "precision": 0.082251,
+      "recall": 0.125,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Brown Spot, Browon Spot, Leaf Scaled, Rice Blast, Rice Tungro, Rice Turgro, Shath Blight, Sheath Blight. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Brown Spot, Browon Spot, Leaf Scaled, Rice Blast, Rice Tungro, Rice Turgro, Shath Blight, Sheath Blight), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1106,
+      "samples_after": 80
+    }
+  },
+  {
+    "timestamp": "2026-12-15T02:21:58.333492+00:00",
+    "dataset": "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 80,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 49.87,
+    "inference_time_seconds_per_image": 0.623338,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.057449,
+      "precision": 0.145161,
+      "recall": 0.1375,
+      "skipped_samples": 2,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Brown Spot, Browon Spot, Leaf Scaled, Rice Blast, Rice Tungro, Rice Turgro, Shath Blight, Sheath Blight. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Brown Spot, Browon Spot, Leaf Scaled, Rice Blast, Rice Tungro, Rice Turgro, Shath Blight, Sheath Blight), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1106,
+      "samples_after": 80
+    }
+  }
+]

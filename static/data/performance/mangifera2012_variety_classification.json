@@ -25,5 +25,439 @@
       "skipped_samples": 0
     },
     "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Amrapali, Bari-4, Bari-7, Fazlee, Harivanga, Kanchon Langra, Katimon, Langra, Mollika, Nilambori. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Amrapali, Bari-4, Bari-7, Fazlee, Harivanga, Kanchon Langra, Katimon, Langra, Mollika, Nilambori), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
+  },
+  {
+    "timestamp": "2026-12-01T05:36:48.675491+00:00",
+    "dataset": "Project-AgML/mangifera2012_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 30.35,
+    "inference_time_seconds_per_image": 0.303488,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.043266,
+      "precision": 0.032687,
+      "recall": 0.09,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Amrapali, Bari-4, Bari-7, Fazlee, Harivanga, Kanchon Langra, Katimon, Langra, Mollika, Nilambori. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Amrapali, Bari-4, Bari-7, Fazlee, Harivanga, Kanchon Langra, Katimon, Langra, Mollika, Nilambori), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2012,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-01T08:57:40.474384+00:00",
+    "dataset": "Project-AgML/mangifera2012_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 721.26,
+    "inference_time_seconds_per_image": 7.21259,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.097229,
+      "precision": 0.105949,
+      "recall": 0.125,
+      "skipped_samples": 10,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Amrapali, Bari-4, Bari-7, Fazlee, Harivanga, Kanchon Langra, Katimon, Langra, Mollika, Nilambori. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Amrapali, Bari-4, Bari-7, Fazlee, Harivanga, Kanchon Langra, Katimon, Langra, Mollika, Nilambori), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2012,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:03:44.296224+00:00",
+    "dataset": "Project-AgML/mangifera2012_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 20.82,
+    "inference_time_seconds_per_image": 0.208199,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.016822,
+      "precision": 0.009278,
+      "recall": 0.09
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2012,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:04:07.856236+00:00",
+    "dataset": "Project-AgML/mangifera2012_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 18.88,
+    "inference_time_seconds_per_image": 0.188808,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.018182,
+      "precision": 0.01,
+      "recall": 0.1
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2012,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:04:33.423488+00:00",
+    "dataset": "Project-AgML/mangifera2012_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 20.5,
+    "inference_time_seconds_per_image": 0.205015,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.01087,
+      "precision": 0.006098,
+      "recall": 0.05
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2012,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:53:34.145962+00:00",
+    "dataset": "Project-AgML/mangifera2012_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 25.92,
+    "inference_time_seconds_per_image": 0.259162,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.016981,
+      "precision": 0.009375,
+      "recall": 0.09
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2012,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:11:26.386285+00:00",
+    "dataset": "Project-AgML/mangifera2012_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 11.7,
+    "inference_time_seconds_per_image": 0.117015,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.011429,
+      "precision": 0.006316,
+      "recall": 0.06
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2012,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:52:22.034094+00:00",
+    "dataset": "Project-AgML/mangifera2012_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 21.3,
+    "inference_time_seconds_per_image": 0.213015,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.016327,
+      "precision": 0.009091,
+      "recall": 0.08,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Amrapali, Bari-4, Bari-7, Fazlee, Harivanga, Kanchon Langra, Katimon, Langra, Mollika, Nilambori. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Amrapali, Bari-4, Bari-7, Fazlee, Harivanga, Kanchon Langra, Katimon, Langra, Mollika, Nilambori), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2012,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:25:03.087198+00:00",
+    "dataset": "Project-AgML/mangifera2012_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 312.18,
+    "inference_time_seconds_per_image": 3.121832,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.07432,
+      "precision": 0.079866,
+      "recall": 0.11,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Amrapali, Bari-4, Bari-7, Fazlee, Harivanga, Kanchon Langra, Katimon, Langra, Mollika, Nilambori. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Amrapali, Bari-4, Bari-7, Fazlee, Harivanga, Kanchon Langra, Katimon, Langra, Mollika, Nilambori), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2012,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:27:30.396918+00:00",
+    "dataset": "Project-AgML/mangifera2012_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 23.07,
+    "inference_time_seconds_per_image": 0.230717,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.018182,
+      "precision": 0.01,
+      "recall": 0.1,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: Amrapali, Bari-4, Bari-7, Fazlee, Harivanga, Kanchon Langra, Katimon, Langra, Mollika, Nilambori. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Amrapali, Bari-4, Bari-7, Fazlee, Harivanga, Kanchon Langra, Katimon, Langra, Mollika, Nilambori), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2012,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:43:55.249269+00:00",
+    "dataset": "Project-AgML/mangifera2012_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 41.08,
+    "inference_time_seconds_per_image": 0.410792,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.019112,
+      "precision": 0.013506,
+      "recall": 0.06,
+      "skipped_samples": 1,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Amrapali, Bari-4, Bari-7, Fazlee, Harivanga, Kanchon Langra, Katimon, Langra, Mollika, Nilambori. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Amrapali, Bari-4, Bari-7, Fazlee, Harivanga, Kanchon Langra, Katimon, Langra, Mollika, Nilambori), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2012,
+      "samples_after": 100
+    }
   }
 ]

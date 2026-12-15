@@ -1,0 +1,1444 @@
+[
+  {
+    "timestamp": "2026-12-01T11:25:10.644442+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 27.5,
+    "inference_time_seconds_per_image": 2.749669,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.5,
+      "recall_at_iou50": 0.372093,
+      "f1_at_iou50": 0.426667,
+      "true_positives": 32,
+      "false_positives": 32,
+      "false_negatives": 54
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the fruit, stem. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: fruit, stem). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:03:09.997098+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.04,
+    "inference_time_seconds_per_image": 0.504476,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.247843,
+      "mAP_50": 0.414265,
+      "precision_at_iou50": 0.62069,
+      "recall_at_iou50": 0.418605,
+      "f1_at_iou50": 0.5
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:03:16.683290+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "IDEA-Research/grounding-dino-base",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.25,
+    "inference_time_seconds_per_image": 0.324809,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.331261,
+      "mAP_50": 0.409034,
+      "precision_at_iou50": 0.638889,
+      "recall_at_iou50": 0.534884,
+      "f1_at_iou50": 0.582278
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:03:21.832175+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8s-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.72,
+    "inference_time_seconds_per_image": 0.372083,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.223335,
+      "mAP_50": 0.278703,
+      "precision_at_iou50": 1.0,
+      "recall_at_iou50": 0.011628,
+      "f1_at_iou50": 0.022989
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:03:30.057111+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 4.84,
+    "inference_time_seconds_per_image": 0.484491,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.262632,
+      "mAP_50": 0.424233,
+      "precision_at_iou50": 0.631579,
+      "recall_at_iou50": 0.55814,
+      "f1_at_iou50": 0.592593
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=mango).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:03:36.424487+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "IDEA-Research/grounding-dino-base",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.94,
+    "inference_time_seconds_per_image": 0.293833,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.331261,
+      "mAP_50": 0.409034,
+      "precision_at_iou50": 0.638889,
+      "recall_at_iou50": 0.534884,
+      "f1_at_iou50": 0.582278
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=mango).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:03:41.459494+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8s-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.65,
+    "inference_time_seconds_per_image": 0.364897,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.203189,
+      "mAP_50": 0.271563,
+      "precision_at_iou50": 0.916667,
+      "recall_at_iou50": 0.127907,
+      "f1_at_iou50": 0.22449
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=mango).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:54:51.785848+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 3.59,
+    "inference_time_seconds_per_image": 0.358766,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.229065,
+      "mAP_50": 0.295628,
+      "precision_at_iou50": 1.0,
+      "recall_at_iou50": 0.05814,
+      "f1_at_iou50": 0.10989
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:54:57.439519+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8l-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 4.1,
+    "inference_time_seconds_per_image": 0.41006,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.216214,
+      "mAP_50": 0.246822,
+      "precision_at_iou50": 1.0,
+      "recall_at_iou50": 0.023256,
+      "f1_at_iou50": 0.045455
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:55:01.006376+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 2.02,
+    "inference_time_seconds_per_image": 0.201896,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.243542,
+      "mAP_50": 0.30343,
+      "precision_at_iou50": 1.0,
+      "recall_at_iou50": 0.023256,
+      "f1_at_iou50": 0.045455
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=mango).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:55:06.314734+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8l-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 3.98,
+    "inference_time_seconds_per_image": 0.397962,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.258502,
+      "mAP_50": 0.316701,
+      "precision_at_iou50": 0.8125,
+      "recall_at_iou50": 0.151163,
+      "f1_at_iou50": 0.254902
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=mango).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:03:40.057748+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/sam3",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 3.44,
+    "inference_time_seconds_per_image": 0.343676,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.337817,
+      "mAP_50": 0.419831,
+      "precision_at_iou50": 0.147132,
+      "recall_at_iou50": 0.686047,
+      "f1_at_iou50": 0.2423
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:03:47.312342+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/sam3",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 3.44,
+    "inference_time_seconds_per_image": 0.343555,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.334653,
+      "mAP_50": 0.428875,
+      "precision_at_iou50": 0.253275,
+      "recall_at_iou50": 0.674419,
+      "f1_at_iou50": 0.368254
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=mango).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:12:19.551720+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 16.32,
+    "inference_time_seconds_per_image": 1.63171,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.276787,
+      "mAP_50": 0.363526,
+      "precision_at_iou50": 0.923077,
+      "recall_at_iou50": 0.123711,
+      "f1_at_iou50": 0.218182
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=2 across 2 class(es), seed=42, embed_time=0.166s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 2,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.166,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:12:26.334764+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 4.82,
+    "inference_time_seconds_per_image": 0.482015,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.350157,
+      "mAP_50": 0.460442,
+      "precision_at_iou50": 0.92,
+      "recall_at_iou50": 0.283951,
+      "f1_at_iou50": 0.433962
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.613s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.613,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:12:32.148953+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 4.11,
+    "inference_time_seconds_per_image": 0.410511,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.314188,
+      "mAP_50": 0.393492,
+      "precision_at_iou50": 0.931034,
+      "recall_at_iou50": 0.278351,
+      "f1_at_iou50": 0.428571
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=10 across 2 class(es), seed=42, embed_time=0.828s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 10,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.828,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:22:15.531062+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 3.68,
+    "inference_time_seconds_per_image": 0.368049,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.266469,
+      "mAP_50": 0.408941,
+      "precision_at_iou50": 0.574468,
+      "recall_at_iou50": 0.313953,
+      "f1_at_iou50": 0.406015
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:22:22.333673+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 3.34,
+    "inference_time_seconds_per_image": 0.333881,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.277344,
+      "mAP_50": 0.417532,
+      "precision_at_iou50": 0.775862,
+      "recall_at_iou50": 0.523256,
+      "f1_at_iou50": 0.625
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=mango).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:29:41.178286+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 14.28,
+    "inference_time_seconds_per_image": 1.427629,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.274723,
+      "mAP_50": 0.35729,
+      "precision_at_iou50": 0.944444,
+      "recall_at_iou50": 0.175258,
+      "f1_at_iou50": 0.295652
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=2 across 2 class(es), seed=42, embed_time=0.155s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 2,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.155,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:29:47.292177+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 4.53,
+    "inference_time_seconds_per_image": 0.453078,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.356567,
+      "mAP_50": 0.459427,
+      "precision_at_iou50": 0.964286,
+      "recall_at_iou50": 0.333333,
+      "f1_at_iou50": 0.495413
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.611s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.611,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:29:53.061681+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 4.2,
+    "inference_time_seconds_per_image": 0.419712,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.317106,
+      "mAP_50": 0.385273,
+      "precision_at_iou50": 0.918919,
+      "recall_at_iou50": 0.350515,
+      "f1_at_iou50": 0.507463
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=10 across 2 class(es), seed=42, embed_time=0.78s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 10,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.78,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:30:29.617288+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 4.23,
+    "inference_time_seconds_per_image": 0.422621,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 1.2e-05,
+      "mAP_50": 4.3e-05,
+      "precision_at_iou50": 0.001,
+      "recall_at_iou50": 0.020619,
+      "f1_at_iou50": 0.001907
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=2 across 2 class(es), seed=42, embed_time=0.221s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 2,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.221,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:30:37.108736+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 4.36,
+    "inference_time_seconds_per_image": 0.435695,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.000502,
+      "mAP_50": 0.001286,
+      "precision_at_iou50": 0.005,
+      "recall_at_iou50": 0.123457,
+      "f1_at_iou50": 0.009611
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.379s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.379,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:30:44.758873+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 4.56,
+    "inference_time_seconds_per_image": 0.456222,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 1.9e-05,
+      "mAP_50": 0.000166,
+      "precision_at_iou50": 0.0015,
+      "recall_at_iou50": 0.030928,
+      "f1_at_iou50": 0.002861
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=10 across 2 class(es), seed=42, embed_time=0.472s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 10,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.472,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:46:23.049666+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.16,
+    "inference_time_seconds_per_image": 0.516482,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.223416,
+      "mAP_50": 0.309595,
+      "precision_at_iou50": 0.034202,
+      "recall_at_iou50": 0.649485,
+      "f1_at_iou50": 0.064982
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=2 across 2 class(es), seed=42, embed_time=0.306s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 2,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.306,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:46:32.051654+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.61,
+    "inference_time_seconds_per_image": 0.561334,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.327913,
+      "mAP_50": 0.426991,
+      "precision_at_iou50": 0.028369,
+      "recall_at_iou50": 0.641975,
+      "f1_at_iou50": 0.054336
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.865s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.865,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:46:41.042070+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.63,
+    "inference_time_seconds_per_image": 0.563217,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.234056,
+      "mAP_50": 0.325459,
+      "precision_at_iou50": 0.033214,
+      "recall_at_iou50": 0.670103,
+      "f1_at_iou50": 0.063291
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=10 across 2 class(es), seed=42, embed_time=0.986s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 10,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.986,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:24:53.325270+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 69.79,
+    "inference_time_seconds_per_image": 6.978728,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.55814,
+      "recall_at_iou50": 0.55814,
+      "f1_at_iou50": 0.55814,
+      "true_positives": 48,
+      "false_positives": 38,
+      "false_negatives": 38
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the fruit, stem in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: fruit, stem). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:58:35.507721+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 39.39,
+    "inference_time_seconds_per_image": 3.938669,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.533333,
+      "recall_at_iou50": 0.372093,
+      "f1_at_iou50": 0.438356,
+      "true_positives": 32,
+      "false_positives": 28,
+      "false_negatives": 54
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the fruit, stem. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: fruit, stem). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:35:30.572576+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 69.4,
+    "inference_time_seconds_per_image": 6.94047,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.5,
+      "recall_at_iou50": 0.5,
+      "f1_at_iou50": 0.5,
+      "true_positives": 43,
+      "false_positives": 43,
+      "false_negatives": 43
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the fruit, stem in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: fruit, stem). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:00:02.233006+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 31.33,
+    "inference_time_seconds_per_image": 3.133382,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.534091,
+      "recall_at_iou50": 0.546512,
+      "f1_at_iou50": 0.54023,
+      "true_positives": 47,
+      "false_positives": 41,
+      "false_negatives": 39
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the fruit, stem in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: fruit, stem). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:04:41.832448+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 31.7,
+    "inference_time_seconds_per_image": 3.170272,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.2,
+      "recall_at_iou50": 0.093023,
+      "f1_at_iou50": 0.126984,
+      "true_positives": 8,
+      "false_positives": 32,
+      "false_negatives": 78
+    },
+    "notes": "kimi_instruct detection prompt: 'Detect every instance of the fruit, stem in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: fruit, stem). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:34:57.135870+00:00",
+    "dataset": "Project-AgML/mango_fruit_stem_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 8.76,
+    "inference_time_seconds_per_image": 0.875592,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.470588,
+      "recall_at_iou50": 0.27907,
+      "f1_at_iou50": 0.350365,
+      "true_positives": 24,
+      "false_positives": 27,
+      "false_negatives": 62
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the fruit, stem. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: fruit, stem). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 1782,
+      "samples_after": 10
+    }
+  }
+]

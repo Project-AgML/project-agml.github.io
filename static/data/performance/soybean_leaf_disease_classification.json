@@ -25,5 +25,595 @@
       "skipped_samples": 0
     },
     "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Bacterial leaf Blight, Dry_leaf, Healthy, Root_images, Septoria_Brown_Spot, Vein Necrosis. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bacterial leaf Blight, Dry_leaf, Healthy, Root_images, Septoria_Brown_Spot, Vein Necrosis), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
+  },
+  {
+    "timestamp": "2026-12-01T06:01:35.434122+00:00",
+    "dataset": "Project-AgML/soybean_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 11.57,
+    "inference_time_seconds_per_image": 0.192857,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.347763,
+      "precision": 0.411905,
+      "recall": 0.483333,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Bacterial leaf Blight, Dry_leaf, Healthy, Root_images, Septoria_Brown_Spot, Vein Necrosis. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bacterial leaf Blight, Dry_leaf, Healthy, Root_images, Septoria_Brown_Spot, Vein Necrosis), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1176,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-01T09:47:33.245986+00:00",
+    "dataset": "Project-AgML/soybean_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 419.13,
+    "inference_time_seconds_per_image": 6.985537,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.211574,
+      "precision": 0.290043,
+      "recall": 0.351852,
+      "skipped_samples": 1,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Bacterial leaf Blight, Dry_leaf, Healthy, Root_images, Septoria_Brown_Spot, Vein Necrosis. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bacterial leaf Blight, Dry_leaf, Healthy, Root_images, Septoria_Brown_Spot, Vein Necrosis), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1176,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:30:05.646052+00:00",
+    "dataset": "Project-AgML/soybean_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 8.69,
+    "inference_time_seconds_per_image": 0.144768,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.121427,
+      "precision": 0.081277,
+      "recall": 0.25
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1176,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:30:22.982012+00:00",
+    "dataset": "Project-AgML/soybean_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 12.58,
+    "inference_time_seconds_per_image": 0.209594,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.062203,
+      "precision": 0.04072,
+      "recall": 0.15
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1176,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:30:40.850285+00:00",
+    "dataset": "Project-AgML/soybean_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 12.99,
+    "inference_time_seconds_per_image": 0.216489,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.050505,
+      "precision": 0.029762,
+      "recall": 0.166667
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1176,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:40:25.381354+00:00",
+    "dataset": "Project-AgML/soybean_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 7.75,
+    "inference_time_seconds_per_image": 0.129249,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.151196,
+      "precision": 0.105617,
+      "recall": 0.283333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1176,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:09:32.849046+00:00",
+    "dataset": "Project-AgML/soybean_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 10.77,
+    "inference_time_seconds_per_image": 0.179558,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.101313,
+      "precision": 0.067853,
+      "recall": 0.2
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1176,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:48:58.120209+00:00",
+    "dataset": "Project-AgML/soybean_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "microsoft/resnet-50",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 53.636364,
+    "test_pct": 46.363636,
+    "val_pct": 0.0,
+    "num_samples": 51,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 10.66,
+    "inference_time_seconds_per_image": 0.209055,
+    "train_time_seconds": 298.37,
+    "train_time_seconds_per_image": 5.057119,
+    "metrics": {
+      "f1": 0.276498,
+      "precision": 0.377886,
+      "recall": 0.3
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=59, test_samples=51.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 59,
+      "test_samples": 51,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 298.37
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1176,
+      "samples_after": 51
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:01:12.078691+00:00",
+    "dataset": "Project-AgML/soybean_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/vit-base-patch16-224",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 53.636364,
+    "test_pct": 46.363636,
+    "val_pct": 0.0,
+    "num_samples": 51,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 6.09,
+    "inference_time_seconds_per_image": 0.119446,
+    "train_time_seconds": 278.6,
+    "train_time_seconds_per_image": 4.722034,
+    "metrics": {
+      "f1": 0.966583,
+      "precision": 0.969697,
+      "recall": 0.966667
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=59, test_samples=51.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 59,
+      "test_samples": 51,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 278.6
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1176,
+      "samples_after": 51
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:21:52.087732+00:00",
+    "dataset": "Project-AgML/soybean_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 53.636364,
+    "test_pct": 46.363636,
+    "val_pct": 0.0,
+    "num_samples": 51,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 7.22,
+    "inference_time_seconds_per_image": 0.141493,
+    "train_time_seconds": 308.86,
+    "train_time_seconds_per_image": 5.234915,
+    "metrics": {
+      "f1": 0.878416,
+      "precision": 0.916667,
+      "recall": 0.883333
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=59, test_samples=51.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 59,
+      "test_samples": 51,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 308.86
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1176,
+      "samples_after": 51
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:12:08.074694+00:00",
+    "dataset": "Project-AgML/soybean_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 6.74,
+    "inference_time_seconds_per_image": 0.112389,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.319065,
+      "precision": 0.244138,
+      "recall": 0.466667,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Bacterial leaf Blight, Dry_leaf, Healthy, Root_images, Septoria_Brown_Spot, Vein Necrosis. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bacterial leaf Blight, Dry_leaf, Healthy, Root_images, Septoria_Brown_Spot, Vein Necrosis), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1176,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:47:19.675108+00:00",
+    "dataset": "Project-AgML/soybean_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 18.76,
+    "inference_time_seconds_per_image": 0.312668,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.329474,
+      "precision": 0.262483,
+      "recall": 0.466667,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: Bacterial leaf Blight, Dry_leaf, Healthy, Root_images, Septoria_Brown_Spot, Vein Necrosis. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bacterial leaf Blight, Dry_leaf, Healthy, Root_images, Septoria_Brown_Spot, Vein Necrosis), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1176,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:16:10.439077+00:00",
+    "dataset": "Project-AgML/soybean_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 222.12,
+    "inference_time_seconds_per_image": 3.701971,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.16835,
+      "precision": 0.113122,
+      "recall": 0.333333,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Bacterial leaf Blight, Dry_leaf, Healthy, Root_images, Septoria_Brown_Spot, Vein Necrosis. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bacterial leaf Blight, Dry_leaf, Healthy, Root_images, Septoria_Brown_Spot, Vein Necrosis), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1176,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:19:47.283048+00:00",
+    "dataset": "Project-AgML/soybean_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 38.95,
+    "inference_time_seconds_per_image": 0.649142,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.253182,
+      "precision": 0.197091,
+      "recall": 0.383333,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Bacterial leaf Blight, Dry_leaf, Healthy, Root_images, Septoria_Brown_Spot, Vein Necrosis. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bacterial leaf Blight, Dry_leaf, Healthy, Root_images, Septoria_Brown_Spot, Vein Necrosis), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 1176,
+      "samples_after": 60
+    }
   }
 ]

@@ -1,0 +1,1593 @@
+[
+  {
+    "timestamp": "2026-12-01T11:34:37.185556+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 24.52,
+    "inference_time_seconds_per_image": 2.452264,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.092593,
+      "recall_at_iou50": 0.333333,
+      "f1_at_iou50": 0.144928,
+      "true_positives": 5,
+      "false_positives": 49,
+      "false_negatives": 10
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the Black rot of tea, Brown blight of tea, Leaf rust of tea, Red Spider infested tea leaf, Tea Mosquito bug infested leaf, Tea leaf, White spot of tea, disease. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: Black rot of tea, Brown blight of tea, Leaf rust of tea, Red Spider infested tea leaf, Tea Mosquito bug infested leaf, Tea leaf, White spot of tea, disease). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:00:30.674931+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.33,
+    "inference_time_seconds_per_image": 0.033033,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.271714,
+      "mAP_50": 0.522698,
+      "precision_at_iou50": 0.6,
+      "recall_at_iou50": 0.4,
+      "f1_at_iou50": 0.48
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:00:35.178786+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "IDEA-Research/grounding-dino-base",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.65,
+    "inference_time_seconds_per_image": 0.065423,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.233017,
+      "mAP_50": 0.3991,
+      "precision_at_iou50": 0.176471,
+      "recall_at_iou50": 0.6,
+      "f1_at_iou50": 0.272727
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:00:39.142645+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8s-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.52,
+    "inference_time_seconds_per_image": 0.251822,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.021892,
+      "mAP_50": 0.044839,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:00:42.854041+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.33,
+    "inference_time_seconds_per_image": 0.032676,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.2676,
+      "mAP_50": 0.507859,
+      "precision_at_iou50": 0.6,
+      "recall_at_iou50": 0.4,
+      "f1_at_iou50": 0.48
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=tea).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:00:47.588623+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "IDEA-Research/grounding-dino-base",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.69,
+    "inference_time_seconds_per_image": 0.068593,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.233017,
+      "mAP_50": 0.3991,
+      "precision_at_iou50": 0.176471,
+      "recall_at_iou50": 0.6,
+      "f1_at_iou50": 0.272727
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=tea).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:00:51.867524+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8s-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.77,
+    "inference_time_seconds_per_image": 0.276782,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.020186,
+      "mAP_50": 0.05358,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=tea).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:53:29.480957+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.01,
+    "inference_time_seconds_per_image": 0.100575,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.155293,
+      "mAP_50": 0.313705,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:53:34.327102+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8l-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 2.79,
+    "inference_time_seconds_per_image": 0.278536,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.045914,
+      "mAP_50": 0.080216,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:53:37.393787+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.0,
+    "inference_time_seconds_per_image": 0.100323,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.167431,
+      "mAP_50": 0.346943,
+      "precision_at_iou50": 1.0,
+      "recall_at_iou50": 0.066667,
+      "f1_at_iou50": 0.125
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=tea).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:53:42.495774+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8l-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 3.04,
+    "inference_time_seconds_per_image": 0.304262,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.019607,
+      "mAP_50": 0.037275,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=tea).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:02:12.925596+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/sam3",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 7.43,
+    "inference_time_seconds_per_image": 0.743238,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.064358,
+      "mAP_50": 0.135576,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:02:21.213720+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/sam3",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 4.06,
+    "inference_time_seconds_per_image": 0.405627,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.209409,
+      "mAP_50": 0.440677,
+      "precision_at_iou50": 0.022634,
+      "recall_at_iou50": 0.733333,
+      "f1_at_iou50": 0.043912
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=tea).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:19:23.515883+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.78,
+    "inference_time_seconds_per_image": 0.078144,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.019517,
+      "mAP_50": 0.047041,
+      "precision_at_iou50": 0.125,
+      "recall_at_iou50": 0.090909,
+      "f1_at_iou50": 0.105263
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.016s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.016,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:19:25.982195+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.44,
+    "inference_time_seconds_per_image": 0.044145,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.07432,
+      "mAP_50": 0.140488,
+      "precision_at_iou50": 0.5,
+      "recall_at_iou50": 0.5,
+      "f1_at_iou50": 0.5
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=3 across 2 class(es), seed=42, embed_time=0.047s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 3,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.047,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:19:28.527500+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.49,
+    "inference_time_seconds_per_image": 0.04945,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.074499,
+      "mAP_50": 0.162651,
+      "precision_at_iou50": 0.4,
+      "recall_at_iou50": 0.461538,
+      "f1_at_iou50": 0.428571
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.093s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.093,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:21:24.301920+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.44,
+    "inference_time_seconds_per_image": 0.044317,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.147499,
+      "mAP_50": 0.327515,
+      "precision_at_iou50": 0.347826,
+      "recall_at_iou50": 0.533333,
+      "f1_at_iou50": 0.421053
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:21:28.230901+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.44,
+    "inference_time_seconds_per_image": 0.044144,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.157827,
+      "mAP_50": 0.340465,
+      "precision_at_iou50": 0.363636,
+      "recall_at_iou50": 0.533333,
+      "f1_at_iou50": 0.432432
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=tea).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:36:17.208233+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.35,
+    "inference_time_seconds_per_image": 0.035296,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.042799,
+      "mAP_50": 0.097624,
+      "precision_at_iou50": 0.333333,
+      "recall_at_iou50": 0.181818,
+      "f1_at_iou50": 0.235294
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.012s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.012,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:36:19.771378+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.38,
+    "inference_time_seconds_per_image": 0.03813,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.064745,
+      "mAP_50": 0.11245,
+      "precision_at_iou50": 0.4,
+      "recall_at_iou50": 0.5,
+      "f1_at_iou50": 0.444444
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=3 across 2 class(es), seed=42, embed_time=0.036s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 3,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.036,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:36:22.338439+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.42,
+    "inference_time_seconds_per_image": 0.041881,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.05593,
+      "mAP_50": 0.125752,
+      "precision_at_iou50": 0.375,
+      "recall_at_iou50": 0.461538,
+      "f1_at_iou50": 0.413793
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.068s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.068,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:37:56.231551+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.2,
+    "inference_time_seconds_per_image": 0.019582,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.000111,
+      "mAP_50": 0.00059,
+      "precision_at_iou50": 0.002,
+      "recall_at_iou50": 0.181818,
+      "f1_at_iou50": 0.003956
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.015s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.015,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:37:59.816580+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.24,
+    "inference_time_seconds_per_image": 0.023948,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.001227,
+      "mAP_50": 0.002907,
+      "precision_at_iou50": 0.004,
+      "recall_at_iou50": 0.666667,
+      "f1_at_iou50": 0.007952
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=3 across 2 class(es), seed=42, embed_time=0.043s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 3,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.043,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:38:03.411572+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.28,
+    "inference_time_seconds_per_image": 0.028481,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.001409,
+      "mAP_50": 0.002454,
+      "precision_at_iou50": 0.004,
+      "recall_at_iou50": 0.615385,
+      "f1_at_iou50": 0.007948
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.083s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.083,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:54:41.443501+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.67,
+    "inference_time_seconds_per_image": 0.066606,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.000241,
+      "mAP_50": 0.001081,
+      "precision_at_iou50": 0.003,
+      "recall_at_iou50": 0.272727,
+      "f1_at_iou50": 0.005935
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.049s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.049,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:54:45.823545+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.79,
+    "inference_time_seconds_per_image": 0.079168,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.050397,
+      "mAP_50": 0.08647,
+      "precision_at_iou50": 0.005025,
+      "recall_at_iou50": 0.833333,
+      "f1_at_iou50": 0.00999
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=3 across 2 class(es), seed=42, embed_time=0.148s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 3,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.148,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:54:50.391165+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.98,
+    "inference_time_seconds_per_image": 0.098472,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.039866,
+      "mAP_50": 0.071633,
+      "precision_at_iou50": 0.005528,
+      "recall_at_iou50": 0.846154,
+      "f1_at_iou50": 0.010984
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=6 across 2 class(es), seed=42, embed_time=0.345s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 6,
+      "num_classes": 2,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.345,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:04:44.791326+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolo11s.pt",
+    "task": "detection",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.62,
+    "inference_time_seconds_per_image": 0.062408,
+    "train_time_seconds": 21.53,
+    "train_time_seconds_per_image": 2.153,
+    "metrics": {
+      "mAP": 0.144031,
+      "mAP_50": 0.45301,
+      "precision_at_iou50": 0.388889,
+      "recall_at_iou50": 0.636364,
+      "f1_at_iou50": 0.482759
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=0.001, weight_decay=0.01, epochs=50, batch_size=8, amp=torch.bfloat16, seed=42, train_samples=10, test_samples=10.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 10,
+      "test_samples": 10,
+      "epochs": 50,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 8,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 21.53
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:08:49.204019+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "PekingU/rtdetr_v2_r101vd",
+    "task": "detection",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.11,
+    "inference_time_seconds_per_image": 0.111295,
+    "train_time_seconds": 18.44,
+    "train_time_seconds_per_image": 1.844,
+    "metrics": {
+      "mAP": 0.00063,
+      "mAP_50": 0.006301,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=4, amp=torch.bfloat16, seed=42, train_samples=10, test_samples=10.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 10,
+      "test_samples": 10,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 4,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 18.44
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:13:50.921308+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 34.14,
+    "inference_time_seconds_per_image": 3.414014,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.020408,
+      "recall_at_iou50": 0.066667,
+      "f1_at_iou50": 0.03125,
+      "true_positives": 1,
+      "false_positives": 48,
+      "false_negatives": 14
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the Black rot of tea, Brown blight of tea, Leaf rust of tea, Red Spider infested tea leaf, Tea Mosquito bug infested leaf, Tea leaf, White spot of tea, disease. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: Black rot of tea, Brown blight of tea, Leaf rust of tea, Red Spider infested tea leaf, Tea Mosquito bug infested leaf, Tea leaf, White spot of tea, disease). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:06:26.733799+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 102.34,
+    "inference_time_seconds_per_image": 10.23367,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.008696,
+      "recall_at_iou50": 0.066667,
+      "f1_at_iou50": 0.015385,
+      "true_positives": 1,
+      "false_positives": 114,
+      "false_negatives": 14
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the Black rot of tea, Brown blight of tea, Leaf rust of tea, Red Spider infested tea leaf, Tea Mosquito bug infested leaf, Tea leaf, White spot of tea, disease in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: Black rot of tea, Brown blight of tea, Leaf rust of tea, Red Spider infested tea leaf, Tea Mosquito bug infested leaf, Tea leaf, White spot of tea, disease). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:09:40.640844+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 24.12,
+    "inference_time_seconds_per_image": 2.412119,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0,
+      "true_positives": 0,
+      "false_positives": 72,
+      "false_negatives": 15
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the Black rot of tea, Brown blight of tea, Leaf rust of tea, Red Spider infested tea leaf, Tea Mosquito bug infested leaf, Tea leaf, White spot of tea, disease in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: Black rot of tea, Brown blight of tea, Leaf rust of tea, Red Spider infested tea leaf, Tea Mosquito bug infested leaf, Tea leaf, White spot of tea, disease). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:22:47.419993+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 37.7,
+    "inference_time_seconds_per_image": 3.770332,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0,
+      "true_positives": 0,
+      "false_positives": 7,
+      "false_negatives": 15
+    },
+    "notes": "kimi_instruct detection prompt: 'Detect every instance of the Black rot of tea, Brown blight of tea, Leaf rust of tea, Red Spider infested tea leaf, Tea Mosquito bug infested leaf, Tea leaf, White spot of tea, disease in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: Black rot of tea, Brown blight of tea, Leaf rust of tea, Red Spider infested tea leaf, Tea Mosquito bug infested leaf, Tea leaf, White spot of tea, disease). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:49:49.368722+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 40.7,
+    "inference_time_seconds_per_image": 4.07,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.097222,
+      "recall_at_iou50": 0.466667,
+      "f1_at_iou50": 0.16092,
+      "true_positives": 7,
+      "false_positives": 65,
+      "false_negatives": 8
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the Black rot of tea, Brown blight of tea, Leaf rust of tea, Red Spider infested tea leaf, Tea Mosquito bug infested leaf, Tea leaf, White spot of tea, disease in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: Black rot of tea, Brown blight of tea, Leaf rust of tea, Red Spider infested tea leaf, Tea Mosquito bug infested leaf, Tea leaf, White spot of tea, disease). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:07:32.683084+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 121.51,
+    "inference_time_seconds_per_image": 12.151465,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0,
+      "true_positives": 0,
+      "false_positives": 159,
+      "false_negatives": 15
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the Black rot of tea, Brown blight of tea, Leaf rust of tea, Red Spider infested tea leaf, Tea Mosquito bug infested leaf, Tea leaf, White spot of tea, disease in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: Black rot of tea, Brown blight of tea, Leaf rust of tea, Red Spider infested tea leaf, Tea Mosquito bug infested leaf, Tea leaf, White spot of tea, disease). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:28:29.307111+00:00",
+    "dataset": "Project-AgML/tea_leaf_disease_pest_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 8.73,
+    "inference_time_seconds_per_image": 0.873318,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0,
+      "true_positives": 0,
+      "false_positives": 42,
+      "false_negatives": 15
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the Black rot of tea, Brown blight of tea, Leaf rust of tea, Red Spider infested tea leaf, Tea Mosquito bug infested leaf, Tea leaf, White spot of tea, disease. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: Black rot of tea, Brown blight of tea, Leaf rust of tea, Red Spider infested tea leaf, Tea Mosquito bug infested leaf, Tea leaf, White spot of tea, disease). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 9591,
+      "samples_after": 10
+    }
+  }
+]

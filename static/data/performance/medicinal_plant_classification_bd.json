@@ -1,0 +1,436 @@
+[
+  {
+    "timestamp": "2026-12-01T05:41:56.100529+00:00",
+    "dataset": "Project-AgML/medicinal_plant_classification_bd",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 20.88,
+    "inference_time_seconds_per_image": 0.20877,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.287165,
+      "precision": 0.24197,
+      "recall": 0.403333,
+      "skipped_samples": 1,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Bohera, Devilbackbone, Haritoki, Lemongrass, Nayontara, Neem, Pathorkuchi, Thankuni, Tulsi, Zenora. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bohera, Devilbackbone, Haritoki, Lemongrass, Nayontara, Neem, Pathorkuchi, Thankuni, Tulsi, Zenora), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5000,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-01T09:06:52.141460+00:00",
+    "dataset": "Project-AgML/medicinal_plant_classification_bd",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 740.52,
+    "inference_time_seconds_per_image": 7.405184,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.288022,
+      "precision": 0.32765,
+      "recall": 0.28,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Bohera, Devilbackbone, Haritoki, Lemongrass, Nayontara, Neem, Pathorkuchi, Thankuni, Tulsi, Zenora. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bohera, Devilbackbone, Haritoki, Lemongrass, Nayontara, Neem, Pathorkuchi, Thankuni, Tulsi, Zenora), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5000,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:25:44.740975+00:00",
+    "dataset": "Project-AgML/medicinal_plant_classification_bd",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 14.68,
+    "inference_time_seconds_per_image": 0.14683,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.182309,
+      "precision": 0.146116,
+      "recall": 0.31
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5000,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:26:07.178523+00:00",
+    "dataset": "Project-AgML/medicinal_plant_classification_bd",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 16.54,
+    "inference_time_seconds_per_image": 0.165412,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.142196,
+      "precision": 0.131007,
+      "recall": 0.2
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5000,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:26:31.131117+00:00",
+    "dataset": "Project-AgML/medicinal_plant_classification_bd",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 17.6,
+    "inference_time_seconds_per_image": 0.175984,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.246259,
+      "precision": 0.245843,
+      "recall": 0.29
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5000,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:47:48.131851+00:00",
+    "dataset": "Project-AgML/medicinal_plant_classification_bd",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 22.39,
+    "inference_time_seconds_per_image": 0.223928,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.149258,
+      "precision": 0.128327,
+      "recall": 0.24
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5000,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:13:52.111474+00:00",
+    "dataset": "Project-AgML/medicinal_plant_classification_bd",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 18.73,
+    "inference_time_seconds_per_image": 0.187326,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.372573,
+      "precision": 0.324432,
+      "recall": 0.5
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5000,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:58:31.006756+00:00",
+    "dataset": "Project-AgML/medicinal_plant_classification_bd",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 21.26,
+    "inference_time_seconds_per_image": 0.212619,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.187694,
+      "precision": 0.196711,
+      "recall": 0.28,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Bohera, Devilbackbone, Haritoki, Lemongrass, Nayontara, Neem, Pathorkuchi, Thankuni, Tulsi, Zenora. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bohera, Devilbackbone, Haritoki, Lemongrass, Nayontara, Neem, Pathorkuchi, Thankuni, Tulsi, Zenora), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5000,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:31:38.561918+00:00",
+    "dataset": "Project-AgML/medicinal_plant_classification_bd",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 22.09,
+    "inference_time_seconds_per_image": 0.220928,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.247113,
+      "precision": 0.248186,
+      "recall": 0.35,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: Bohera, Devilbackbone, Haritoki, Lemongrass, Nayontara, Neem, Pathorkuchi, Thankuni, Tulsi, Zenora. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bohera, Devilbackbone, Haritoki, Lemongrass, Nayontara, Neem, Pathorkuchi, Thankuni, Tulsi, Zenora), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5000,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:40:58.036274+00:00",
+    "dataset": "Project-AgML/medicinal_plant_classification_bd",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 335.23,
+    "inference_time_seconds_per_image": 3.352323,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.37645,
+      "precision": 0.414773,
+      "recall": 0.39,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Bohera, Devilbackbone, Haritoki, Lemongrass, Nayontara, Neem, Pathorkuchi, Thankuni, Tulsi, Zenora. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bohera, Devilbackbone, Haritoki, Lemongrass, Nayontara, Neem, Pathorkuchi, Thankuni, Tulsi, Zenora), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5000,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:51:50.346276+00:00",
+    "dataset": "Project-AgML/medicinal_plant_classification_bd",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 39.53,
+    "inference_time_seconds_per_image": 0.395286,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.452161,
+      "precision": 0.620833,
+      "recall": 0.52,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Bohera, Devilbackbone, Haritoki, Lemongrass, Nayontara, Neem, Pathorkuchi, Thankuni, Tulsi, Zenora. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Bohera, Devilbackbone, Haritoki, Lemongrass, Nayontara, Neem, Pathorkuchi, Thankuni, Tulsi, Zenora), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5000,
+      "samples_after": 100
+    }
+  }
+]

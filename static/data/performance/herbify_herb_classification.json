@@ -1,0 +1,674 @@
+[
+  {
+    "timestamp": "2026-12-01T05:30:32.171326+00:00",
+    "dataset": "Project-AgML/herbify_herb_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 905,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 145.05,
+    "inference_time_seconds_per_image": 0.160279,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.075442,
+      "precision": 0.132962,
+      "recall": 0.103541,
+      "skipped_samples": 6,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Allium cepa (Onion), Aloe barbadensis miller (Aloevera), Alpinia Galanga (Rasna), Amaranthus Viridis (Arive-Dantu), Andrographis paniculata (Nelavembu), Annona squamosa (Seethapala), Artocarpus heterophyllus (Jackfruit), Azadirachta indica (Neem), Bacopa monnieri (Bhrami), Bambusa vulgaris (Bamboo), Basella alba (Malabar Spinach), Brassica Juncea (Indian Mustard), Brassica oleracea (Kohlrabi), Calotropis gigantea (Crown flower_Ekka), Capsicum annuum (Chilly), Cardiospermum halicacabum (Balloon Vine), Carica papaya (Papaya), Carissa Carandas (Karanda), Catharanthus roseus (Catharanthus), Chamaecostus cuspidatus (Insulin), Cinnamomum camphora (Camphor), Citrus limon (Lemon), Citrus medica (herelikai), Coffea arabica (Coffee), Coleus amboinicus (Mexican mint_Doddpathre), Colocasia esculenta (Taro), Coriandrum sativum (Coriander), Cucurbita (Pumpkin), Curcuma longa (Turmeric), Cymbopogon (Lemongrass), Ducati Panigale (Ganigale), Eclipta prostrata (Bringaraja), Eucalyptus globulus Labill (Eucalyptus), Euphorbia hirta (Astma weed), Ficus Auriculata (Roxburgh fig), Ficus Religiosa (Peepal Tree), Gomphrena globosa (Globe Amarnath), Graptophyllum pictum (Caricature), Hibiscus rosa-sinensis (Hibiscus), Hymenaea courbaril (Chakte), Ixora coccinea (Jungle geranium_kepala), Jasminum (Jasmine), Justicia adhatoda (Malabar Nut), Lantana camara (Lantana), Lawsonia inermis (Henna), Leucas aspera (Kambajala), Magnolia champaca (Sampige), Mangifera indica (Mango), Manilkara zapota (Sapota), Mentha (Mint), Momordica dioica (Thumbai_Spiny gourd), Morinda citrifolia (Nooni), Moringa oleifera (Moringa_Drumstick), Muntingia Calabura (Jamaica Cherry-Gasagase), Murraya koenigii (Curry), Neolamarckia cadamba (Burflower-tree_Kasambruga), Nerium oleander (Arali), Nyctanthes arbor-tristis (Parijatha), Ocimum basilicum (kamakasturi), Ocimum tenuiflorum (Tulsi), Papaver somniferum (Poppy seed_Gasagase), Phaseolus vulgaris (Beans), Phyllanthus emblica (Amla), Piper betle (Betel), Piper nigrum (Black pepper), Pisum sativum (Pea), Plectranthus Amboinicus (Mexican Mint), Pongamia pinnata (Pongamia_Honge), Psidium guajava (Guava), Punica granatum (Pomoegranate), Radermachera xylocarpa (Padri), Raphanus sativus (Raddish), Ricinus communis (Castor), Rosa rubiginosa (Rose), Ruta graveolens (Common rue_naagdalli), Santalum Album (Sandalwood), Saraca asoca (Ashoka), Saraca asoca (Seethaashoka), Solanum lycopersicum (Tomato), Solanum nigrum (Blackberry nightshade_Ganike), Spinacia oleracea (Palak(Spinach)), Syzygium Jambos (Rose Apple), Syzygium cumini (Nerale), Tabernaemontana Divaricata (Crape Jasmine), Tagetes (Marigold), Tamarindus indica (Tamarind), Tecoma stans (Tecoma), Tinospora cordifolia (Amruthaballi), Trigonella Foenum-graecum (Fenugreek), Wrightia tinctoria (Badipala), Zingiber officinale (Ginger). Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Allium cepa (Onion), Aloe barbadensis miller (Aloevera), Alpinia Galanga (Rasna), Amaranthus Viridis (Arive-Dantu), Andrographis paniculata (Nelavembu), Annona squamosa (Seethapala), Artocarpus heterophyllus (Jackfruit), Azadirachta indica (Neem), Bacopa monnieri (Bhrami), Bambusa vulgaris (Bamboo), Basella alba (Malabar Spinach), Brassica Juncea (Indian Mustard), Brassica oleracea (Kohlrabi), Calotropis gigantea (Crown flower_Ekka), Capsicum annuum (Chilly), Cardiospermum halicacabum (Balloon Vine), Carica papaya (Papaya), Carissa Carandas (Karanda), Catharanthus roseus (Catharanthus), Chamaecostus cuspidatus (Insulin), Cinnamomum camphora (Camphor), Citrus limon (Lemon), Citrus medica (herelikai), Coffea arabica (Coffee), Coleus amboinicus (Mexican mint_Doddpathre), Colocasia esculenta (Taro), Coriandrum sativum (Coriander), Cucurbita (Pumpkin), Curcuma longa (Turmeric), Cymbopogon (Lemongrass), Ducati Panigale (Ganigale), Eclipta prostrata (Bringaraja), Eucalyptus globulus Labill (Eucalyptus), Euphorbia hirta (Astma weed), Ficus Auriculata (Roxburgh fig), Ficus Religiosa (Peepal Tree), Gomphrena globosa (Globe Amarnath), Graptophyllum pictum (Caricature), Hibiscus rosa-sinensis (Hibiscus), Hymenaea courbaril (Chakte), Ixora coccinea (Jungle geranium_kepala), Jasminum (Jasmine), Justicia adhatoda (Malabar Nut), Lantana camara (Lantana), Lawsonia inermis (Henna), Leucas aspera (Kambajala), Magnolia champaca (Sampige), Mangifera indica (Mango), Manilkara zapota (Sapota), Mentha (Mint), Momordica dioica (Thumbai_Spiny gourd), Morinda citrifolia (Nooni), Moringa oleifera (Moringa_Drumstick), Muntingia Calabura (Jamaica Cherry-Gasagase), Murraya koenigii (Curry), Neolamarckia cadamba (Burflower-tree_Kasambruga), Nerium oleander (Arali), Nyctanthes arbor-tristis (Parijatha), Ocimum basilicum (kamakasturi), Ocimum tenuiflorum (Tulsi), Papaver somniferum (Poppy seed_Gasagase), Phaseolus vulgaris (Beans), Phyllanthus emblica (Amla), Piper betle (Betel), Piper nigrum (Black pepper), Pisum sativum (Pea), Plectranthus Amboinicus (Mexican Mint), Pongamia pinnata (Pongamia_Honge), Psidium guajava (Guava), Punica granatum (Pomoegranate), Radermachera xylocarpa (Padri), Raphanus sativus (Raddish), Ricinus communis (Castor), Rosa rubiginosa (Rose), Ruta graveolens (Common rue_naagdalli), Santalum Album (Sandalwood), Saraca asoca (Ashoka), Saraca asoca (Seethaashoka), Solanum lycopersicum (Tomato), Solanum nigrum (Blackberry nightshade_Ganike), Spinacia oleracea (Palak(Spinach)), Syzygium Jambos (Rose Apple), Syzygium cumini (Nerale), Tabernaemontana Divaricata (Crape Jasmine), Tagetes (Marigold), Tamarindus indica (Tamarind), Tecoma stans (Tecoma), Tinospora cordifolia (Amruthaballi), Trigonella Foenum-graecum (Fenugreek), Wrightia tinctoria (Badipala), Zingiber officinale (Ginger)), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 6104,
+      "samples_after": 905
+    }
+  },
+  {
+    "timestamp": "2026-12-01T09:07:55.486610+00:00",
+    "dataset": "Project-AgML/herbify_herb_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 905,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2151.58,
+    "inference_time_seconds_per_image": 2.377432,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.165191,
+      "precision": 0.190349,
+      "recall": 0.207021,
+      "skipped_samples": 147,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Allium cepa (Onion), Aloe barbadensis miller (Aloevera), Alpinia Galanga (Rasna), Amaranthus Viridis (Arive-Dantu), Andrographis paniculata (Nelavembu), Annona squamosa (Seethapala), Artocarpus heterophyllus (Jackfruit), Azadirachta indica (Neem), Bacopa monnieri (Bhrami), Bambusa vulgaris (Bamboo), Basella alba (Malabar Spinach), Brassica Juncea (Indian Mustard), Brassica oleracea (Kohlrabi), Calotropis gigantea (Crown flower_Ekka), Capsicum annuum (Chilly), Cardiospermum halicacabum (Balloon Vine), Carica papaya (Papaya), Carissa Carandas (Karanda), Catharanthus roseus (Catharanthus), Chamaecostus cuspidatus (Insulin), Cinnamomum camphora (Camphor), Citrus limon (Lemon), Citrus medica (herelikai), Coffea arabica (Coffee), Coleus amboinicus (Mexican mint_Doddpathre), Colocasia esculenta (Taro), Coriandrum sativum (Coriander), Cucurbita (Pumpkin), Curcuma longa (Turmeric), Cymbopogon (Lemongrass), Ducati Panigale (Ganigale), Eclipta prostrata (Bringaraja), Eucalyptus globulus Labill (Eucalyptus), Euphorbia hirta (Astma weed), Ficus Auriculata (Roxburgh fig), Ficus Religiosa (Peepal Tree), Gomphrena globosa (Globe Amarnath), Graptophyllum pictum (Caricature), Hibiscus rosa-sinensis (Hibiscus), Hymenaea courbaril (Chakte), Ixora coccinea (Jungle geranium_kepala), Jasminum (Jasmine), Justicia adhatoda (Malabar Nut), Lantana camara (Lantana), Lawsonia inermis (Henna), Leucas aspera (Kambajala), Magnolia champaca (Sampige), Mangifera indica (Mango), Manilkara zapota (Sapota), Mentha (Mint), Momordica dioica (Thumbai_Spiny gourd), Morinda citrifolia (Nooni), Moringa oleifera (Moringa_Drumstick), Muntingia Calabura (Jamaica Cherry-Gasagase), Murraya koenigii (Curry), Neolamarckia cadamba (Burflower-tree_Kasambruga), Nerium oleander (Arali), Nyctanthes arbor-tristis (Parijatha), Ocimum basilicum (kamakasturi), Ocimum tenuiflorum (Tulsi), Papaver somniferum (Poppy seed_Gasagase), Phaseolus vulgaris (Beans), Phyllanthus emblica (Amla), Piper betle (Betel), Piper nigrum (Black pepper), Pisum sativum (Pea), Plectranthus Amboinicus (Mexican Mint), Pongamia pinnata (Pongamia_Honge), Psidium guajava (Guava), Punica granatum (Pomoegranate), Radermachera xylocarpa (Padri), Raphanus sativus (Raddish), Ricinus communis (Castor), Rosa rubiginosa (Rose), Ruta graveolens (Common rue_naagdalli), Santalum Album (Sandalwood), Saraca asoca (Ashoka), Saraca asoca (Seethaashoka), Solanum lycopersicum (Tomato), Solanum nigrum (Blackberry nightshade_Ganike), Spinacia oleracea (Palak(Spinach)), Syzygium Jambos (Rose Apple), Syzygium cumini (Nerale), Tabernaemontana Divaricata (Crape Jasmine), Tagetes (Marigold), Tamarindus indica (Tamarind), Tecoma stans (Tecoma), Tinospora cordifolia (Amruthaballi), Trigonella Foenum-graecum (Fenugreek), Wrightia tinctoria (Badipala), Zingiber officinale (Ginger). Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Allium cepa (Onion), Aloe barbadensis miller (Aloevera), Alpinia Galanga (Rasna), Amaranthus Viridis (Arive-Dantu), Andrographis paniculata (Nelavembu), Annona squamosa (Seethapala), Artocarpus heterophyllus (Jackfruit), Azadirachta indica (Neem), Bacopa monnieri (Bhrami), Bambusa vulgaris (Bamboo), Basella alba (Malabar Spinach), Brassica Juncea (Indian Mustard), Brassica oleracea (Kohlrabi), Calotropis gigantea (Crown flower_Ekka), Capsicum annuum (Chilly), Cardiospermum halicacabum (Balloon Vine), Carica papaya (Papaya), Carissa Carandas (Karanda), Catharanthus roseus (Catharanthus), Chamaecostus cuspidatus (Insulin), Cinnamomum camphora (Camphor), Citrus limon (Lemon), Citrus medica (herelikai), Coffea arabica (Coffee), Coleus amboinicus (Mexican mint_Doddpathre), Colocasia esculenta (Taro), Coriandrum sativum (Coriander), Cucurbita (Pumpkin), Curcuma longa (Turmeric), Cymbopogon (Lemongrass), Ducati Panigale (Ganigale), Eclipta prostrata (Bringaraja), Eucalyptus globulus Labill (Eucalyptus), Euphorbia hirta (Astma weed), Ficus Auriculata (Roxburgh fig), Ficus Religiosa (Peepal Tree), Gomphrena globosa (Globe Amarnath), Graptophyllum pictum (Caricature), Hibiscus rosa-sinensis (Hibiscus), Hymenaea courbaril (Chakte), Ixora coccinea (Jungle geranium_kepala), Jasminum (Jasmine), Justicia adhatoda (Malabar Nut), Lantana camara (Lantana), Lawsonia inermis (Henna), Leucas aspera (Kambajala), Magnolia champaca (Sampige), Mangifera indica (Mango), Manilkara zapota (Sapota), Mentha (Mint), Momordica dioica (Thumbai_Spiny gourd), Morinda citrifolia (Nooni), Moringa oleifera (Moringa_Drumstick), Muntingia Calabura (Jamaica Cherry-Gasagase), Murraya koenigii (Curry), Neolamarckia cadamba (Burflower-tree_Kasambruga), Nerium oleander (Arali), Nyctanthes arbor-tristis (Parijatha), Ocimum basilicum (kamakasturi), Ocimum tenuiflorum (Tulsi), Papaver somniferum (Poppy seed_Gasagase), Phaseolus vulgaris (Beans), Phyllanthus emblica (Amla), Piper betle (Betel), Piper nigrum (Black pepper), Pisum sativum (Pea), Plectranthus Amboinicus (Mexican Mint), Pongamia pinnata (Pongamia_Honge), Psidium guajava (Guava), Punica granatum (Pomoegranate), Radermachera xylocarpa (Padri), Raphanus sativus (Raddish), Ricinus communis (Castor), Rosa rubiginosa (Rose), Ruta graveolens (Common rue_naagdalli), Santalum Album (Sandalwood), Saraca asoca (Ashoka), Saraca asoca (Seethaashoka), Solanum lycopersicum (Tomato), Solanum nigrum (Blackberry nightshade_Ganike), Spinacia oleracea (Palak(Spinach)), Syzygium Jambos (Rose Apple), Syzygium cumini (Nerale), Tabernaemontana Divaricata (Crape Jasmine), Tagetes (Marigold), Tamarindus indica (Tamarind), Tecoma stans (Tecoma), Tinospora cordifolia (Amruthaballi), Trigonella Foenum-graecum (Fenugreek), Wrightia tinctoria (Badipala), Zingiber officinale (Ginger)), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 6104,
+      "samples_after": 905
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:49:55.777856+00:00",
+    "dataset": "Project-AgML/herbify_herb_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 905,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 30.44,
+    "inference_time_seconds_per_image": 0.033637,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.061543,
+      "precision": 0.061182,
+      "recall": 0.100628
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 6104,
+      "samples_after": 905
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:50:21.210782+00:00",
+    "dataset": "Project-AgML/herbify_herb_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 905,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 20.25,
+    "inference_time_seconds_per_image": 0.022378,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.070663,
+      "precision": 0.073327,
+      "recall": 0.108791
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 6104,
+      "samples_after": 905
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:50:54.642905+00:00",
+    "dataset": "Project-AgML/herbify_herb_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 905,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 27.99,
+    "inference_time_seconds_per_image": 0.030924,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.114894,
+      "precision": 0.115927,
+      "recall": 0.167033
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 6104,
+      "samples_after": 905
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:56:32.925426+00:00",
+    "dataset": "Project-AgML/herbify_herb_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 905,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 33.45,
+    "inference_time_seconds_per_image": 0.036966,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.025312,
+      "precision": 0.030438,
+      "recall": 0.048352
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 6104,
+      "samples_after": 905
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:20:56.021519+00:00",
+    "dataset": "Project-AgML/herbify_herb_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 905,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 25.62,
+    "inference_time_seconds_per_image": 0.028311,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.188183,
+      "precision": 0.241626,
+      "recall": 0.224961
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 6104,
+      "samples_after": 905
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:01:20.373013+00:00",
+    "dataset": "Project-AgML/herbify_herb_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "microsoft/resnet-50",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.306407,
+    "test_pct": 49.693593,
+    "val_pct": 0.0,
+    "num_samples": 892,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 24.31,
+    "inference_time_seconds_per_image": 0.027252,
+    "train_time_seconds": 848.95,
+    "train_time_seconds_per_image": 0.940144,
+    "metrics": {
+      "f1": 0.203324,
+      "precision": 0.266306,
+      "recall": 0.228571
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=903, test_samples=892.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 903,
+      "test_samples": 892,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 848.95
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 6104,
+      "samples_after": 892
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:08:15.105240+00:00",
+    "dataset": "Project-AgML/herbify_herb_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/vit-base-patch16-224",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.306407,
+    "test_pct": 49.693593,
+    "val_pct": 0.0,
+    "num_samples": 892,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 13.63,
+    "inference_time_seconds_per_image": 0.015286,
+    "train_time_seconds": 694.85,
+    "train_time_seconds_per_image": 0.769491,
+    "metrics": {
+      "f1": 0.881174,
+      "precision": 0.887424,
+      "recall": 0.886813
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=903, test_samples=892.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 903,
+      "test_samples": 892,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 694.85
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 6104,
+      "samples_after": 892
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:26:28.059788+00:00",
+    "dataset": "Project-AgML/herbify_herb_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.306407,
+    "test_pct": 49.693593,
+    "val_pct": 0.0,
+    "num_samples": 892,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 15.87,
+    "inference_time_seconds_per_image": 0.017787,
+    "train_time_seconds": 837.25,
+    "train_time_seconds_per_image": 0.927187,
+    "metrics": {
+      "f1": 0.89916,
+      "precision": 0.904601,
+      "recall": 0.904396
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=903, test_samples=892.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 903,
+      "test_samples": 892,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 837.25
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 6104,
+      "samples_after": 892
+    }
+  },
+  {
+    "timestamp": "2026-12-04T11:59:53.012669+00:00",
+    "dataset": "Project-AgML/herbify_herb_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 905,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2255.18,
+    "inference_time_seconds_per_image": 2.491912,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.154081,
+      "precision": 0.190349,
+      "recall": 0.184105,
+      "skipped_samples": 147,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Allium cepa (Onion), Aloe barbadensis miller (Aloevera), Alpinia Galanga (Rasna), Amaranthus Viridis (Arive-Dantu), Andrographis paniculata (Nelavembu), Annona squamosa (Seethapala), Artocarpus heterophyllus (Jackfruit), Azadirachta indica (Neem), Bacopa monnieri (Bhrami), Bambusa vulgaris (Bamboo), Basella alba (Malabar Spinach), Brassica Juncea (Indian Mustard), Brassica oleracea (Kohlrabi), Calotropis gigantea (Crown flower_Ekka), Capsicum annuum (Chilly), Cardiospermum halicacabum (Balloon Vine), Carica papaya (Papaya), Carissa Carandas (Karanda), Catharanthus roseus (Catharanthus), Chamaecostus cuspidatus (Insulin), Cinnamomum camphora (Camphor), Citrus limon (Lemon), Citrus medica (herelikai), Coffea arabica (Coffee), Coleus amboinicus (Mexican mint_Doddpathre), Colocasia esculenta (Taro), Coriandrum sativum (Coriander), Cucurbita (Pumpkin), Curcuma longa (Turmeric), Cymbopogon (Lemongrass), Ducati Panigale (Ganigale), Eclipta prostrata (Bringaraja), Eucalyptus globulus Labill (Eucalyptus), Euphorbia hirta (Astma weed), Ficus Auriculata (Roxburgh fig), Ficus Religiosa (Peepal Tree), Gomphrena globosa (Globe Amarnath), Graptophyllum pictum (Caricature), Hibiscus rosa-sinensis (Hibiscus), Hymenaea courbaril (Chakte), Ixora coccinea (Jungle geranium_kepala), Jasminum (Jasmine), Justicia adhatoda (Malabar Nut), Lantana camara (Lantana), Lawsonia inermis (Henna), Leucas aspera (Kambajala), Magnolia champaca (Sampige), Mangifera indica (Mango), Manilkara zapota (Sapota), Mentha (Mint), Momordica dioica (Thumbai_Spiny gourd), Morinda citrifolia (Nooni), Moringa oleifera (Moringa_Drumstick), Muntingia Calabura (Jamaica Cherry-Gasagase), Murraya koenigii (Curry), Neolamarckia cadamba (Burflower-tree_Kasambruga), Nerium oleander (Arali), Nyctanthes arbor-tristis (Parijatha), Ocimum basilicum (kamakasturi), Ocimum tenuiflorum (Tulsi), Papaver somniferum (Poppy seed_Gasagase), Phaseolus vulgaris (Beans), Phyllanthus emblica (Amla), Piper betle (Betel), Piper nigrum (Black pepper), Pisum sativum (Pea), Plectranthus Amboinicus (Mexican Mint), Pongamia pinnata (Pongamia_Honge), Psidium guajava (Guava), Punica granatum (Pomoegranate), Radermachera xylocarpa (Padri), Raphanus sativus (Raddish), Ricinus communis (Castor), Rosa rubiginosa (Rose), Ruta graveolens (Common rue_naagdalli), Santalum Album (Sandalwood), Saraca asoca (Ashoka), Saraca asoca (Seethaashoka), Solanum lycopersicum (Tomato), Solanum nigrum (Blackberry nightshade_Ganike), Spinacia oleracea (Palak(Spinach)), Syzygium Jambos (Rose Apple), Syzygium cumini (Nerale), Tabernaemontana Divaricata (Crape Jasmine), Tagetes (Marigold), Tamarindus indica (Tamarind), Tecoma stans (Tecoma), Tinospora cordifolia (Amruthaballi), Trigonella Foenum-graecum (Fenugreek), Wrightia tinctoria (Badipala), Zingiber officinale (Ginger). Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Allium cepa (Onion), Aloe barbadensis miller (Aloevera), Alpinia Galanga (Rasna), Amaranthus Viridis (Arive-Dantu), Andrographis paniculata (Nelavembu), Annona squamosa (Seethapala), Artocarpus heterophyllus (Jackfruit), Azadirachta indica (Neem), Bacopa monnieri (Bhrami), Bambusa vulgaris (Bamboo), Basella alba (Malabar Spinach), Brassica Juncea (Indian Mustard), Brassica oleracea (Kohlrabi), Calotropis gigantea (Crown flower_Ekka), Capsicum annuum (Chilly), Cardiospermum halicacabum (Balloon Vine), Carica papaya (Papaya), Carissa Carandas (Karanda), Catharanthus roseus (Catharanthus), Chamaecostus cuspidatus (Insulin), Cinnamomum camphora (Camphor), Citrus limon (Lemon), Citrus medica (herelikai), Coffea arabica (Coffee), Coleus amboinicus (Mexican mint_Doddpathre), Colocasia esculenta (Taro), Coriandrum sativum (Coriander), Cucurbita (Pumpkin), Curcuma longa (Turmeric), Cymbopogon (Lemongrass), Ducati Panigale (Ganigale), Eclipta prostrata (Bringaraja), Eucalyptus globulus Labill (Eucalyptus), Euphorbia hirta (Astma weed), Ficus Auriculata (Roxburgh fig), Ficus Religiosa (Peepal Tree), Gomphrena globosa (Globe Amarnath), Graptophyllum pictum (Caricature), Hibiscus rosa-sinensis (Hibiscus), Hymenaea courbaril (Chakte), Ixora coccinea (Jungle geranium_kepala), Jasminum (Jasmine), Justicia adhatoda (Malabar Nut), Lantana camara (Lantana), Lawsonia inermis (Henna), Leucas aspera (Kambajala), Magnolia champaca (Sampige), Mangifera indica (Mango), Manilkara zapota (Sapota), Mentha (Mint), Momordica dioica (Thumbai_Spiny gourd), Morinda citrifolia (Nooni), Moringa oleifera (Moringa_Drumstick), Muntingia Calabura (Jamaica Cherry-Gasagase), Murraya koenigii (Curry), Neolamarckia cadamba (Burflower-tree_Kasambruga), Nerium oleander (Arali), Nyctanthes arbor-tristis (Parijatha), Ocimum basilicum (kamakasturi), Ocimum tenuiflorum (Tulsi), Papaver somniferum (Poppy seed_Gasagase), Phaseolus vulgaris (Beans), Phyllanthus emblica (Amla), Piper betle (Betel), Piper nigrum (Black pepper), Pisum sativum (Pea), Plectranthus Amboinicus (Mexican Mint), Pongamia pinnata (Pongamia_Honge), Psidium guajava (Guava), Punica granatum (Pomoegranate), Radermachera xylocarpa (Padri), Raphanus sativus (Raddish), Ricinus communis (Castor), Rosa rubiginosa (Rose), Ruta graveolens (Common rue_naagdalli), Santalum Album (Sandalwood), Saraca asoca (Ashoka), Saraca asoca (Seethaashoka), Solanum lycopersicum (Tomato), Solanum nigrum (Blackberry nightshade_Ganike), Spinacia oleracea (Palak(Spinach)), Syzygium Jambos (Rose Apple), Syzygium cumini (Nerale), Tabernaemontana Divaricata (Crape Jasmine), Tagetes (Marigold), Tamarindus indica (Tamarind), Tecoma stans (Tecoma), Tinospora cordifolia (Amruthaballi), Trigonella Foenum-graecum (Fenugreek), Wrightia tinctoria (Badipala), Zingiber officinale (Ginger)), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 6104,
+      "samples_after": 905
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:46:08.468396+00:00",
+    "dataset": "Project-AgML/herbify_herb_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 905,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 132.54,
+    "inference_time_seconds_per_image": 0.146455,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.026265,
+      "precision": 0.031117,
+      "recall": 0.052747,
+      "skipped_samples": 23,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Allium cepa (Onion), Aloe barbadensis miller (Aloevera), Alpinia Galanga (Rasna), Amaranthus Viridis (Arive-Dantu), Andrographis paniculata (Nelavembu), Annona squamosa (Seethapala), Artocarpus heterophyllus (Jackfruit), Azadirachta indica (Neem), Bacopa monnieri (Bhrami), Bambusa vulgaris (Bamboo), Basella alba (Malabar Spinach), Brassica Juncea (Indian Mustard), Brassica oleracea (Kohlrabi), Calotropis gigantea (Crown flower_Ekka), Capsicum annuum (Chilly), Cardiospermum halicacabum (Balloon Vine), Carica papaya (Papaya), Carissa Carandas (Karanda), Catharanthus roseus (Catharanthus), Chamaecostus cuspidatus (Insulin), Cinnamomum camphora (Camphor), Citrus limon (Lemon), Citrus medica (herelikai), Coffea arabica (Coffee), Coleus amboinicus (Mexican mint_Doddpathre), Colocasia esculenta (Taro), Coriandrum sativum (Coriander), Cucurbita (Pumpkin), Curcuma longa (Turmeric), Cymbopogon (Lemongrass), Ducati Panigale (Ganigale), Eclipta prostrata (Bringaraja), Eucalyptus globulus Labill (Eucalyptus), Euphorbia hirta (Astma weed), Ficus Auriculata (Roxburgh fig), Ficus Religiosa (Peepal Tree), Gomphrena globosa (Globe Amarnath), Graptophyllum pictum (Caricature), Hibiscus rosa-sinensis (Hibiscus), Hymenaea courbaril (Chakte), Ixora coccinea (Jungle geranium_kepala), Jasminum (Jasmine), Justicia adhatoda (Malabar Nut), Lantana camara (Lantana), Lawsonia inermis (Henna), Leucas aspera (Kambajala), Magnolia champaca (Sampige), Mangifera indica (Mango), Manilkara zapota (Sapota), Mentha (Mint), Momordica dioica (Thumbai_Spiny gourd), Morinda citrifolia (Nooni), Moringa oleifera (Moringa_Drumstick), Muntingia Calabura (Jamaica Cherry-Gasagase), Murraya koenigii (Curry), Neolamarckia cadamba (Burflower-tree_Kasambruga), Nerium oleander (Arali), Nyctanthes arbor-tristis (Parijatha), Ocimum basilicum (kamakasturi), Ocimum tenuiflorum (Tulsi), Papaver somniferum (Poppy seed_Gasagase), Phaseolus vulgaris (Beans), Phyllanthus emblica (Amla), Piper betle (Betel), Piper nigrum (Black pepper), Pisum sativum (Pea), Plectranthus Amboinicus (Mexican Mint), Pongamia pinnata (Pongamia_Honge), Psidium guajava (Guava), Punica granatum (Pomoegranate), Radermachera xylocarpa (Padri), Raphanus sativus (Raddish), Ricinus communis (Castor), Rosa rubiginosa (Rose), Ruta graveolens (Common rue_naagdalli), Santalum Album (Sandalwood), Saraca asoca (Ashoka), Saraca asoca (Seethaashoka), Solanum lycopersicum (Tomato), Solanum nigrum (Blackberry nightshade_Ganike), Spinacia oleracea (Palak(Spinach)), Syzygium Jambos (Rose Apple), Syzygium cumini (Nerale), Tabernaemontana Divaricata (Crape Jasmine), Tagetes (Marigold), Tamarindus indica (Tamarind), Tecoma stans (Tecoma), Tinospora cordifolia (Amruthaballi), Trigonella Foenum-graecum (Fenugreek), Wrightia tinctoria (Badipala), Zingiber officinale (Ginger). Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Allium cepa (Onion), Aloe barbadensis miller (Aloevera), Alpinia Galanga (Rasna), Amaranthus Viridis (Arive-Dantu), Andrographis paniculata (Nelavembu), Annona squamosa (Seethapala), Artocarpus heterophyllus (Jackfruit), Azadirachta indica (Neem), Bacopa monnieri (Bhrami), Bambusa vulgaris (Bamboo), Basella alba (Malabar Spinach), Brassica Juncea (Indian Mustard), Brassica oleracea (Kohlrabi), Calotropis gigantea (Crown flower_Ekka), Capsicum annuum (Chilly), Cardiospermum halicacabum (Balloon Vine), Carica papaya (Papaya), Carissa Carandas (Karanda), Catharanthus roseus (Catharanthus), Chamaecostus cuspidatus (Insulin), Cinnamomum camphora (Camphor), Citrus limon (Lemon), Citrus medica (herelikai), Coffea arabica (Coffee), Coleus amboinicus (Mexican mint_Doddpathre), Colocasia esculenta (Taro), Coriandrum sativum (Coriander), Cucurbita (Pumpkin), Curcuma longa (Turmeric), Cymbopogon (Lemongrass), Ducati Panigale (Ganigale), Eclipta prostrata (Bringaraja), Eucalyptus globulus Labill (Eucalyptus), Euphorbia hirta (Astma weed), Ficus Auriculata (Roxburgh fig), Ficus Religiosa (Peepal Tree), Gomphrena globosa (Globe Amarnath), Graptophyllum pictum (Caricature), Hibiscus rosa-sinensis (Hibiscus), Hymenaea courbaril (Chakte), Ixora coccinea (Jungle geranium_kepala), Jasminum (Jasmine), Justicia adhatoda (Malabar Nut), Lantana camara (Lantana), Lawsonia inermis (Henna), Leucas aspera (Kambajala), Magnolia champaca (Sampige), Mangifera indica (Mango), Manilkara zapota (Sapota), Mentha (Mint), Momordica dioica (Thumbai_Spiny gourd), Morinda citrifolia (Nooni), Moringa oleifera (Moringa_Drumstick), Muntingia Calabura (Jamaica Cherry-Gasagase), Murraya koenigii (Curry), Neolamarckia cadamba (Burflower-tree_Kasambruga), Nerium oleander (Arali), Nyctanthes arbor-tristis (Parijatha), Ocimum basilicum (kamakasturi), Ocimum tenuiflorum (Tulsi), Papaver somniferum (Poppy seed_Gasagase), Phaseolus vulgaris (Beans), Phyllanthus emblica (Amla), Piper betle (Betel), Piper nigrum (Black pepper), Pisum sativum (Pea), Plectranthus Amboinicus (Mexican Mint), Pongamia pinnata (Pongamia_Honge), Psidium guajava (Guava), Punica granatum (Pomoegranate), Radermachera xylocarpa (Padri), Raphanus sativus (Raddish), Ricinus communis (Castor), Rosa rubiginosa (Rose), Ruta graveolens (Common rue_naagdalli), Santalum Album (Sandalwood), Saraca asoca (Ashoka), Saraca asoca (Seethaashoka), Solanum lycopersicum (Tomato), Solanum nigrum (Blackberry nightshade_Ganike), Spinacia oleracea (Palak(Spinach)), Syzygium Jambos (Rose Apple), Syzygium cumini (Nerale), Tabernaemontana Divaricata (Crape Jasmine), Tagetes (Marigold), Tamarindus indica (Tamarind), Tecoma stans (Tecoma), Tinospora cordifolia (Amruthaballi), Trigonella Foenum-graecum (Fenugreek), Wrightia tinctoria (Badipala), Zingiber officinale (Ginger)), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 6104,
+      "samples_after": 905
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:39:00.804949+00:00",
+    "dataset": "Project-AgML/herbify_herb_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 905,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 228.52,
+    "inference_time_seconds_per_image": 0.252504,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.174344,
+      "precision": 0.176771,
+      "recall": 0.231868,
+      "skipped_samples": 1,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Allium cepa (Onion), Aloe barbadensis miller (Aloevera), Alpinia Galanga (Rasna), Amaranthus Viridis (Arive-Dantu), Andrographis paniculata (Nelavembu), Annona squamosa (Seethapala), Artocarpus heterophyllus (Jackfruit), Azadirachta indica (Neem), Bacopa monnieri (Bhrami), Bambusa vulgaris (Bamboo), Basella alba (Malabar Spinach), Brassica Juncea (Indian Mustard), Brassica oleracea (Kohlrabi), Calotropis gigantea (Crown flower_Ekka), Capsicum annuum (Chilly), Cardiospermum halicacabum (Balloon Vine), Carica papaya (Papaya), Carissa Carandas (Karanda), Catharanthus roseus (Catharanthus), Chamaecostus cuspidatus (Insulin), Cinnamomum camphora (Camphor), Citrus limon (Lemon), Citrus medica (herelikai), Coffea arabica (Coffee), Coleus amboinicus (Mexican mint_Doddpathre), Colocasia esculenta (Taro), Coriandrum sativum (Coriander), Cucurbita (Pumpkin), Curcuma longa (Turmeric), Cymbopogon (Lemongrass), Ducati Panigale (Ganigale), Eclipta prostrata (Bringaraja), Eucalyptus globulus Labill (Eucalyptus), Euphorbia hirta (Astma weed), Ficus Auriculata (Roxburgh fig), Ficus Religiosa (Peepal Tree), Gomphrena globosa (Globe Amarnath), Graptophyllum pictum (Caricature), Hibiscus rosa-sinensis (Hibiscus), Hymenaea courbaril (Chakte), Ixora coccinea (Jungle geranium_kepala), Jasminum (Jasmine), Justicia adhatoda (Malabar Nut), Lantana camara (Lantana), Lawsonia inermis (Henna), Leucas aspera (Kambajala), Magnolia champaca (Sampige), Mangifera indica (Mango), Manilkara zapota (Sapota), Mentha (Mint), Momordica dioica (Thumbai_Spiny gourd), Morinda citrifolia (Nooni), Moringa oleifera (Moringa_Drumstick), Muntingia Calabura (Jamaica Cherry-Gasagase), Murraya koenigii (Curry), Neolamarckia cadamba (Burflower-tree_Kasambruga), Nerium oleander (Arali), Nyctanthes arbor-tristis (Parijatha), Ocimum basilicum (kamakasturi), Ocimum tenuiflorum (Tulsi), Papaver somniferum (Poppy seed_Gasagase), Phaseolus vulgaris (Beans), Phyllanthus emblica (Amla), Piper betle (Betel), Piper nigrum (Black pepper), Pisum sativum (Pea), Plectranthus Amboinicus (Mexican Mint), Pongamia pinnata (Pongamia_Honge), Psidium guajava (Guava), Punica granatum (Pomoegranate), Radermachera xylocarpa (Padri), Raphanus sativus (Raddish), Ricinus communis (Castor), Rosa rubiginosa (Rose), Ruta graveolens (Common rue_naagdalli), Santalum Album (Sandalwood), Saraca asoca (Ashoka), Saraca asoca (Seethaashoka), Solanum lycopersicum (Tomato), Solanum nigrum (Blackberry nightshade_Ganike), Spinacia oleracea (Palak(Spinach)), Syzygium Jambos (Rose Apple), Syzygium cumini (Nerale), Tabernaemontana Divaricata (Crape Jasmine), Tagetes (Marigold), Tamarindus indica (Tamarind), Tecoma stans (Tecoma), Tinospora cordifolia (Amruthaballi), Trigonella Foenum-graecum (Fenugreek), Wrightia tinctoria (Badipala), Zingiber officinale (Ginger). Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Allium cepa (Onion), Aloe barbadensis miller (Aloevera), Alpinia Galanga (Rasna), Amaranthus Viridis (Arive-Dantu), Andrographis paniculata (Nelavembu), Annona squamosa (Seethapala), Artocarpus heterophyllus (Jackfruit), Azadirachta indica (Neem), Bacopa monnieri (Bhrami), Bambusa vulgaris (Bamboo), Basella alba (Malabar Spinach), Brassica Juncea (Indian Mustard), Brassica oleracea (Kohlrabi), Calotropis gigantea (Crown flower_Ekka), Capsicum annuum (Chilly), Cardiospermum halicacabum (Balloon Vine), Carica papaya (Papaya), Carissa Carandas (Karanda), Catharanthus roseus (Catharanthus), Chamaecostus cuspidatus (Insulin), Cinnamomum camphora (Camphor), Citrus limon (Lemon), Citrus medica (herelikai), Coffea arabica (Coffee), Coleus amboinicus (Mexican mint_Doddpathre), Colocasia esculenta (Taro), Coriandrum sativum (Coriander), Cucurbita (Pumpkin), Curcuma longa (Turmeric), Cymbopogon (Lemongrass), Ducati Panigale (Ganigale), Eclipta prostrata (Bringaraja), Eucalyptus globulus Labill (Eucalyptus), Euphorbia hirta (Astma weed), Ficus Auriculata (Roxburgh fig), Ficus Religiosa (Peepal Tree), Gomphrena globosa (Globe Amarnath), Graptophyllum pictum (Caricature), Hibiscus rosa-sinensis (Hibiscus), Hymenaea courbaril (Chakte), Ixora coccinea (Jungle geranium_kepala), Jasminum (Jasmine), Justicia adhatoda (Malabar Nut), Lantana camara (Lantana), Lawsonia inermis (Henna), Leucas aspera (Kambajala), Magnolia champaca (Sampige), Mangifera indica (Mango), Manilkara zapota (Sapota), Mentha (Mint), Momordica dioica (Thumbai_Spiny gourd), Morinda citrifolia (Nooni), Moringa oleifera (Moringa_Drumstick), Muntingia Calabura (Jamaica Cherry-Gasagase), Murraya koenigii (Curry), Neolamarckia cadamba (Burflower-tree_Kasambruga), Nerium oleander (Arali), Nyctanthes arbor-tristis (Parijatha), Ocimum basilicum (kamakasturi), Ocimum tenuiflorum (Tulsi), Papaver somniferum (Poppy seed_Gasagase), Phaseolus vulgaris (Beans), Phyllanthus emblica (Amla), Piper betle (Betel), Piper nigrum (Black pepper), Pisum sativum (Pea), Plectranthus Amboinicus (Mexican Mint), Pongamia pinnata (Pongamia_Honge), Psidium guajava (Guava), Punica granatum (Pomoegranate), Radermachera xylocarpa (Padri), Raphanus sativus (Raddish), Ricinus communis (Castor), Rosa rubiginosa (Rose), Ruta graveolens (Common rue_naagdalli), Santalum Album (Sandalwood), Saraca asoca (Ashoka), Saraca asoca (Seethaashoka), Solanum lycopersicum (Tomato), Solanum nigrum (Blackberry nightshade_Ganike), Spinacia oleracea (Palak(Spinach)), Syzygium Jambos (Rose Apple), Syzygium cumini (Nerale), Tabernaemontana Divaricata (Crape Jasmine), Tagetes (Marigold), Tamarindus indica (Tamarind), Tecoma stans (Tecoma), Tinospora cordifolia (Amruthaballi), Trigonella Foenum-graecum (Fenugreek), Wrightia tinctoria (Badipala), Zingiber officinale (Ginger)), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 6104,
+      "samples_after": 905
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:41:37.819941+00:00",
+    "dataset": "Project-AgML/herbify_herb_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 905,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 948.06,
+    "inference_time_seconds_per_image": 1.047582,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.159867,
+      "precision": 0.188292,
+      "recall": 0.202551,
+      "skipped_samples": 27,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Allium cepa (Onion), Aloe barbadensis miller (Aloevera), Alpinia Galanga (Rasna), Amaranthus Viridis (Arive-Dantu), Andrographis paniculata (Nelavembu), Annona squamosa (Seethapala), Artocarpus heterophyllus (Jackfruit), Azadirachta indica (Neem), Bacopa monnieri (Bhrami), Bambusa vulgaris (Bamboo), Basella alba (Malabar Spinach), Brassica Juncea (Indian Mustard), Brassica oleracea (Kohlrabi), Calotropis gigantea (Crown flower_Ekka), Capsicum annuum (Chilly), Cardiospermum halicacabum (Balloon Vine), Carica papaya (Papaya), Carissa Carandas (Karanda), Catharanthus roseus (Catharanthus), Chamaecostus cuspidatus (Insulin), Cinnamomum camphora (Camphor), Citrus limon (Lemon), Citrus medica (herelikai), Coffea arabica (Coffee), Coleus amboinicus (Mexican mint_Doddpathre), Colocasia esculenta (Taro), Coriandrum sativum (Coriander), Cucurbita (Pumpkin), Curcuma longa (Turmeric), Cymbopogon (Lemongrass), Ducati Panigale (Ganigale), Eclipta prostrata (Bringaraja), Eucalyptus globulus Labill (Eucalyptus), Euphorbia hirta (Astma weed), Ficus Auriculata (Roxburgh fig), Ficus Religiosa (Peepal Tree), Gomphrena globosa (Globe Amarnath), Graptophyllum pictum (Caricature), Hibiscus rosa-sinensis (Hibiscus), Hymenaea courbaril (Chakte), Ixora coccinea (Jungle geranium_kepala), Jasminum (Jasmine), Justicia adhatoda (Malabar Nut), Lantana camara (Lantana), Lawsonia inermis (Henna), Leucas aspera (Kambajala), Magnolia champaca (Sampige), Mangifera indica (Mango), Manilkara zapota (Sapota), Mentha (Mint), Momordica dioica (Thumbai_Spiny gourd), Morinda citrifolia (Nooni), Moringa oleifera (Moringa_Drumstick), Muntingia Calabura (Jamaica Cherry-Gasagase), Murraya koenigii (Curry), Neolamarckia cadamba (Burflower-tree_Kasambruga), Nerium oleander (Arali), Nyctanthes arbor-tristis (Parijatha), Ocimum basilicum (kamakasturi), Ocimum tenuiflorum (Tulsi), Papaver somniferum (Poppy seed_Gasagase), Phaseolus vulgaris (Beans), Phyllanthus emblica (Amla), Piper betle (Betel), Piper nigrum (Black pepper), Pisum sativum (Pea), Plectranthus Amboinicus (Mexican Mint), Pongamia pinnata (Pongamia_Honge), Psidium guajava (Guava), Punica granatum (Pomoegranate), Radermachera xylocarpa (Padri), Raphanus sativus (Raddish), Ricinus communis (Castor), Rosa rubiginosa (Rose), Ruta graveolens (Common rue_naagdalli), Santalum Album (Sandalwood), Saraca asoca (Ashoka), Saraca asoca (Seethaashoka), Solanum lycopersicum (Tomato), Solanum nigrum (Blackberry nightshade_Ganike), Spinacia oleracea (Palak(Spinach)), Syzygium Jambos (Rose Apple), Syzygium cumini (Nerale), Tabernaemontana Divaricata (Crape Jasmine), Tagetes (Marigold), Tamarindus indica (Tamarind), Tecoma stans (Tecoma), Tinospora cordifolia (Amruthaballi), Trigonella Foenum-graecum (Fenugreek), Wrightia tinctoria (Badipala), Zingiber officinale (Ginger). Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Allium cepa (Onion), Aloe barbadensis miller (Aloevera), Alpinia Galanga (Rasna), Amaranthus Viridis (Arive-Dantu), Andrographis paniculata (Nelavembu), Annona squamosa (Seethapala), Artocarpus heterophyllus (Jackfruit), Azadirachta indica (Neem), Bacopa monnieri (Bhrami), Bambusa vulgaris (Bamboo), Basella alba (Malabar Spinach), Brassica Juncea (Indian Mustard), Brassica oleracea (Kohlrabi), Calotropis gigantea (Crown flower_Ekka), Capsicum annuum (Chilly), Cardiospermum halicacabum (Balloon Vine), Carica papaya (Papaya), Carissa Carandas (Karanda), Catharanthus roseus (Catharanthus), Chamaecostus cuspidatus (Insulin), Cinnamomum camphora (Camphor), Citrus limon (Lemon), Citrus medica (herelikai), Coffea arabica (Coffee), Coleus amboinicus (Mexican mint_Doddpathre), Colocasia esculenta (Taro), Coriandrum sativum (Coriander), Cucurbita (Pumpkin), Curcuma longa (Turmeric), Cymbopogon (Lemongrass), Ducati Panigale (Ganigale), Eclipta prostrata (Bringaraja), Eucalyptus globulus Labill (Eucalyptus), Euphorbia hirta (Astma weed), Ficus Auriculata (Roxburgh fig), Ficus Religiosa (Peepal Tree), Gomphrena globosa (Globe Amarnath), Graptophyllum pictum (Caricature), Hibiscus rosa-sinensis (Hibiscus), Hymenaea courbaril (Chakte), Ixora coccinea (Jungle geranium_kepala), Jasminum (Jasmine), Justicia adhatoda (Malabar Nut), Lantana camara (Lantana), Lawsonia inermis (Henna), Leucas aspera (Kambajala), Magnolia champaca (Sampige), Mangifera indica (Mango), Manilkara zapota (Sapota), Mentha (Mint), Momordica dioica (Thumbai_Spiny gourd), Morinda citrifolia (Nooni), Moringa oleifera (Moringa_Drumstick), Muntingia Calabura (Jamaica Cherry-Gasagase), Murraya koenigii (Curry), Neolamarckia cadamba (Burflower-tree_Kasambruga), Nerium oleander (Arali), Nyctanthes arbor-tristis (Parijatha), Ocimum basilicum (kamakasturi), Ocimum tenuiflorum (Tulsi), Papaver somniferum (Poppy seed_Gasagase), Phaseolus vulgaris (Beans), Phyllanthus emblica (Amla), Piper betle (Betel), Piper nigrum (Black pepper), Pisum sativum (Pea), Plectranthus Amboinicus (Mexican Mint), Pongamia pinnata (Pongamia_Honge), Psidium guajava (Guava), Punica granatum (Pomoegranate), Radermachera xylocarpa (Padri), Raphanus sativus (Raddish), Ricinus communis (Castor), Rosa rubiginosa (Rose), Ruta graveolens (Common rue_naagdalli), Santalum Album (Sandalwood), Saraca asoca (Ashoka), Saraca asoca (Seethaashoka), Solanum lycopersicum (Tomato), Solanum nigrum (Blackberry nightshade_Ganike), Spinacia oleracea (Palak(Spinach)), Syzygium Jambos (Rose Apple), Syzygium cumini (Nerale), Tabernaemontana Divaricata (Crape Jasmine), Tagetes (Marigold), Tamarindus indica (Tamarind), Tecoma stans (Tecoma), Tinospora cordifolia (Amruthaballi), Trigonella Foenum-graecum (Fenugreek), Wrightia tinctoria (Badipala), Zingiber officinale (Ginger)), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 6104,
+      "samples_after": 905
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:21:17.519693+00:00",
+    "dataset": "Project-AgML/herbify_herb_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 905,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 576.8,
+    "inference_time_seconds_per_image": 0.637345,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.142754,
+      "precision": 0.183546,
+      "recall": 0.185165,
+      "skipped_samples": 38,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Allium cepa (Onion), Aloe barbadensis miller (Aloevera), Alpinia Galanga (Rasna), Amaranthus Viridis (Arive-Dantu), Andrographis paniculata (Nelavembu), Annona squamosa (Seethapala), Artocarpus heterophyllus (Jackfruit), Azadirachta indica (Neem), Bacopa monnieri (Bhrami), Bambusa vulgaris (Bamboo), Basella alba (Malabar Spinach), Brassica Juncea (Indian Mustard), Brassica oleracea (Kohlrabi), Calotropis gigantea (Crown flower_Ekka), Capsicum annuum (Chilly), Cardiospermum halicacabum (Balloon Vine), Carica papaya (Papaya), Carissa Carandas (Karanda), Catharanthus roseus (Catharanthus), Chamaecostus cuspidatus (Insulin), Cinnamomum camphora (Camphor), Citrus limon (Lemon), Citrus medica (herelikai), Coffea arabica (Coffee), Coleus amboinicus (Mexican mint_Doddpathre), Colocasia esculenta (Taro), Coriandrum sativum (Coriander), Cucurbita (Pumpkin), Curcuma longa (Turmeric), Cymbopogon (Lemongrass), Ducati Panigale (Ganigale), Eclipta prostrata (Bringaraja), Eucalyptus globulus Labill (Eucalyptus), Euphorbia hirta (Astma weed), Ficus Auriculata (Roxburgh fig), Ficus Religiosa (Peepal Tree), Gomphrena globosa (Globe Amarnath), Graptophyllum pictum (Caricature), Hibiscus rosa-sinensis (Hibiscus), Hymenaea courbaril (Chakte), Ixora coccinea (Jungle geranium_kepala), Jasminum (Jasmine), Justicia adhatoda (Malabar Nut), Lantana camara (Lantana), Lawsonia inermis (Henna), Leucas aspera (Kambajala), Magnolia champaca (Sampige), Mangifera indica (Mango), Manilkara zapota (Sapota), Mentha (Mint), Momordica dioica (Thumbai_Spiny gourd), Morinda citrifolia (Nooni), Moringa oleifera (Moringa_Drumstick), Muntingia Calabura (Jamaica Cherry-Gasagase), Murraya koenigii (Curry), Neolamarckia cadamba (Burflower-tree_Kasambruga), Nerium oleander (Arali), Nyctanthes arbor-tristis (Parijatha), Ocimum basilicum (kamakasturi), Ocimum tenuiflorum (Tulsi), Papaver somniferum (Poppy seed_Gasagase), Phaseolus vulgaris (Beans), Phyllanthus emblica (Amla), Piper betle (Betel), Piper nigrum (Black pepper), Pisum sativum (Pea), Plectranthus Amboinicus (Mexican Mint), Pongamia pinnata (Pongamia_Honge), Psidium guajava (Guava), Punica granatum (Pomoegranate), Radermachera xylocarpa (Padri), Raphanus sativus (Raddish), Ricinus communis (Castor), Rosa rubiginosa (Rose), Ruta graveolens (Common rue_naagdalli), Santalum Album (Sandalwood), Saraca asoca (Ashoka), Saraca asoca (Seethaashoka), Solanum lycopersicum (Tomato), Solanum nigrum (Blackberry nightshade_Ganike), Spinacia oleracea (Palak(Spinach)), Syzygium Jambos (Rose Apple), Syzygium cumini (Nerale), Tabernaemontana Divaricata (Crape Jasmine), Tagetes (Marigold), Tamarindus indica (Tamarind), Tecoma stans (Tecoma), Tinospora cordifolia (Amruthaballi), Trigonella Foenum-graecum (Fenugreek), Wrightia tinctoria (Badipala), Zingiber officinale (Ginger). Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Allium cepa (Onion), Aloe barbadensis miller (Aloevera), Alpinia Galanga (Rasna), Amaranthus Viridis (Arive-Dantu), Andrographis paniculata (Nelavembu), Annona squamosa (Seethapala), Artocarpus heterophyllus (Jackfruit), Azadirachta indica (Neem), Bacopa monnieri (Bhrami), Bambusa vulgaris (Bamboo), Basella alba (Malabar Spinach), Brassica Juncea (Indian Mustard), Brassica oleracea (Kohlrabi), Calotropis gigantea (Crown flower_Ekka), Capsicum annuum (Chilly), Cardiospermum halicacabum (Balloon Vine), Carica papaya (Papaya), Carissa Carandas (Karanda), Catharanthus roseus (Catharanthus), Chamaecostus cuspidatus (Insulin), Cinnamomum camphora (Camphor), Citrus limon (Lemon), Citrus medica (herelikai), Coffea arabica (Coffee), Coleus amboinicus (Mexican mint_Doddpathre), Colocasia esculenta (Taro), Coriandrum sativum (Coriander), Cucurbita (Pumpkin), Curcuma longa (Turmeric), Cymbopogon (Lemongrass), Ducati Panigale (Ganigale), Eclipta prostrata (Bringaraja), Eucalyptus globulus Labill (Eucalyptus), Euphorbia hirta (Astma weed), Ficus Auriculata (Roxburgh fig), Ficus Religiosa (Peepal Tree), Gomphrena globosa (Globe Amarnath), Graptophyllum pictum (Caricature), Hibiscus rosa-sinensis (Hibiscus), Hymenaea courbaril (Chakte), Ixora coccinea (Jungle geranium_kepala), Jasminum (Jasmine), Justicia adhatoda (Malabar Nut), Lantana camara (Lantana), Lawsonia inermis (Henna), Leucas aspera (Kambajala), Magnolia champaca (Sampige), Mangifera indica (Mango), Manilkara zapota (Sapota), Mentha (Mint), Momordica dioica (Thumbai_Spiny gourd), Morinda citrifolia (Nooni), Moringa oleifera (Moringa_Drumstick), Muntingia Calabura (Jamaica Cherry-Gasagase), Murraya koenigii (Curry), Neolamarckia cadamba (Burflower-tree_Kasambruga), Nerium oleander (Arali), Nyctanthes arbor-tristis (Parijatha), Ocimum basilicum (kamakasturi), Ocimum tenuiflorum (Tulsi), Papaver somniferum (Poppy seed_Gasagase), Phaseolus vulgaris (Beans), Phyllanthus emblica (Amla), Piper betle (Betel), Piper nigrum (Black pepper), Pisum sativum (Pea), Plectranthus Amboinicus (Mexican Mint), Pongamia pinnata (Pongamia_Honge), Psidium guajava (Guava), Punica granatum (Pomoegranate), Radermachera xylocarpa (Padri), Raphanus sativus (Raddish), Ricinus communis (Castor), Rosa rubiginosa (Rose), Ruta graveolens (Common rue_naagdalli), Santalum Album (Sandalwood), Saraca asoca (Ashoka), Saraca asoca (Seethaashoka), Solanum lycopersicum (Tomato), Solanum nigrum (Blackberry nightshade_Ganike), Spinacia oleracea (Palak(Spinach)), Syzygium Jambos (Rose Apple), Syzygium cumini (Nerale), Tabernaemontana Divaricata (Crape Jasmine), Tagetes (Marigold), Tamarindus indica (Tamarind), Tecoma stans (Tecoma), Tinospora cordifolia (Amruthaballi), Trigonella Foenum-graecum (Fenugreek), Wrightia tinctoria (Badipala), Zingiber officinale (Ginger)), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 6104,
+      "samples_after": 905
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:36:11.274976+00:00",
+    "dataset": "Project-AgML/herbify_herb_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 905,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 186.19,
+    "inference_time_seconds_per_image": 0.20574,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.059887,
+      "precision": 0.103312,
+      "recall": 0.068132,
+      "skipped_samples": 5,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: Allium cepa (Onion), Aloe barbadensis miller (Aloevera), Alpinia Galanga (Rasna), Amaranthus Viridis (Arive-Dantu), Andrographis paniculata (Nelavembu), Annona squamosa (Seethapala), Artocarpus heterophyllus (Jackfruit), Azadirachta indica (Neem), Bacopa monnieri (Bhrami), Bambusa vulgaris (Bamboo), Basella alba (Malabar Spinach), Brassica Juncea (Indian Mustard), Brassica oleracea (Kohlrabi), Calotropis gigantea (Crown flower_Ekka), Capsicum annuum (Chilly), Cardiospermum halicacabum (Balloon Vine), Carica papaya (Papaya), Carissa Carandas (Karanda), Catharanthus roseus (Catharanthus), Chamaecostus cuspidatus (Insulin), Cinnamomum camphora (Camphor), Citrus limon (Lemon), Citrus medica (herelikai), Coffea arabica (Coffee), Coleus amboinicus (Mexican mint_Doddpathre), Colocasia esculenta (Taro), Coriandrum sativum (Coriander), Cucurbita (Pumpkin), Curcuma longa (Turmeric), Cymbopogon (Lemongrass), Ducati Panigale (Ganigale), Eclipta prostrata (Bringaraja), Eucalyptus globulus Labill (Eucalyptus), Euphorbia hirta (Astma weed), Ficus Auriculata (Roxburgh fig), Ficus Religiosa (Peepal Tree), Gomphrena globosa (Globe Amarnath), Graptophyllum pictum (Caricature), Hibiscus rosa-sinensis (Hibiscus), Hymenaea courbaril (Chakte), Ixora coccinea (Jungle geranium_kepala), Jasminum (Jasmine), Justicia adhatoda (Malabar Nut), Lantana camara (Lantana), Lawsonia inermis (Henna), Leucas aspera (Kambajala), Magnolia champaca (Sampige), Mangifera indica (Mango), Manilkara zapota (Sapota), Mentha (Mint), Momordica dioica (Thumbai_Spiny gourd), Morinda citrifolia (Nooni), Moringa oleifera (Moringa_Drumstick), Muntingia Calabura (Jamaica Cherry-Gasagase), Murraya koenigii (Curry), Neolamarckia cadamba (Burflower-tree_Kasambruga), Nerium oleander (Arali), Nyctanthes arbor-tristis (Parijatha), Ocimum basilicum (kamakasturi), Ocimum tenuiflorum (Tulsi), Papaver somniferum (Poppy seed_Gasagase), Phaseolus vulgaris (Beans), Phyllanthus emblica (Amla), Piper betle (Betel), Piper nigrum (Black pepper), Pisum sativum (Pea), Plectranthus Amboinicus (Mexican Mint), Pongamia pinnata (Pongamia_Honge), Psidium guajava (Guava), Punica granatum (Pomoegranate), Radermachera xylocarpa (Padri), Raphanus sativus (Raddish), Ricinus communis (Castor), Rosa rubiginosa (Rose), Ruta graveolens (Common rue_naagdalli), Santalum Album (Sandalwood), Saraca asoca (Ashoka), Saraca asoca (Seethaashoka), Solanum lycopersicum (Tomato), Solanum nigrum (Blackberry nightshade_Ganike), Spinacia oleracea (Palak(Spinach)), Syzygium Jambos (Rose Apple), Syzygium cumini (Nerale), Tabernaemontana Divaricata (Crape Jasmine), Tagetes (Marigold), Tamarindus indica (Tamarind), Tecoma stans (Tecoma), Tinospora cordifolia (Amruthaballi), Trigonella Foenum-graecum (Fenugreek), Wrightia tinctoria (Badipala), Zingiber officinale (Ginger). Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Allium cepa (Onion), Aloe barbadensis miller (Aloevera), Alpinia Galanga (Rasna), Amaranthus Viridis (Arive-Dantu), Andrographis paniculata (Nelavembu), Annona squamosa (Seethapala), Artocarpus heterophyllus (Jackfruit), Azadirachta indica (Neem), Bacopa monnieri (Bhrami), Bambusa vulgaris (Bamboo), Basella alba (Malabar Spinach), Brassica Juncea (Indian Mustard), Brassica oleracea (Kohlrabi), Calotropis gigantea (Crown flower_Ekka), Capsicum annuum (Chilly), Cardiospermum halicacabum (Balloon Vine), Carica papaya (Papaya), Carissa Carandas (Karanda), Catharanthus roseus (Catharanthus), Chamaecostus cuspidatus (Insulin), Cinnamomum camphora (Camphor), Citrus limon (Lemon), Citrus medica (herelikai), Coffea arabica (Coffee), Coleus amboinicus (Mexican mint_Doddpathre), Colocasia esculenta (Taro), Coriandrum sativum (Coriander), Cucurbita (Pumpkin), Curcuma longa (Turmeric), Cymbopogon (Lemongrass), Ducati Panigale (Ganigale), Eclipta prostrata (Bringaraja), Eucalyptus globulus Labill (Eucalyptus), Euphorbia hirta (Astma weed), Ficus Auriculata (Roxburgh fig), Ficus Religiosa (Peepal Tree), Gomphrena globosa (Globe Amarnath), Graptophyllum pictum (Caricature), Hibiscus rosa-sinensis (Hibiscus), Hymenaea courbaril (Chakte), Ixora coccinea (Jungle geranium_kepala), Jasminum (Jasmine), Justicia adhatoda (Malabar Nut), Lantana camara (Lantana), Lawsonia inermis (Henna), Leucas aspera (Kambajala), Magnolia champaca (Sampige), Mangifera indica (Mango), Manilkara zapota (Sapota), Mentha (Mint), Momordica dioica (Thumbai_Spiny gourd), Morinda citrifolia (Nooni), Moringa oleifera (Moringa_Drumstick), Muntingia Calabura (Jamaica Cherry-Gasagase), Murraya koenigii (Curry), Neolamarckia cadamba (Burflower-tree_Kasambruga), Nerium oleander (Arali), Nyctanthes arbor-tristis (Parijatha), Ocimum basilicum (kamakasturi), Ocimum tenuiflorum (Tulsi), Papaver somniferum (Poppy seed_Gasagase), Phaseolus vulgaris (Beans), Phyllanthus emblica (Amla), Piper betle (Betel), Piper nigrum (Black pepper), Pisum sativum (Pea), Plectranthus Amboinicus (Mexican Mint), Pongamia pinnata (Pongamia_Honge), Psidium guajava (Guava), Punica granatum (Pomoegranate), Radermachera xylocarpa (Padri), Raphanus sativus (Raddish), Ricinus communis (Castor), Rosa rubiginosa (Rose), Ruta graveolens (Common rue_naagdalli), Santalum Album (Sandalwood), Saraca asoca (Ashoka), Saraca asoca (Seethaashoka), Solanum lycopersicum (Tomato), Solanum nigrum (Blackberry nightshade_Ganike), Spinacia oleracea (Palak(Spinach)), Syzygium Jambos (Rose Apple), Syzygium cumini (Nerale), Tabernaemontana Divaricata (Crape Jasmine), Tagetes (Marigold), Tamarindus indica (Tamarind), Tecoma stans (Tecoma), Tinospora cordifolia (Amruthaballi), Trigonella Foenum-graecum (Fenugreek), Wrightia tinctoria (Badipala), Zingiber officinale (Ginger)), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 6104,
+      "samples_after": 905
+    }
+  }
+]

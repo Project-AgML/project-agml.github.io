@@ -25,5 +25,399 @@
       "skipped_samples": 0
     },
     "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Caterpillar_Semilooper_Pest, Frog_Leaf_Eye, Healthy, Mosaic, Rust, Spectoria_Brown_Spot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Caterpillar_Semilooper_Pest, Frog_Leaf_Eye, Healthy, Mosaic, Rust, Spectoria_Brown_Spot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
+  },
+  {
+    "timestamp": "2026-12-01T16:27:42.948075+00:00",
+    "dataset": "Project-AgML/MH_SoyaHealthVision_disease_classification_leaf",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 10.19,
+    "inference_time_seconds_per_image": 0.169791,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.113039,
+      "precision": 0.108583,
+      "recall": 0.183333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2782,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:27:56.144292+00:00",
+    "dataset": "Project-AgML/MH_SoyaHealthVision_disease_classification_leaf",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 8.33,
+    "inference_time_seconds_per_image": 0.13889,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.049751,
+      "precision": 0.02924,
+      "recall": 0.166667
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2782,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:28:11.425642+00:00",
+    "dataset": "Project-AgML/MH_SoyaHealthVision_disease_classification_leaf",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 10.0,
+    "inference_time_seconds_per_image": 0.166585,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.113604,
+      "precision": 0.115385,
+      "recall": 0.183333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2782,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:39:40.896162+00:00",
+    "dataset": "Project-AgML/MH_SoyaHealthVision_disease_classification_leaf",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 11.11,
+    "inference_time_seconds_per_image": 0.185181,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.154824,
+      "precision": 0.133258,
+      "recall": 0.233333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2782,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:08:45.860493+00:00",
+    "dataset": "Project-AgML/MH_SoyaHealthVision_disease_classification_leaf",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 7.1,
+    "inference_time_seconds_per_image": 0.118304,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.05848,
+      "precision": 0.035461,
+      "recall": 0.166667
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2782,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-03T05:20:15.756004+00:00",
+    "dataset": "Project-AgML/MH_SoyaHealthVision_disease_classification_leaf",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 114.11,
+    "inference_time_seconds_per_image": 1.901758,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.349723,
+      "precision": 0.394788,
+      "recall": 0.374074,
+      "skipped_samples": 1,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Caterpillar_Semilooper_Pest, Frog_Leaf_Eye, Healthy, Mosaic, Rust, Spectoria_Brown_Spot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Caterpillar_Semilooper_Pest, Frog_Leaf_Eye, Healthy, Mosaic, Rust, Spectoria_Brown_Spot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2782,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-07T02:43:25.490288+00:00",
+    "dataset": "Project-AgML/MH_SoyaHealthVision_disease_classification_leaf",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 147.5,
+    "inference_time_seconds_per_image": 2.458358,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.299348,
+      "precision": 0.292398,
+      "recall": 0.35,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Caterpillar_Semilooper_Pest, Frog_Leaf_Eye, Healthy, Mosaic, Rust, Spectoria_Brown_Spot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Caterpillar_Semilooper_Pest, Frog_Leaf_Eye, Healthy, Mosaic, Rust, Spectoria_Brown_Spot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2782,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-07T02:55:38.602096+00:00",
+    "dataset": "Project-AgML/MH_SoyaHealthVision_disease_classification_leaf",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 10.46,
+    "inference_time_seconds_per_image": 0.174282,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.337762,
+      "precision": 0.307692,
+      "recall": 0.4,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Caterpillar_Semilooper_Pest, Frog_Leaf_Eye, Healthy, Mosaic, Rust, Spectoria_Brown_Spot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Caterpillar_Semilooper_Pest, Frog_Leaf_Eye, Healthy, Mosaic, Rust, Spectoria_Brown_Spot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2782,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:39:19.825334+00:00",
+    "dataset": "Project-AgML/MH_SoyaHealthVision_disease_classification_leaf",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 17.31,
+    "inference_time_seconds_per_image": 0.288568,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.351191,
+      "precision": 0.407934,
+      "recall": 0.416667,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: Caterpillar_Semilooper_Pest, Frog_Leaf_Eye, Healthy, Mosaic, Rust, Spectoria_Brown_Spot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Caterpillar_Semilooper_Pest, Frog_Leaf_Eye, Healthy, Mosaic, Rust, Spectoria_Brown_Spot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2782,
+      "samples_after": 60
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:49:14.821439+00:00",
+    "dataset": "Project-AgML/MH_SoyaHealthVision_disease_classification_leaf",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 60,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 39.15,
+    "inference_time_seconds_per_image": 0.652459,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.344115,
+      "precision": 0.359677,
+      "recall": 0.4,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Caterpillar_Semilooper_Pest, Frog_Leaf_Eye, Healthy, Mosaic, Rust, Spectoria_Brown_Spot. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Caterpillar_Semilooper_Pest, Frog_Leaf_Eye, Healthy, Mosaic, Rust, Spectoria_Brown_Spot), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2782,
+      "samples_after": 60
+    }
   }
 ]

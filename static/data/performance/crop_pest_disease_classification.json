@@ -1,0 +1,436 @@
+[
+  {
+    "timestamp": "2026-12-01T05:13:30.937987+00:00",
+    "dataset": "Project-AgML/crop_pest_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 180,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 27.66,
+    "inference_time_seconds_per_image": 0.153641,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.299203,
+      "precision": 0.287399,
+      "recall": 0.355556,
+      "skipped_samples": 1,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: anthracnose, bacterial blight, brown spot, fall armyworm, grasshoper, green mite, gumosis, healthy, leaf beetle, leaf blight, leaf curl, leaf miner, leaf spot, mosaic, red rust, septoria leaf spot, streak virus, verticulium wilt. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: anthracnose, bacterial blight, brown spot, fall armyworm, grasshoper, green mite, gumosis, healthy, leaf beetle, leaf blight, leaf curl, leaf miner, leaf spot, mosaic, red rust, septoria leaf spot, streak virus, verticulium wilt), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 25170,
+      "samples_after": 180
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:14:40.983026+00:00",
+    "dataset": "Project-AgML/crop_pest_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 180,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.84,
+    "inference_time_seconds_per_image": 0.015782,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.130083,
+      "precision": 0.128073,
+      "recall": 0.172222
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 25170,
+      "samples_after": 180
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:14:51.968015+00:00",
+    "dataset": "Project-AgML/crop_pest_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 180,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.64,
+    "inference_time_seconds_per_image": 0.003536,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.229748,
+      "precision": 0.218334,
+      "recall": 0.272222
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 25170,
+      "samples_after": 180
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:15:04.912377+00:00",
+    "dataset": "Project-AgML/crop_pest_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 180,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.2,
+    "inference_time_seconds_per_image": 0.012198,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.231106,
+      "precision": 0.252768,
+      "recall": 0.255556
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 25170,
+      "samples_after": 180
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:58:29.174014+00:00",
+    "dataset": "Project-AgML/crop_pest_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 180,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 4.64,
+    "inference_time_seconds_per_image": 0.025804,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.145348,
+      "precision": 0.146895,
+      "recall": 0.172222
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 25170,
+      "samples_after": 180
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:14:03.112248+00:00",
+    "dataset": "Project-AgML/crop_pest_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 180,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.9,
+    "inference_time_seconds_per_image": 0.005005,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.212851,
+      "precision": 0.205897,
+      "recall": 0.25
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 25170,
+      "samples_after": 180
+    }
+  },
+  {
+    "timestamp": "2026-12-03T00:49:22.075527+00:00",
+    "dataset": "Project-AgML/crop_pest_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 180,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 71.88,
+    "inference_time_seconds_per_image": 0.399332,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.34342,
+      "precision": 0.369559,
+      "recall": 0.376896,
+      "skipped_samples": 14,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: anthracnose, bacterial blight, brown spot, fall armyworm, grasshoper, green mite, gumosis, healthy, leaf beetle, leaf blight, leaf curl, leaf miner, leaf spot, mosaic, red rust, septoria leaf spot, streak virus, verticulium wilt. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: anthracnose, bacterial blight, brown spot, fall armyworm, grasshoper, green mite, gumosis, healthy, leaf beetle, leaf blight, leaf curl, leaf miner, leaf spot, mosaic, red rust, septoria leaf spot, streak virus, verticulium wilt), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 25170,
+      "samples_after": 180
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:33:01.797067+00:00",
+    "dataset": "Project-AgML/crop_pest_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 180,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 13.07,
+    "inference_time_seconds_per_image": 0.072609,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.155538,
+      "precision": 0.176882,
+      "recall": 0.216667,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: anthracnose, bacterial blight, brown spot, fall armyworm, grasshoper, green mite, gumosis, healthy, leaf beetle, leaf blight, leaf curl, leaf miner, leaf spot, mosaic, red rust, septoria leaf spot, streak virus, verticulium wilt. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: anthracnose, bacterial blight, brown spot, fall armyworm, grasshoper, green mite, gumosis, healthy, leaf beetle, leaf blight, leaf curl, leaf miner, leaf spot, mosaic, red rust, septoria leaf spot, streak virus, verticulium wilt), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 25170,
+      "samples_after": 180
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:34:09.857045+00:00",
+    "dataset": "Project-AgML/crop_pest_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 180,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 22.68,
+    "inference_time_seconds_per_image": 0.126023,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.330482,
+      "precision": 0.349993,
+      "recall": 0.372222,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: anthracnose, bacterial blight, brown spot, fall armyworm, grasshoper, green mite, gumosis, healthy, leaf beetle, leaf blight, leaf curl, leaf miner, leaf spot, mosaic, red rust, septoria leaf spot, streak virus, verticulium wilt. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: anthracnose, bacterial blight, brown spot, fall armyworm, grasshoper, green mite, gumosis, healthy, leaf beetle, leaf blight, leaf curl, leaf miner, leaf spot, mosaic, red rust, septoria leaf spot, streak virus, verticulium wilt), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 25170,
+      "samples_after": 180
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:07:03.453894+00:00",
+    "dataset": "Project-AgML/crop_pest_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 180,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 10.74,
+    "inference_time_seconds_per_image": 0.059645,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.194164,
+      "precision": 0.245144,
+      "recall": 0.227778,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: anthracnose, bacterial blight, brown spot, fall armyworm, grasshoper, green mite, gumosis, healthy, leaf beetle, leaf blight, leaf curl, leaf miner, leaf spot, mosaic, red rust, septoria leaf spot, streak virus, verticulium wilt. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: anthracnose, bacterial blight, brown spot, fall armyworm, grasshoper, green mite, gumosis, healthy, leaf beetle, leaf blight, leaf curl, leaf miner, leaf spot, mosaic, red rust, septoria leaf spot, streak virus, verticulium wilt), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 25170,
+      "samples_after": 180
+    }
+  },
+  {
+    "timestamp": "2026-12-15T02:16:18.688865+00:00",
+    "dataset": "Project-AgML/crop_pest_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 180,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 54.02,
+    "inference_time_seconds_per_image": 0.300134,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.342812,
+      "precision": 0.375204,
+      "recall": 0.4,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: anthracnose, bacterial blight, brown spot, fall armyworm, grasshoper, green mite, gumosis, healthy, leaf beetle, leaf blight, leaf curl, leaf miner, leaf spot, mosaic, red rust, septoria leaf spot, streak virus, verticulium wilt. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: anthracnose, bacterial blight, brown spot, fall armyworm, grasshoper, green mite, gumosis, healthy, leaf beetle, leaf blight, leaf curl, leaf miner, leaf spot, mosaic, red rust, septoria leaf spot, streak virus, verticulium wilt), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 25170,
+      "samples_after": 180
+    }
+  }
+]

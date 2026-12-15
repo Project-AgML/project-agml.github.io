@@ -27,5 +27,1555 @@
       "false_negatives": 690
     },
     "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the Early-Turning, Green, Late-Turning, Red, Turning, White. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: Early-Turning, Green, Late-Turning, Red, Turning, White). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=32. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by."
+  },
+  {
+    "timestamp": "2026-12-01T10:25:53.083207+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 22.02,
+    "inference_time_seconds_per_image": 2.201622,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.407407,
+      "recall_at_iou50": 0.37931,
+      "f1_at_iou50": 0.392857,
+      "true_positives": 11,
+      "false_positives": 16,
+      "false_negatives": 18
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the Early-Turning, Green, Late-Turning, Red, Turning, White. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: Early-Turning, Green, Late-Turning, Red, Turning, White). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:12:04.223672+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.17,
+    "inference_time_seconds_per_image": 0.516779,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.070216,
+      "mAP_50": 0.106546,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:12:10.190429+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "IDEA-Research/grounding-dino-base",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.02,
+    "inference_time_seconds_per_image": 0.302311,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.08412,
+      "mAP_50": 0.144805,
+      "precision_at_iou50": 0.2,
+      "recall_at_iou50": 0.241379,
+      "f1_at_iou50": 0.21875
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:12:18.201813+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8s-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 7.26,
+    "inference_time_seconds_per_image": 0.72562,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.197906,
+      "mAP_50": 0.273309,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:12:25.381886+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.79,
+    "inference_time_seconds_per_image": 0.378729,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.263369,
+      "mAP_50": 0.370241,
+      "precision_at_iou50": 0.180556,
+      "recall_at_iou50": 0.896552,
+      "f1_at_iou50": 0.300578
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=strawberry).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:12:30.642317+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "IDEA-Research/grounding-dino-base",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.33,
+    "inference_time_seconds_per_image": 0.233152,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.08412,
+      "mAP_50": 0.144805,
+      "precision_at_iou50": 0.2,
+      "recall_at_iou50": 0.241379,
+      "f1_at_iou50": 0.21875
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=strawberry).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T04:12:34.360543+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8s-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.11,
+    "inference_time_seconds_per_image": 0.310744,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.173336,
+      "mAP_50": 0.239835,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=strawberry).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:26:17.546281+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 25.17,
+    "inference_time_seconds_per_image": 2.5167,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.060732,
+      "mAP_50": 0.093143,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:26:33.032923+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8l-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 14.69,
+    "inference_time_seconds_per_image": 1.468791,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.087353,
+      "mAP_50": 0.118891,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:26:35.667485+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.58,
+    "inference_time_seconds_per_image": 0.158158,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.081578,
+      "mAP_50": 0.120252,
+      "precision_at_iou50": 0.2,
+      "recall_at_iou50": 0.034483,
+      "f1_at_iou50": 0.058824
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=strawberry).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T05:26:39.781101+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolov8l-worldv2.pt",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 3.47,
+    "inference_time_seconds_per_image": 0.347285,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.189625,
+      "mAP_50": 0.23881,
+      "precision_at_iou50": 0.5,
+      "recall_at_iou50": 0.137931,
+      "f1_at_iou50": 0.216216
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=strawberry).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:49:31.878737+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/sam3",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 11.41,
+    "inference_time_seconds_per_image": 1.141434,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.117066,
+      "mAP_50": 0.162097,
+      "precision_at_iou50": 0.111111,
+      "recall_at_iou50": 0.206897,
+      "f1_at_iou50": 0.144578
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:49:43.286428+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/sam3",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 8.35,
+    "inference_time_seconds_per_image": 0.834802,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.202681,
+      "mAP_50": 0.281245,
+      "precision_at_iou50": 0.059701,
+      "recall_at_iou50": 0.965517,
+      "f1_at_iou50": 0.11245
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=strawberry).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:09:29.218259+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.9,
+    "inference_time_seconds_per_image": 0.190276,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.010143,
+      "mAP_50": 0.015615,
+      "precision_at_iou50": 0.3,
+      "recall_at_iou50": 0.107143,
+      "f1_at_iou50": 0.157895
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.06s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.06,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:09:31.906669+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.99,
+    "inference_time_seconds_per_image": 0.198596,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.175022,
+      "mAP_50": 0.262155,
+      "precision_at_iou50": 0.283019,
+      "recall_at_iou50": 0.365854,
+      "f1_at_iou50": 0.319149
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=9 across 4 class(es), seed=42, embed_time=0.547s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 9,
+      "num_classes": 4,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.547,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:09:34.984519+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11l-seg.pt",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 2.37,
+    "inference_time_seconds_per_image": 0.236684,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.227888,
+      "mAP_50": 0.315518,
+      "precision_at_iou50": 0.310345,
+      "recall_at_iou50": 0.409091,
+      "f1_at_iou50": 0.352941
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=13 across 5 class(es), seed=42, embed_time=0.787s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 13,
+      "num_classes": 5,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.787,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:11:29.024258+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 5.18,
+    "inference_time_seconds_per_image": 0.518039,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.092403,
+      "mAP_50": 0.13777,
+      "precision_at_iou50": 0.0,
+      "recall_at_iou50": 0.0,
+      "f1_at_iou50": 0.0
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:11:35.404081+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "yes",
+    "prompt_strategy": "botanical_grammar",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 3.46,
+    "inference_time_seconds_per_image": 0.346134,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.253191,
+      "mAP_50": 0.371199,
+      "precision_at_iou50": 0.132979,
+      "recall_at_iou50": 0.862069,
+      "f1_at_iou50": 0.230415
+    },
+    "notes": "Prompt strategy: botanical_grammar (arXiv:2604.09920; crop=strawberry).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:28:34.693731+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.91,
+    "inference_time_seconds_per_image": 0.091252,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.026525,
+      "mAP_50": 0.037429,
+      "precision_at_iou50": 0.272727,
+      "recall_at_iou50": 0.107143,
+      "f1_at_iou50": 0.153846
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.042s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.042,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:28:36.642910+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 1.33,
+    "inference_time_seconds_per_image": 0.133134,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.175923,
+      "mAP_50": 0.242208,
+      "precision_at_iou50": 0.375,
+      "recall_at_iou50": 0.292683,
+      "f1_at_iou50": 0.328767
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=9 across 4 class(es), seed=42, embed_time=0.365s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 9,
+      "num_classes": 4,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.365,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:28:38.825683+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yoloe-11m-seg.pt",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 1.57,
+    "inference_time_seconds_per_image": 0.157418,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.257552,
+      "mAP_50": 0.337427,
+      "precision_at_iou50": 0.580645,
+      "recall_at_iou50": 0.409091,
+      "f1_at_iou50": 0.48
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=13 across 5 class(es), seed=42, embed_time=0.529s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 13,
+      "num_classes": 5,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.529,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:40:00.447997+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 2.62,
+    "inference_time_seconds_per_image": 0.262091,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.01096,
+      "mAP_50": 0.014139,
+      "precision_at_iou50": 0.041885,
+      "recall_at_iou50": 0.285714,
+      "f1_at_iou50": 0.073059
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.012s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.012,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:40:05.798419+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 2.77,
+    "inference_time_seconds_per_image": 0.276652,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.173704,
+      "mAP_50": 0.226229,
+      "precision_at_iou50": 0.01649,
+      "recall_at_iou50": 0.682927,
+      "f1_at_iou50": 0.032202
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=9 across 4 class(es), seed=42, embed_time=0.081s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 9,
+      "num_classes": 4,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.081,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:40:11.389966+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-base-patch16-ensemble",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 2.87,
+    "inference_time_seconds_per_image": 0.286651,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.234531,
+      "mAP_50": 0.306376,
+      "precision_at_iou50": 0.013755,
+      "recall_at_iou50": 0.909091,
+      "f1_at_iou50": 0.0271
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=13 across 5 class(es), seed=42, embed_time=0.117s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 13,
+      "num_classes": 5,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.117,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:47:21.177447+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "1-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.34,
+    "inference_time_seconds_per_image": 0.333799,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.043797,
+      "mAP_50": 0.063769,
+      "precision_at_iou50": 0.115702,
+      "recall_at_iou50": 0.5,
+      "f1_at_iou50": 0.187919
+    },
+    "notes": "Visual exemplar prompting (1-exemplar): total_exemplars=1 across 1 class(es), seed=42, embed_time=0.05s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 1,
+      "total_exemplars": 1,
+      "num_classes": 1,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.05,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:47:27.770883+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "3-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.81,
+    "inference_time_seconds_per_image": 0.380944,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.228572,
+      "mAP_50": 0.297408,
+      "precision_at_iou50": 0.034137,
+      "recall_at_iou50": 0.829268,
+      "f1_at_iou50": 0.065574
+    },
+    "notes": "Visual exemplar prompting (3-exemplar): total_exemplars=9 across 4 class(es), seed=42, embed_time=0.494s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 3,
+      "total_exemplars": 9,
+      "num_classes": 4,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.494,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-02T22:47:34.807505+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/owlv2-large-patch14-ensemble",
+    "task": "detection",
+    "result_type": "5-exemplar",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 4.18,
+    "inference_time_seconds_per_image": 0.418152,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "mAP": 0.286683,
+      "mAP_50": 0.385102,
+      "precision_at_iou50": 0.021372,
+      "recall_at_iou50": 0.863636,
+      "f1_at_iou50": 0.041712
+    },
+    "notes": "Visual exemplar prompting (5-exemplar): total_exemplars=13 across 5 class(es), seed=42, embed_time=0.747s (O(1) target inference per image).",
+    "exemplar_prompting": {
+      "mode": "visual-exemplar",
+      "k_exemplars": 5,
+      "total_exemplars": 13,
+      "num_classes": 5,
+      "exemplar_seed": 42,
+      "exemplar_embed_time_seconds": 0.747,
+      "cost_scaling": "O(1) target inference per image"
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:57:10.230580+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "yolo11s.pt",
+    "task": "detection",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.64,
+    "inference_time_seconds_per_image": 0.163558,
+    "train_time_seconds": 21.59,
+    "train_time_seconds_per_image": 2.159,
+    "metrics": {
+      "mAP": 0.245277,
+      "mAP_50": 0.421833,
+      "precision_at_iou50": 0.32,
+      "recall_at_iou50": 0.551724,
+      "f1_at_iou50": 0.405063
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=0.001, weight_decay=0.01, epochs=50, batch_size=8, amp=torch.bfloat16, seed=42, train_samples=10, test_samples=10.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 10,
+      "test_samples": 10,
+      "epochs": 50,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 8,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 21.59
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:05:31.414622+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "PekingU/rtdetr_v2_r101vd",
+    "task": "detection",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.59,
+    "inference_time_seconds_per_image": 0.058864,
+    "train_time_seconds": 19.05,
+    "train_time_seconds_per_image": 1.905,
+    "metrics": {
+      "mAP": 0.016721,
+      "mAP_50": 0.023611,
+      "precision_at_iou50": 0.010101,
+      "recall_at_iou50": 0.034483,
+      "f1_at_iou50": 0.015625
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=4, amp=torch.bfloat16, seed=42, train_samples=10, test_samples=10.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 10,
+      "test_samples": 10,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 4,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 19.05
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:06:52.147449+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 4.66,
+    "inference_time_seconds_per_image": 0.466009,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.166667,
+      "recall_at_iou50": 0.206897,
+      "f1_at_iou50": 0.184615,
+      "true_positives": 6,
+      "false_positives": 30,
+      "false_negatives": 23
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the Early-Turning, Green, Late-Turning, Red, Turning, White. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: Early-Turning, Green, Late-Turning, Red, Turning, White). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:03:56.807899+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 32.18,
+    "inference_time_seconds_per_image": 3.218379,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.444444,
+      "recall_at_iou50": 0.551724,
+      "f1_at_iou50": 0.492308,
+      "true_positives": 16,
+      "false_positives": 20,
+      "false_negatives": 13
+    },
+    "notes": "gemma detection prompt: 'Detect the 2d bounding boxes of the Early-Turning, Green, Late-Turning, Red, Turning, White. Output a JSON list where each entry contains the 2D bounding box in \"box_2d\" and a text label in \"label\" (one of: Early-Turning, Green, Late-Turning, Red, Turning, White). The box_2d coordinates are [y_min, x_min, y_max, x_max], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:46:13.036980+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 39.34,
+    "inference_time_seconds_per_image": 3.934184,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.545455,
+      "recall_at_iou50": 0.62069,
+      "f1_at_iou50": 0.580645,
+      "true_positives": 18,
+      "false_positives": 15,
+      "false_negatives": 11
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the Early-Turning, Green, Late-Turning, Red, Turning, White in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: Early-Turning, Green, Late-Turning, Red, Turning, White). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:00:19.085912+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 76.59,
+    "inference_time_seconds_per_image": 7.658972,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.483871,
+      "recall_at_iou50": 0.517241,
+      "f1_at_iou50": 0.5,
+      "true_positives": 15,
+      "false_positives": 16,
+      "false_negatives": 14
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the Early-Turning, Green, Late-Turning, Red, Turning, White in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: Early-Turning, Green, Late-Turning, Red, Turning, White). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:22:47.733606+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 21.89,
+    "inference_time_seconds_per_image": 2.189065,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.527778,
+      "recall_at_iou50": 0.655172,
+      "f1_at_iou50": 0.584615,
+      "true_positives": 19,
+      "false_positives": 17,
+      "false_negatives": 10
+    },
+    "notes": "qwen detection prompt: 'Locate every instance of the Early-Turning, Green, Late-Turning, Red, Turning, White in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: Early-Turning, Green, Late-Turning, Red, Turning, White). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=12288, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). Vision-tower input resolution (orthogonal to box coordinates) used min_pixels=784, max_pixels=1003520, factor=32 (see resolve_image_processor_config). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:26:40.551316+00:00",
+    "dataset": "Project-AgML/Strawberry-DS_strawberry_detection",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "detection",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 10,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 25.6,
+    "inference_time_seconds_per_image": 2.560395,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "precision_at_iou50": 0.0125,
+      "recall_at_iou50": 0.034483,
+      "f1_at_iou50": 0.018349,
+      "true_positives": 1,
+      "false_positives": 79,
+      "false_negatives": 28
+    },
+    "notes": "kimi_instruct detection prompt: 'Detect every instance of the Early-Turning, Green, Late-Turning, Red, Turning, White in the image. Output a JSON list where each entry contains the bounding box in \"bbox_2d\" and a text label in \"label\" (one of: Early-Turning, Green, Late-Turning, Red, Turning, White). The bbox_2d coordinates are [x1, y1, x2, y2], normalized to 0-1000.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=2048, batch_size=16. Box predictions are normalized to a 0-1000 grid (BOX_SCALE=1000) relative to the original image and rescaled to pixel coordinates before matching (see detections_to_prediction). precision_at_iou50/recall_at_iou50/f1_at_iou50 come from greedy same-class box matching at IoU>=0.5 (see match_detections); no mAP is computed since neither model emits a per-box confidence score to rank predictions by.",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "objects"
+      ],
+      "seed": 42,
+      "samples_before": 247,
+      "samples_after": 10
+    }
   }
 ]

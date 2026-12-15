@@ -1,0 +1,477 @@
+[
+  {
+    "timestamp": "2026-12-01T04:00:17.484193+00:00",
+    "dataset": "Project-AgML/CT_PestNet_crop_pest_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 1020,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 242.68,
+    "inference_time_seconds_per_image": 0.237922,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.091026,
+      "precision": 0.168426,
+      "recall": 0.108824,
+      "skipped_samples": 1,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: rice leaf roller, rice leaf caterpillar, paddy stem maggot, asiatic rice borer, yellow rice borer, rice gall midge, Rice Stemfly, brown plant hopper, white backed plant hopper, small brown plant hopper, rice water weevil, rice leafhopper, grain spreader thrips, rice shell pest, grub, mole cricket, wireworm, white margined moth, black cutworm, large cutworm, yellow cutworm, red spider, corn borer, army worm, aphids, Potosiabre vitarsis, peach borer, english grain aphid, green bug, bird cherry-oataphid, wheat blossom midge, penthaleus major, longlegged spider mite, wheat phloeothrips, wheat sawfly, cerodonta denticornis, beet fly, flea beetle, cabbage army worm, beet army worm, Beet spot flies, meadow moth, beet weevil, sericaorient alismots chulsky, alfalfa weevil, flax budworm, alfalfa plant bug, tarnished plant bug, Locustoidea, lytta polita, legume blister beetle, blister beetle, therioaphis maculata Buckton, odontothrips loti, Thrips, alfalfa seed chalcid, Pieris canidia, Apolygus lucorum, Limacodidae, Viteus vitifoliae, Colomerus vitis, Brevipoalpus lewisi McGregor, oides decempunctata, Polyphagotars onemus latus, Pseudococcus comstocki Kuwana, parathrene regalis, Ampelophaga, Lycorma delicatula, Xylotrechus, Cicadella viridis, Miridae, Trialeurodes vaporariorum, Erythroneura apicalis, Papilio xuthus, Panonchus citri McGregor, Phyllocoptes oleiverus ashmead, Icerya purchasi Maskell, Unaspis yanonensis, Ceroplastes rubens, Chrysomphalus aonidum, Parlatoria zizyphus Lucus, Nipaecoccus vastalor, Aleurocanthus spiniferus, Tetradacus c Bactrocera minax, Dacus dorsalis(Hendel), Bactrocera tsuneonis, Prodenia litura, Adristyrannus, Phyllocnistis citrella Stainton, Toxoptera citricidus, Toxoptera aurantii, Aphis citricola Vander Goot, Scirtothrips dorsalis Hood, Dasineura sp, Lawana imitata Melichar, Salurnis marginella Guerr, Deporaus marginatus Pascoe, Chlumetia transversa, Mango flat beak leafhopper, Rhytidodera bowrinii white, Sternochetus frigidus, Cicadellidae. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: rice leaf roller, rice leaf caterpillar, paddy stem maggot, asiatic rice borer, yellow rice borer, rice gall midge, Rice Stemfly, brown plant hopper, white backed plant hopper, small brown plant hopper, rice water weevil, rice leafhopper, grain spreader thrips, rice shell pest, grub, mole cricket, wireworm, white margined moth, black cutworm, large cutworm, yellow cutworm, red spider, corn borer, army worm, aphids, Potosiabre vitarsis, peach borer, english grain aphid, green bug, bird cherry-oataphid, wheat blossom midge, penthaleus major, longlegged spider mite, wheat phloeothrips, wheat sawfly, cerodonta denticornis, beet fly, flea beetle, cabbage army worm, beet army worm, Beet spot flies, meadow moth, beet weevil, sericaorient alismots chulsky, alfalfa weevil, flax budworm, alfalfa plant bug, tarnished plant bug, Locustoidea, lytta polita, legume blister beetle, blister beetle, therioaphis maculata Buckton, odontothrips loti, Thrips, alfalfa seed chalcid, Pieris canidia, Apolygus lucorum, Limacodidae, Viteus vitifoliae, Colomerus vitis, Brevipoalpus lewisi McGregor, oides decempunctata, Polyphagotars onemus latus, Pseudococcus comstocki Kuwana, parathrene regalis, Ampelophaga, Lycorma delicatula, Xylotrechus, Cicadella viridis, Miridae, Trialeurodes vaporariorum, Erythroneura apicalis, Papilio xuthus, Panonchus citri McGregor, Phyllocoptes oleiverus ashmead, Icerya purchasi Maskell, Unaspis yanonensis, Ceroplastes rubens, Chrysomphalus aonidum, Parlatoria zizyphus Lucus, Nipaecoccus vastalor, Aleurocanthus spiniferus, Tetradacus c Bactrocera minax, Dacus dorsalis(Hendel), Bactrocera tsuneonis, Prodenia litura, Adristyrannus, Phyllocnistis citrella Stainton, Toxoptera citricidus, Toxoptera aurantii, Aphis citricola Vander Goot, Scirtothrips dorsalis Hood, Dasineura sp, Lawana imitata Melichar, Salurnis marginella Guerr, Deporaus marginatus Pascoe, Chlumetia transversa, Mango flat beak leafhopper, Rhytidodera bowrinii white, Sternochetus frigidus, Cicadellidae), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 75222,
+      "samples_after": 1020
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:38:58.140487+00:00",
+    "dataset": "Project-AgML/CT_PestNet_crop_pest_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 1020,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 17.43,
+    "inference_time_seconds_per_image": 0.017088,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.128,
+      "precision": 0.132552,
+      "recall": 0.162745
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 75222,
+      "samples_after": 1020
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:40:22.704278+00:00",
+    "dataset": "Project-AgML/CT_PestNet_crop_pest_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 1020,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 7.55,
+    "inference_time_seconds_per_image": 0.007403,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.101947,
+      "precision": 0.113697,
+      "recall": 0.126471
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 75222,
+      "samples_after": 1020
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:41:57.002883+00:00",
+    "dataset": "Project-AgML/CT_PestNet_crop_pest_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 1020,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 17.31,
+    "inference_time_seconds_per_image": 0.016972,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.148984,
+      "precision": 0.154948,
+      "recall": 0.182353
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 75222,
+      "samples_after": 1020
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:53:23.002189+00:00",
+    "dataset": "Project-AgML/CT_PestNet_crop_pest_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 1020,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 17.37,
+    "inference_time_seconds_per_image": 0.017034,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.088187,
+      "precision": 0.08509,
+      "recall": 0.116667
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 75222,
+      "samples_after": 1020
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:18:26.623900+00:00",
+    "dataset": "Project-AgML/CT_PestNet_crop_pest_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 1020,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 13.82,
+    "inference_time_seconds_per_image": 0.013544,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.165399,
+      "precision": 0.190906,
+      "recall": 0.178431
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 75222,
+      "samples_after": 1020
+    }
+  },
+  {
+    "timestamp": "2026-12-03T03:44:36.455426+00:00",
+    "dataset": "Project-AgML/CT_PestNet_crop_pest_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 1020,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 299.24,
+    "inference_time_seconds_per_image": 0.293374,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.261869,
+      "precision": 0.320035,
+      "recall": 0.290157,
+      "skipped_samples": 353,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: rice leaf roller, rice leaf caterpillar, paddy stem maggot, asiatic rice borer, yellow rice borer, rice gall midge, Rice Stemfly, brown plant hopper, white backed plant hopper, small brown plant hopper, rice water weevil, rice leafhopper, grain spreader thrips, rice shell pest, grub, mole cricket, wireworm, white margined moth, black cutworm, large cutworm, yellow cutworm, red spider, corn borer, army worm, aphids, Potosiabre vitarsis, peach borer, english grain aphid, green bug, bird cherry-oataphid, wheat blossom midge, penthaleus major, longlegged spider mite, wheat phloeothrips, wheat sawfly, cerodonta denticornis, beet fly, flea beetle, cabbage army worm, beet army worm, Beet spot flies, meadow moth, beet weevil, sericaorient alismots chulsky, alfalfa weevil, flax budworm, alfalfa plant bug, tarnished plant bug, Locustoidea, lytta polita, legume blister beetle, blister beetle, therioaphis maculata Buckton, odontothrips loti, Thrips, alfalfa seed chalcid, Pieris canidia, Apolygus lucorum, Limacodidae, Viteus vitifoliae, Colomerus vitis, Brevipoalpus lewisi McGregor, oides decempunctata, Polyphagotars onemus latus, Pseudococcus comstocki Kuwana, parathrene regalis, Ampelophaga, Lycorma delicatula, Xylotrechus, Cicadella viridis, Miridae, Trialeurodes vaporariorum, Erythroneura apicalis, Papilio xuthus, Panonchus citri McGregor, Phyllocoptes oleiverus ashmead, Icerya purchasi Maskell, Unaspis yanonensis, Ceroplastes rubens, Chrysomphalus aonidum, Parlatoria zizyphus Lucus, Nipaecoccus vastalor, Aleurocanthus spiniferus, Tetradacus c Bactrocera minax, Dacus dorsalis(Hendel), Bactrocera tsuneonis, Prodenia litura, Adristyrannus, Phyllocnistis citrella Stainton, Toxoptera citricidus, Toxoptera aurantii, Aphis citricola Vander Goot, Scirtothrips dorsalis Hood, Dasineura sp, Lawana imitata Melichar, Salurnis marginella Guerr, Deporaus marginatus Pascoe, Chlumetia transversa, Mango flat beak leafhopper, Rhytidodera bowrinii white, Sternochetus frigidus, Cicadellidae. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: rice leaf roller, rice leaf caterpillar, paddy stem maggot, asiatic rice borer, yellow rice borer, rice gall midge, Rice Stemfly, brown plant hopper, white backed plant hopper, small brown plant hopper, rice water weevil, rice leafhopper, grain spreader thrips, rice shell pest, grub, mole cricket, wireworm, white margined moth, black cutworm, large cutworm, yellow cutworm, red spider, corn borer, army worm, aphids, Potosiabre vitarsis, peach borer, english grain aphid, green bug, bird cherry-oataphid, wheat blossom midge, penthaleus major, longlegged spider mite, wheat phloeothrips, wheat sawfly, cerodonta denticornis, beet fly, flea beetle, cabbage army worm, beet army worm, Beet spot flies, meadow moth, beet weevil, sericaorient alismots chulsky, alfalfa weevil, flax budworm, alfalfa plant bug, tarnished plant bug, Locustoidea, lytta polita, legume blister beetle, blister beetle, therioaphis maculata Buckton, odontothrips loti, Thrips, alfalfa seed chalcid, Pieris canidia, Apolygus lucorum, Limacodidae, Viteus vitifoliae, Colomerus vitis, Brevipoalpus lewisi McGregor, oides decempunctata, Polyphagotars onemus latus, Pseudococcus comstocki Kuwana, parathrene regalis, Ampelophaga, Lycorma delicatula, Xylotrechus, Cicadella viridis, Miridae, Trialeurodes vaporariorum, Erythroneura apicalis, Papilio xuthus, Panonchus citri McGregor, Phyllocoptes oleiverus ashmead, Icerya purchasi Maskell, Unaspis yanonensis, Ceroplastes rubens, Chrysomphalus aonidum, Parlatoria zizyphus Lucus, Nipaecoccus vastalor, Aleurocanthus spiniferus, Tetradacus c Bactrocera minax, Dacus dorsalis(Hendel), Bactrocera tsuneonis, Prodenia litura, Adristyrannus, Phyllocnistis citrella Stainton, Toxoptera citricidus, Toxoptera aurantii, Aphis citricola Vander Goot, Scirtothrips dorsalis Hood, Dasineura sp, Lawana imitata Melichar, Salurnis marginella Guerr, Deporaus marginatus Pascoe, Chlumetia transversa, Mango flat beak leafhopper, Rhytidodera bowrinii white, Sternochetus frigidus, Cicadellidae), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 75222,
+      "samples_after": 1020
+    }
+  },
+  {
+    "timestamp": "2026-12-04T09:16:52.334266+00:00",
+    "dataset": "Project-AgML/CT_PestNet_crop_pest_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 1020,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1238.9,
+    "inference_time_seconds_per_image": 1.214603,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.231476,
+      "precision": 0.340054,
+      "recall": 0.223529,
+      "skipped_samples": 255,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: rice leaf roller, rice leaf caterpillar, paddy stem maggot, asiatic rice borer, yellow rice borer, rice gall midge, Rice Stemfly, brown plant hopper, white backed plant hopper, small brown plant hopper, rice water weevil, rice leafhopper, grain spreader thrips, rice shell pest, grub, mole cricket, wireworm, white margined moth, black cutworm, large cutworm, yellow cutworm, red spider, corn borer, army worm, aphids, Potosiabre vitarsis, peach borer, english grain aphid, green bug, bird cherry-oataphid, wheat blossom midge, penthaleus major, longlegged spider mite, wheat phloeothrips, wheat sawfly, cerodonta denticornis, beet fly, flea beetle, cabbage army worm, beet army worm, Beet spot flies, meadow moth, beet weevil, sericaorient alismots chulsky, alfalfa weevil, flax budworm, alfalfa plant bug, tarnished plant bug, Locustoidea, lytta polita, legume blister beetle, blister beetle, therioaphis maculata Buckton, odontothrips loti, Thrips, alfalfa seed chalcid, Pieris canidia, Apolygus lucorum, Limacodidae, Viteus vitifoliae, Colomerus vitis, Brevipoalpus lewisi McGregor, oides decempunctata, Polyphagotars onemus latus, Pseudococcus comstocki Kuwana, parathrene regalis, Ampelophaga, Lycorma delicatula, Xylotrechus, Cicadella viridis, Miridae, Trialeurodes vaporariorum, Erythroneura apicalis, Papilio xuthus, Panonchus citri McGregor, Phyllocoptes oleiverus ashmead, Icerya purchasi Maskell, Unaspis yanonensis, Ceroplastes rubens, Chrysomphalus aonidum, Parlatoria zizyphus Lucus, Nipaecoccus vastalor, Aleurocanthus spiniferus, Tetradacus c Bactrocera minax, Dacus dorsalis(Hendel), Bactrocera tsuneonis, Prodenia litura, Adristyrannus, Phyllocnistis citrella Stainton, Toxoptera citricidus, Toxoptera aurantii, Aphis citricola Vander Goot, Scirtothrips dorsalis Hood, Dasineura sp, Lawana imitata Melichar, Salurnis marginella Guerr, Deporaus marginatus Pascoe, Chlumetia transversa, Mango flat beak leafhopper, Rhytidodera bowrinii white, Sternochetus frigidus, Cicadellidae. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: rice leaf roller, rice leaf caterpillar, paddy stem maggot, asiatic rice borer, yellow rice borer, rice gall midge, Rice Stemfly, brown plant hopper, white backed plant hopper, small brown plant hopper, rice water weevil, rice leafhopper, grain spreader thrips, rice shell pest, grub, mole cricket, wireworm, white margined moth, black cutworm, large cutworm, yellow cutworm, red spider, corn borer, army worm, aphids, Potosiabre vitarsis, peach borer, english grain aphid, green bug, bird cherry-oataphid, wheat blossom midge, penthaleus major, longlegged spider mite, wheat phloeothrips, wheat sawfly, cerodonta denticornis, beet fly, flea beetle, cabbage army worm, beet army worm, Beet spot flies, meadow moth, beet weevil, sericaorient alismots chulsky, alfalfa weevil, flax budworm, alfalfa plant bug, tarnished plant bug, Locustoidea, lytta polita, legume blister beetle, blister beetle, therioaphis maculata Buckton, odontothrips loti, Thrips, alfalfa seed chalcid, Pieris canidia, Apolygus lucorum, Limacodidae, Viteus vitifoliae, Colomerus vitis, Brevipoalpus lewisi McGregor, oides decempunctata, Polyphagotars onemus latus, Pseudococcus comstocki Kuwana, parathrene regalis, Ampelophaga, Lycorma delicatula, Xylotrechus, Cicadella viridis, Miridae, Trialeurodes vaporariorum, Erythroneura apicalis, Papilio xuthus, Panonchus citri McGregor, Phyllocoptes oleiverus ashmead, Icerya purchasi Maskell, Unaspis yanonensis, Ceroplastes rubens, Chrysomphalus aonidum, Parlatoria zizyphus Lucus, Nipaecoccus vastalor, Aleurocanthus spiniferus, Tetradacus c Bactrocera minax, Dacus dorsalis(Hendel), Bactrocera tsuneonis, Prodenia litura, Adristyrannus, Phyllocnistis citrella Stainton, Toxoptera citricidus, Toxoptera aurantii, Aphis citricola Vander Goot, Scirtothrips dorsalis Hood, Dasineura sp, Lawana imitata Melichar, Salurnis marginella Guerr, Deporaus marginatus Pascoe, Chlumetia transversa, Mango flat beak leafhopper, Rhytidodera bowrinii white, Sternochetus frigidus, Cicadellidae), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 75222,
+      "samples_after": 1020
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:06:59.638437+00:00",
+    "dataset": "Project-AgML/CT_PestNet_crop_pest_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 1020,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 108.69,
+    "inference_time_seconds_per_image": 0.106556,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.038782,
+      "precision": 0.084102,
+      "recall": 0.05,
+      "skipped_samples": 45,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: rice leaf roller, rice leaf caterpillar, paddy stem maggot, asiatic rice borer, yellow rice borer, rice gall midge, Rice Stemfly, brown plant hopper, white backed plant hopper, small brown plant hopper, rice water weevil, rice leafhopper, grain spreader thrips, rice shell pest, grub, mole cricket, wireworm, white margined moth, black cutworm, large cutworm, yellow cutworm, red spider, corn borer, army worm, aphids, Potosiabre vitarsis, peach borer, english grain aphid, green bug, bird cherry-oataphid, wheat blossom midge, penthaleus major, longlegged spider mite, wheat phloeothrips, wheat sawfly, cerodonta denticornis, beet fly, flea beetle, cabbage army worm, beet army worm, Beet spot flies, meadow moth, beet weevil, sericaorient alismots chulsky, alfalfa weevil, flax budworm, alfalfa plant bug, tarnished plant bug, Locustoidea, lytta polita, legume blister beetle, blister beetle, therioaphis maculata Buckton, odontothrips loti, Thrips, alfalfa seed chalcid, Pieris canidia, Apolygus lucorum, Limacodidae, Viteus vitifoliae, Colomerus vitis, Brevipoalpus lewisi McGregor, oides decempunctata, Polyphagotars onemus latus, Pseudococcus comstocki Kuwana, parathrene regalis, Ampelophaga, Lycorma delicatula, Xylotrechus, Cicadella viridis, Miridae, Trialeurodes vaporariorum, Erythroneura apicalis, Papilio xuthus, Panonchus citri McGregor, Phyllocoptes oleiverus ashmead, Icerya purchasi Maskell, Unaspis yanonensis, Ceroplastes rubens, Chrysomphalus aonidum, Parlatoria zizyphus Lucus, Nipaecoccus vastalor, Aleurocanthus spiniferus, Tetradacus c Bactrocera minax, Dacus dorsalis(Hendel), Bactrocera tsuneonis, Prodenia litura, Adristyrannus, Phyllocnistis citrella Stainton, Toxoptera citricidus, Toxoptera aurantii, Aphis citricola Vander Goot, Scirtothrips dorsalis Hood, Dasineura sp, Lawana imitata Melichar, Salurnis marginella Guerr, Deporaus marginatus Pascoe, Chlumetia transversa, Mango flat beak leafhopper, Rhytidodera bowrinii white, Sternochetus frigidus, Cicadellidae. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: rice leaf roller, rice leaf caterpillar, paddy stem maggot, asiatic rice borer, yellow rice borer, rice gall midge, Rice Stemfly, brown plant hopper, white backed plant hopper, small brown plant hopper, rice water weevil, rice leafhopper, grain spreader thrips, rice shell pest, grub, mole cricket, wireworm, white margined moth, black cutworm, large cutworm, yellow cutworm, red spider, corn borer, army worm, aphids, Potosiabre vitarsis, peach borer, english grain aphid, green bug, bird cherry-oataphid, wheat blossom midge, penthaleus major, longlegged spider mite, wheat phloeothrips, wheat sawfly, cerodonta denticornis, beet fly, flea beetle, cabbage army worm, beet army worm, Beet spot flies, meadow moth, beet weevil, sericaorient alismots chulsky, alfalfa weevil, flax budworm, alfalfa plant bug, tarnished plant bug, Locustoidea, lytta polita, legume blister beetle, blister beetle, therioaphis maculata Buckton, odontothrips loti, Thrips, alfalfa seed chalcid, Pieris canidia, Apolygus lucorum, Limacodidae, Viteus vitifoliae, Colomerus vitis, Brevipoalpus lewisi McGregor, oides decempunctata, Polyphagotars onemus latus, Pseudococcus comstocki Kuwana, parathrene regalis, Ampelophaga, Lycorma delicatula, Xylotrechus, Cicadella viridis, Miridae, Trialeurodes vaporariorum, Erythroneura apicalis, Papilio xuthus, Panonchus citri McGregor, Phyllocoptes oleiverus ashmead, Icerya purchasi Maskell, Unaspis yanonensis, Ceroplastes rubens, Chrysomphalus aonidum, Parlatoria zizyphus Lucus, Nipaecoccus vastalor, Aleurocanthus spiniferus, Tetradacus c Bactrocera minax, Dacus dorsalis(Hendel), Bactrocera tsuneonis, Prodenia litura, Adristyrannus, Phyllocnistis citrella Stainton, Toxoptera citricidus, Toxoptera aurantii, Aphis citricola Vander Goot, Scirtothrips dorsalis Hood, Dasineura sp, Lawana imitata Melichar, Salurnis marginella Guerr, Deporaus marginatus Pascoe, Chlumetia transversa, Mango flat beak leafhopper, Rhytidodera bowrinii white, Sternochetus frigidus, Cicadellidae), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 75222,
+      "samples_after": 1020
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:42:58.145122+00:00",
+    "dataset": "Project-AgML/CT_PestNet_crop_pest_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 1020,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 203.43,
+    "inference_time_seconds_per_image": 0.199438,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.18552,
+      "precision": 0.234461,
+      "recall": 0.235294,
+      "skipped_samples": 32,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: rice leaf roller, rice leaf caterpillar, paddy stem maggot, asiatic rice borer, yellow rice borer, rice gall midge, Rice Stemfly, brown plant hopper, white backed plant hopper, small brown plant hopper, rice water weevil, rice leafhopper, grain spreader thrips, rice shell pest, grub, mole cricket, wireworm, white margined moth, black cutworm, large cutworm, yellow cutworm, red spider, corn borer, army worm, aphids, Potosiabre vitarsis, peach borer, english grain aphid, green bug, bird cherry-oataphid, wheat blossom midge, penthaleus major, longlegged spider mite, wheat phloeothrips, wheat sawfly, cerodonta denticornis, beet fly, flea beetle, cabbage army worm, beet army worm, Beet spot flies, meadow moth, beet weevil, sericaorient alismots chulsky, alfalfa weevil, flax budworm, alfalfa plant bug, tarnished plant bug, Locustoidea, lytta polita, legume blister beetle, blister beetle, therioaphis maculata Buckton, odontothrips loti, Thrips, alfalfa seed chalcid, Pieris canidia, Apolygus lucorum, Limacodidae, Viteus vitifoliae, Colomerus vitis, Brevipoalpus lewisi McGregor, oides decempunctata, Polyphagotars onemus latus, Pseudococcus comstocki Kuwana, parathrene regalis, Ampelophaga, Lycorma delicatula, Xylotrechus, Cicadella viridis, Miridae, Trialeurodes vaporariorum, Erythroneura apicalis, Papilio xuthus, Panonchus citri McGregor, Phyllocoptes oleiverus ashmead, Icerya purchasi Maskell, Unaspis yanonensis, Ceroplastes rubens, Chrysomphalus aonidum, Parlatoria zizyphus Lucus, Nipaecoccus vastalor, Aleurocanthus spiniferus, Tetradacus c Bactrocera minax, Dacus dorsalis(Hendel), Bactrocera tsuneonis, Prodenia litura, Adristyrannus, Phyllocnistis citrella Stainton, Toxoptera citricidus, Toxoptera aurantii, Aphis citricola Vander Goot, Scirtothrips dorsalis Hood, Dasineura sp, Lawana imitata Melichar, Salurnis marginella Guerr, Deporaus marginatus Pascoe, Chlumetia transversa, Mango flat beak leafhopper, Rhytidodera bowrinii white, Sternochetus frigidus, Cicadellidae. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: rice leaf roller, rice leaf caterpillar, paddy stem maggot, asiatic rice borer, yellow rice borer, rice gall midge, Rice Stemfly, brown plant hopper, white backed plant hopper, small brown plant hopper, rice water weevil, rice leafhopper, grain spreader thrips, rice shell pest, grub, mole cricket, wireworm, white margined moth, black cutworm, large cutworm, yellow cutworm, red spider, corn borer, army worm, aphids, Potosiabre vitarsis, peach borer, english grain aphid, green bug, bird cherry-oataphid, wheat blossom midge, penthaleus major, longlegged spider mite, wheat phloeothrips, wheat sawfly, cerodonta denticornis, beet fly, flea beetle, cabbage army worm, beet army worm, Beet spot flies, meadow moth, beet weevil, sericaorient alismots chulsky, alfalfa weevil, flax budworm, alfalfa plant bug, tarnished plant bug, Locustoidea, lytta polita, legume blister beetle, blister beetle, therioaphis maculata Buckton, odontothrips loti, Thrips, alfalfa seed chalcid, Pieris canidia, Apolygus lucorum, Limacodidae, Viteus vitifoliae, Colomerus vitis, Brevipoalpus lewisi McGregor, oides decempunctata, Polyphagotars onemus latus, Pseudococcus comstocki Kuwana, parathrene regalis, Ampelophaga, Lycorma delicatula, Xylotrechus, Cicadella viridis, Miridae, Trialeurodes vaporariorum, Erythroneura apicalis, Papilio xuthus, Panonchus citri McGregor, Phyllocoptes oleiverus ashmead, Icerya purchasi Maskell, Unaspis yanonensis, Ceroplastes rubens, Chrysomphalus aonidum, Parlatoria zizyphus Lucus, Nipaecoccus vastalor, Aleurocanthus spiniferus, Tetradacus c Bactrocera minax, Dacus dorsalis(Hendel), Bactrocera tsuneonis, Prodenia litura, Adristyrannus, Phyllocnistis citrella Stainton, Toxoptera citricidus, Toxoptera aurantii, Aphis citricola Vander Goot, Scirtothrips dorsalis Hood, Dasineura sp, Lawana imitata Melichar, Salurnis marginella Guerr, Deporaus marginatus Pascoe, Chlumetia transversa, Mango flat beak leafhopper, Rhytidodera bowrinii white, Sternochetus frigidus, Cicadellidae), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 75222,
+      "samples_after": 1020
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:45:00.714393+00:00",
+    "dataset": "Project-AgML/CT_PestNet_crop_pest_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 1020,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 110.83,
+    "inference_time_seconds_per_image": 0.108658,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.05378,
+      "precision": 0.085337,
+      "recall": 0.078431,
+      "skipped_samples": 3,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: rice leaf roller, rice leaf caterpillar, paddy stem maggot, asiatic rice borer, yellow rice borer, rice gall midge, Rice Stemfly, brown plant hopper, white backed plant hopper, small brown plant hopper, rice water weevil, rice leafhopper, grain spreader thrips, rice shell pest, grub, mole cricket, wireworm, white margined moth, black cutworm, large cutworm, yellow cutworm, red spider, corn borer, army worm, aphids, Potosiabre vitarsis, peach borer, english grain aphid, green bug, bird cherry-oataphid, wheat blossom midge, penthaleus major, longlegged spider mite, wheat phloeothrips, wheat sawfly, cerodonta denticornis, beet fly, flea beetle, cabbage army worm, beet army worm, Beet spot flies, meadow moth, beet weevil, sericaorient alismots chulsky, alfalfa weevil, flax budworm, alfalfa plant bug, tarnished plant bug, Locustoidea, lytta polita, legume blister beetle, blister beetle, therioaphis maculata Buckton, odontothrips loti, Thrips, alfalfa seed chalcid, Pieris canidia, Apolygus lucorum, Limacodidae, Viteus vitifoliae, Colomerus vitis, Brevipoalpus lewisi McGregor, oides decempunctata, Polyphagotars onemus latus, Pseudococcus comstocki Kuwana, parathrene regalis, Ampelophaga, Lycorma delicatula, Xylotrechus, Cicadella viridis, Miridae, Trialeurodes vaporariorum, Erythroneura apicalis, Papilio xuthus, Panonchus citri McGregor, Phyllocoptes oleiverus ashmead, Icerya purchasi Maskell, Unaspis yanonensis, Ceroplastes rubens, Chrysomphalus aonidum, Parlatoria zizyphus Lucus, Nipaecoccus vastalor, Aleurocanthus spiniferus, Tetradacus c Bactrocera minax, Dacus dorsalis(Hendel), Bactrocera tsuneonis, Prodenia litura, Adristyrannus, Phyllocnistis citrella Stainton, Toxoptera citricidus, Toxoptera aurantii, Aphis citricola Vander Goot, Scirtothrips dorsalis Hood, Dasineura sp, Lawana imitata Melichar, Salurnis marginella Guerr, Deporaus marginatus Pascoe, Chlumetia transversa, Mango flat beak leafhopper, Rhytidodera bowrinii white, Sternochetus frigidus, Cicadellidae. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: rice leaf roller, rice leaf caterpillar, paddy stem maggot, asiatic rice borer, yellow rice borer, rice gall midge, Rice Stemfly, brown plant hopper, white backed plant hopper, small brown plant hopper, rice water weevil, rice leafhopper, grain spreader thrips, rice shell pest, grub, mole cricket, wireworm, white margined moth, black cutworm, large cutworm, yellow cutworm, red spider, corn borer, army worm, aphids, Potosiabre vitarsis, peach borer, english grain aphid, green bug, bird cherry-oataphid, wheat blossom midge, penthaleus major, longlegged spider mite, wheat phloeothrips, wheat sawfly, cerodonta denticornis, beet fly, flea beetle, cabbage army worm, beet army worm, Beet spot flies, meadow moth, beet weevil, sericaorient alismots chulsky, alfalfa weevil, flax budworm, alfalfa plant bug, tarnished plant bug, Locustoidea, lytta polita, legume blister beetle, blister beetle, therioaphis maculata Buckton, odontothrips loti, Thrips, alfalfa seed chalcid, Pieris canidia, Apolygus lucorum, Limacodidae, Viteus vitifoliae, Colomerus vitis, Brevipoalpus lewisi McGregor, oides decempunctata, Polyphagotars onemus latus, Pseudococcus comstocki Kuwana, parathrene regalis, Ampelophaga, Lycorma delicatula, Xylotrechus, Cicadella viridis, Miridae, Trialeurodes vaporariorum, Erythroneura apicalis, Papilio xuthus, Panonchus citri McGregor, Phyllocoptes oleiverus ashmead, Icerya purchasi Maskell, Unaspis yanonensis, Ceroplastes rubens, Chrysomphalus aonidum, Parlatoria zizyphus Lucus, Nipaecoccus vastalor, Aleurocanthus spiniferus, Tetradacus c Bactrocera minax, Dacus dorsalis(Hendel), Bactrocera tsuneonis, Prodenia litura, Adristyrannus, Phyllocnistis citrella Stainton, Toxoptera citricidus, Toxoptera aurantii, Aphis citricola Vander Goot, Scirtothrips dorsalis Hood, Dasineura sp, Lawana imitata Melichar, Salurnis marginella Guerr, Deporaus marginatus Pascoe, Chlumetia transversa, Mango flat beak leafhopper, Rhytidodera bowrinii white, Sternochetus frigidus, Cicadellidae), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 75222,
+      "samples_after": 1020
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:02:08.556482+00:00",
+    "dataset": "Project-AgML/CT_PestNet_crop_pest_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 1020,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 237.65,
+    "inference_time_seconds_per_image": 0.232993,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.114015,
+      "precision": 0.172534,
+      "recall": 0.135294,
+      "skipped_samples": 32,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: rice leaf roller, rice leaf caterpillar, paddy stem maggot, asiatic rice borer, yellow rice borer, rice gall midge, Rice Stemfly, brown plant hopper, white backed plant hopper, small brown plant hopper, rice water weevil, rice leafhopper, grain spreader thrips, rice shell pest, grub, mole cricket, wireworm, white margined moth, black cutworm, large cutworm, yellow cutworm, red spider, corn borer, army worm, aphids, Potosiabre vitarsis, peach borer, english grain aphid, green bug, bird cherry-oataphid, wheat blossom midge, penthaleus major, longlegged spider mite, wheat phloeothrips, wheat sawfly, cerodonta denticornis, beet fly, flea beetle, cabbage army worm, beet army worm, Beet spot flies, meadow moth, beet weevil, sericaorient alismots chulsky, alfalfa weevil, flax budworm, alfalfa plant bug, tarnished plant bug, Locustoidea, lytta polita, legume blister beetle, blister beetle, therioaphis maculata Buckton, odontothrips loti, Thrips, alfalfa seed chalcid, Pieris canidia, Apolygus lucorum, Limacodidae, Viteus vitifoliae, Colomerus vitis, Brevipoalpus lewisi McGregor, oides decempunctata, Polyphagotars onemus latus, Pseudococcus comstocki Kuwana, parathrene regalis, Ampelophaga, Lycorma delicatula, Xylotrechus, Cicadella viridis, Miridae, Trialeurodes vaporariorum, Erythroneura apicalis, Papilio xuthus, Panonchus citri McGregor, Phyllocoptes oleiverus ashmead, Icerya purchasi Maskell, Unaspis yanonensis, Ceroplastes rubens, Chrysomphalus aonidum, Parlatoria zizyphus Lucus, Nipaecoccus vastalor, Aleurocanthus spiniferus, Tetradacus c Bactrocera minax, Dacus dorsalis(Hendel), Bactrocera tsuneonis, Prodenia litura, Adristyrannus, Phyllocnistis citrella Stainton, Toxoptera citricidus, Toxoptera aurantii, Aphis citricola Vander Goot, Scirtothrips dorsalis Hood, Dasineura sp, Lawana imitata Melichar, Salurnis marginella Guerr, Deporaus marginatus Pascoe, Chlumetia transversa, Mango flat beak leafhopper, Rhytidodera bowrinii white, Sternochetus frigidus, Cicadellidae. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: rice leaf roller, rice leaf caterpillar, paddy stem maggot, asiatic rice borer, yellow rice borer, rice gall midge, Rice Stemfly, brown plant hopper, white backed plant hopper, small brown plant hopper, rice water weevil, rice leafhopper, grain spreader thrips, rice shell pest, grub, mole cricket, wireworm, white margined moth, black cutworm, large cutworm, yellow cutworm, red spider, corn borer, army worm, aphids, Potosiabre vitarsis, peach borer, english grain aphid, green bug, bird cherry-oataphid, wheat blossom midge, penthaleus major, longlegged spider mite, wheat phloeothrips, wheat sawfly, cerodonta denticornis, beet fly, flea beetle, cabbage army worm, beet army worm, Beet spot flies, meadow moth, beet weevil, sericaorient alismots chulsky, alfalfa weevil, flax budworm, alfalfa plant bug, tarnished plant bug, Locustoidea, lytta polita, legume blister beetle, blister beetle, therioaphis maculata Buckton, odontothrips loti, Thrips, alfalfa seed chalcid, Pieris canidia, Apolygus lucorum, Limacodidae, Viteus vitifoliae, Colomerus vitis, Brevipoalpus lewisi McGregor, oides decempunctata, Polyphagotars onemus latus, Pseudococcus comstocki Kuwana, parathrene regalis, Ampelophaga, Lycorma delicatula, Xylotrechus, Cicadella viridis, Miridae, Trialeurodes vaporariorum, Erythroneura apicalis, Papilio xuthus, Panonchus citri McGregor, Phyllocoptes oleiverus ashmead, Icerya purchasi Maskell, Unaspis yanonensis, Ceroplastes rubens, Chrysomphalus aonidum, Parlatoria zizyphus Lucus, Nipaecoccus vastalor, Aleurocanthus spiniferus, Tetradacus c Bactrocera minax, Dacus dorsalis(Hendel), Bactrocera tsuneonis, Prodenia litura, Adristyrannus, Phyllocnistis citrella Stainton, Toxoptera citricidus, Toxoptera aurantii, Aphis citricola Vander Goot, Scirtothrips dorsalis Hood, Dasineura sp, Lawana imitata Melichar, Salurnis marginella Guerr, Deporaus marginatus Pascoe, Chlumetia transversa, Mango flat beak leafhopper, Rhytidodera bowrinii white, Sternochetus frigidus, Cicadellidae), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 75222,
+      "samples_after": 1020
+    }
+  }
+]

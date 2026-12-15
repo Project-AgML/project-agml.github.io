@@ -1,0 +1,633 @@
+[
+  {
+    "timestamp": "2026-12-01T05:46:27.502236+00:00",
+    "dataset": "Project-AgML/plantcity_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 520,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 95.82,
+    "inference_time_seconds_per_image": 0.184271,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.23435,
+      "precision": 0.267157,
+      "recall": 0.274359,
+      "skipped_samples": 2,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: apple_black_spot, apple_brown_spot, apple_normal, apricot_blight_leaf_disease, apricot_normal, apricot_shot_hole, bean_bean_rust_image, bean_fungal_leaf_disease, bean_normal_leaf, bean_shot_hole, cherry_brown_spot, cherry_leaf_scorch, cherry_normal_leaf, cherry_purple_leaf_spot, cherry_shot_hole_disease, corn_fungal_leaf, corn_gray_leaf_spot, corn_holcus_leaf_spot, corn_normal_leaf, fig_blight_leaf_disease, fig_brown_spot, fig_normal_leaf, fig_rust_leaf, grape_anthracnose_leaf, grape_brown_spot_leaf, grape_downy_mildew_leaf, grape_mites_leaf_disease, grape_normal_leaf, grape_powdery_mildew_leaf, grape_shot_hole_leaf_disease, lokat_leaf_spot, lokat_normal_leaf, pear_black_spot_leaf_disease, pear_fire_blight, pear_normal_leaf, persimmons_brown_spot, tomato_bacterial_spot, tomato_early_blight, tomato_fusarium_wilt, tomato_healthy_leaf, tomato_late_blight, tomato_leaf_curl, tomato_leaf_miner, tomato_leaf_mold, tomato_septoria_leaf, tomato_spider_mites, tomato_verticillium_wilt, walnut_anthracnose_leaf_disease, walnut_blotch_leaf_disease, walnut_leaf_gall_mite, walnut_normal_leaf, walnut_shot_hole. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: apple_black_spot, apple_brown_spot, apple_normal, apricot_blight_leaf_disease, apricot_normal, apricot_shot_hole, bean_bean_rust_image, bean_fungal_leaf_disease, bean_normal_leaf, bean_shot_hole, cherry_brown_spot, cherry_leaf_scorch, cherry_normal_leaf, cherry_purple_leaf_spot, cherry_shot_hole_disease, corn_fungal_leaf, corn_gray_leaf_spot, corn_holcus_leaf_spot, corn_normal_leaf, fig_blight_leaf_disease, fig_brown_spot, fig_normal_leaf, fig_rust_leaf, grape_anthracnose_leaf, grape_brown_spot_leaf, grape_downy_mildew_leaf, grape_mites_leaf_disease, grape_normal_leaf, grape_powdery_mildew_leaf, grape_shot_hole_leaf_disease, lokat_leaf_spot, lokat_normal_leaf, pear_black_spot_leaf_disease, pear_fire_blight, pear_normal_leaf, persimmons_brown_spot, tomato_bacterial_spot, tomato_early_blight, tomato_fusarium_wilt, tomato_healthy_leaf, tomato_late_blight, tomato_leaf_curl, tomato_leaf_miner, tomato_leaf_mold, tomato_septoria_leaf, tomato_spider_mites, tomato_verticillium_wilt, walnut_anthracnose_leaf_disease, walnut_blotch_leaf_disease, walnut_leaf_gall_mite, walnut_normal_leaf, walnut_shot_hole), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 10667,
+      "samples_after": 520
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:51:44.331174+00:00",
+    "dataset": "Project-AgML/plantcity_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 520,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 10.06,
+    "inference_time_seconds_per_image": 0.019343,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.153315,
+      "precision": 0.17126,
+      "recall": 0.211538
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 10667,
+      "samples_after": 520
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:51:54.891446+00:00",
+    "dataset": "Project-AgML/plantcity_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 520,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 4.78,
+    "inference_time_seconds_per_image": 0.009183,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.136462,
+      "precision": 0.137992,
+      "recall": 0.205769
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 10667,
+      "samples_after": 520
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:52:10.535063+00:00",
+    "dataset": "Project-AgML/plantcity_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 520,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 9.51,
+    "inference_time_seconds_per_image": 0.018281,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.263561,
+      "precision": 0.3645,
+      "recall": 0.305769
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 10667,
+      "samples_after": 520
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:57:02.461813+00:00",
+    "dataset": "Project-AgML/plantcity_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 520,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 10.84,
+    "inference_time_seconds_per_image": 0.02085,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.035063,
+      "precision": 0.04437,
+      "recall": 0.073077
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 10667,
+      "samples_after": 520
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:21:17.110327+00:00",
+    "dataset": "Project-AgML/plantcity_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 520,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 7.64,
+    "inference_time_seconds_per_image": 0.01469,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.102896,
+      "precision": 0.085068,
+      "recall": 0.182692
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 10667,
+      "samples_after": 520
+    }
+  },
+  {
+    "timestamp": "2026-12-03T02:27:46.495526+00:00",
+    "dataset": "Project-AgML/plantcity_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 520,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 668.71,
+    "inference_time_seconds_per_image": 1.285975,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.367426,
+      "precision": 0.386127,
+      "recall": 0.407967,
+      "skipped_samples": 262,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: apple_black_spot, apple_brown_spot, apple_normal, apricot_blight_leaf_disease, apricot_normal, apricot_shot_hole, bean_bean_rust_image, bean_fungal_leaf_disease, bean_normal_leaf, bean_shot_hole, cherry_brown_spot, cherry_leaf_scorch, cherry_normal_leaf, cherry_purple_leaf_spot, cherry_shot_hole_disease, corn_fungal_leaf, corn_gray_leaf_spot, corn_holcus_leaf_spot, corn_normal_leaf, fig_blight_leaf_disease, fig_brown_spot, fig_normal_leaf, fig_rust_leaf, grape_anthracnose_leaf, grape_brown_spot_leaf, grape_downy_mildew_leaf, grape_mites_leaf_disease, grape_normal_leaf, grape_powdery_mildew_leaf, grape_shot_hole_leaf_disease, lokat_leaf_spot, lokat_normal_leaf, pear_black_spot_leaf_disease, pear_fire_blight, pear_normal_leaf, persimmons_brown_spot, tomato_bacterial_spot, tomato_early_blight, tomato_fusarium_wilt, tomato_healthy_leaf, tomato_late_blight, tomato_leaf_curl, tomato_leaf_miner, tomato_leaf_mold, tomato_septoria_leaf, tomato_spider_mites, tomato_verticillium_wilt, walnut_anthracnose_leaf_disease, walnut_blotch_leaf_disease, walnut_leaf_gall_mite, walnut_normal_leaf, walnut_shot_hole. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: apple_black_spot, apple_brown_spot, apple_normal, apricot_blight_leaf_disease, apricot_normal, apricot_shot_hole, bean_bean_rust_image, bean_fungal_leaf_disease, bean_normal_leaf, bean_shot_hole, cherry_brown_spot, cherry_leaf_scorch, cherry_normal_leaf, cherry_purple_leaf_spot, cherry_shot_hole_disease, corn_fungal_leaf, corn_gray_leaf_spot, corn_holcus_leaf_spot, corn_normal_leaf, fig_blight_leaf_disease, fig_brown_spot, fig_normal_leaf, fig_rust_leaf, grape_anthracnose_leaf, grape_brown_spot_leaf, grape_downy_mildew_leaf, grape_mites_leaf_disease, grape_normal_leaf, grape_powdery_mildew_leaf, grape_shot_hole_leaf_disease, lokat_leaf_spot, lokat_normal_leaf, pear_black_spot_leaf_disease, pear_fire_blight, pear_normal_leaf, persimmons_brown_spot, tomato_bacterial_spot, tomato_early_blight, tomato_fusarium_wilt, tomato_healthy_leaf, tomato_late_blight, tomato_leaf_curl, tomato_leaf_miner, tomato_leaf_mold, tomato_septoria_leaf, tomato_spider_mites, tomato_verticillium_wilt, walnut_anthracnose_leaf_disease, walnut_blotch_leaf_disease, walnut_leaf_gall_mite, walnut_normal_leaf, walnut_shot_hole), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 10667,
+      "samples_after": 520
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:05:18.218592+00:00",
+    "dataset": "Project-AgML/plantcity_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "microsoft/resnet-50",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 520,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 8.66,
+    "inference_time_seconds_per_image": 0.016653,
+    "train_time_seconds": 192.81,
+    "train_time_seconds_per_image": 0.370788,
+    "metrics": {
+      "f1": 0.15734,
+      "precision": 0.192121,
+      "recall": 0.178846
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=520, test_samples=520.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 520,
+      "test_samples": 520,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 192.81
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 10667,
+      "samples_after": 520
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:11:14.029094+00:00",
+    "dataset": "Project-AgML/plantcity_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/vit-base-patch16-224",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 520,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 3.27,
+    "inference_time_seconds_per_image": 0.00628,
+    "train_time_seconds": 155.31,
+    "train_time_seconds_per_image": 0.298673,
+    "metrics": {
+      "f1": 0.857397,
+      "precision": 0.878916,
+      "recall": 0.859615
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=520, test_samples=520.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 520,
+      "test_samples": 520,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 155.31
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 10667,
+      "samples_after": 520
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:30:08.169113+00:00",
+    "dataset": "Project-AgML/plantcity_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 520,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 4.12,
+    "inference_time_seconds_per_image": 0.007931,
+    "train_time_seconds": 191.18,
+    "train_time_seconds_per_image": 0.367654,
+    "metrics": {
+      "f1": 0.856736,
+      "precision": 0.877258,
+      "recall": 0.857692
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=520, test_samples=520.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 520,
+      "test_samples": 520,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 191.18
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 10667,
+      "samples_after": 520
+    }
+  },
+  {
+    "timestamp": "2026-12-04T12:23:22.749033+00:00",
+    "dataset": "Project-AgML/plantcity_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 520,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 687.54,
+    "inference_time_seconds_per_image": 1.322185,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.26476,
+      "precision": 0.394496,
+      "recall": 0.230769,
+      "skipped_samples": 241,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: apple_black_spot, apple_brown_spot, apple_normal, apricot_blight_leaf_disease, apricot_normal, apricot_shot_hole, bean_bean_rust_image, bean_fungal_leaf_disease, bean_normal_leaf, bean_shot_hole, cherry_brown_spot, cherry_leaf_scorch, cherry_normal_leaf, cherry_purple_leaf_spot, cherry_shot_hole_disease, corn_fungal_leaf, corn_gray_leaf_spot, corn_holcus_leaf_spot, corn_normal_leaf, fig_blight_leaf_disease, fig_brown_spot, fig_normal_leaf, fig_rust_leaf, grape_anthracnose_leaf, grape_brown_spot_leaf, grape_downy_mildew_leaf, grape_mites_leaf_disease, grape_normal_leaf, grape_powdery_mildew_leaf, grape_shot_hole_leaf_disease, lokat_leaf_spot, lokat_normal_leaf, pear_black_spot_leaf_disease, pear_fire_blight, pear_normal_leaf, persimmons_brown_spot, tomato_bacterial_spot, tomato_early_blight, tomato_fusarium_wilt, tomato_healthy_leaf, tomato_late_blight, tomato_leaf_curl, tomato_leaf_miner, tomato_leaf_mold, tomato_septoria_leaf, tomato_spider_mites, tomato_verticillium_wilt, walnut_anthracnose_leaf_disease, walnut_blotch_leaf_disease, walnut_leaf_gall_mite, walnut_normal_leaf, walnut_shot_hole. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: apple_black_spot, apple_brown_spot, apple_normal, apricot_blight_leaf_disease, apricot_normal, apricot_shot_hole, bean_bean_rust_image, bean_fungal_leaf_disease, bean_normal_leaf, bean_shot_hole, cherry_brown_spot, cherry_leaf_scorch, cherry_normal_leaf, cherry_purple_leaf_spot, cherry_shot_hole_disease, corn_fungal_leaf, corn_gray_leaf_spot, corn_holcus_leaf_spot, corn_normal_leaf, fig_blight_leaf_disease, fig_brown_spot, fig_normal_leaf, fig_rust_leaf, grape_anthracnose_leaf, grape_brown_spot_leaf, grape_downy_mildew_leaf, grape_mites_leaf_disease, grape_normal_leaf, grape_powdery_mildew_leaf, grape_shot_hole_leaf_disease, lokat_leaf_spot, lokat_normal_leaf, pear_black_spot_leaf_disease, pear_fire_blight, pear_normal_leaf, persimmons_brown_spot, tomato_bacterial_spot, tomato_early_blight, tomato_fusarium_wilt, tomato_healthy_leaf, tomato_late_blight, tomato_leaf_curl, tomato_leaf_miner, tomato_leaf_mold, tomato_septoria_leaf, tomato_spider_mites, tomato_verticillium_wilt, walnut_anthracnose_leaf_disease, walnut_blotch_leaf_disease, walnut_leaf_gall_mite, walnut_normal_leaf, walnut_shot_hole), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 10667,
+      "samples_after": 520
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:11:53.545542+00:00",
+    "dataset": "Project-AgML/plantcity_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 520,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 56.66,
+    "inference_time_seconds_per_image": 0.108959,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.099824,
+      "precision": 0.144144,
+      "recall": 0.138462,
+      "skipped_samples": 8,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: apple_black_spot, apple_brown_spot, apple_normal, apricot_blight_leaf_disease, apricot_normal, apricot_shot_hole, bean_bean_rust_image, bean_fungal_leaf_disease, bean_normal_leaf, bean_shot_hole, cherry_brown_spot, cherry_leaf_scorch, cherry_normal_leaf, cherry_purple_leaf_spot, cherry_shot_hole_disease, corn_fungal_leaf, corn_gray_leaf_spot, corn_holcus_leaf_spot, corn_normal_leaf, fig_blight_leaf_disease, fig_brown_spot, fig_normal_leaf, fig_rust_leaf, grape_anthracnose_leaf, grape_brown_spot_leaf, grape_downy_mildew_leaf, grape_mites_leaf_disease, grape_normal_leaf, grape_powdery_mildew_leaf, grape_shot_hole_leaf_disease, lokat_leaf_spot, lokat_normal_leaf, pear_black_spot_leaf_disease, pear_fire_blight, pear_normal_leaf, persimmons_brown_spot, tomato_bacterial_spot, tomato_early_blight, tomato_fusarium_wilt, tomato_healthy_leaf, tomato_late_blight, tomato_leaf_curl, tomato_leaf_miner, tomato_leaf_mold, tomato_septoria_leaf, tomato_spider_mites, tomato_verticillium_wilt, walnut_anthracnose_leaf_disease, walnut_blotch_leaf_disease, walnut_leaf_gall_mite, walnut_normal_leaf, walnut_shot_hole. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: apple_black_spot, apple_brown_spot, apple_normal, apricot_blight_leaf_disease, apricot_normal, apricot_shot_hole, bean_bean_rust_image, bean_fungal_leaf_disease, bean_normal_leaf, bean_shot_hole, cherry_brown_spot, cherry_leaf_scorch, cherry_normal_leaf, cherry_purple_leaf_spot, cherry_shot_hole_disease, corn_fungal_leaf, corn_gray_leaf_spot, corn_holcus_leaf_spot, corn_normal_leaf, fig_blight_leaf_disease, fig_brown_spot, fig_normal_leaf, fig_rust_leaf, grape_anthracnose_leaf, grape_brown_spot_leaf, grape_downy_mildew_leaf, grape_mites_leaf_disease, grape_normal_leaf, grape_powdery_mildew_leaf, grape_shot_hole_leaf_disease, lokat_leaf_spot, lokat_normal_leaf, pear_black_spot_leaf_disease, pear_fire_blight, pear_normal_leaf, persimmons_brown_spot, tomato_bacterial_spot, tomato_early_blight, tomato_fusarium_wilt, tomato_healthy_leaf, tomato_late_blight, tomato_leaf_curl, tomato_leaf_miner, tomato_leaf_mold, tomato_septoria_leaf, tomato_spider_mites, tomato_verticillium_wilt, walnut_anthracnose_leaf_disease, walnut_blotch_leaf_disease, walnut_leaf_gall_mite, walnut_normal_leaf, walnut_shot_hole), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 10667,
+      "samples_after": 520
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:38:09.643671+00:00",
+    "dataset": "Project-AgML/plantcity_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 520,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 89.94,
+    "inference_time_seconds_per_image": 0.172962,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.145454,
+      "precision": 0.152492,
+      "recall": 0.230769,
+      "skipped_samples": 1,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: apple_black_spot, apple_brown_spot, apple_normal, apricot_blight_leaf_disease, apricot_normal, apricot_shot_hole, bean_bean_rust_image, bean_fungal_leaf_disease, bean_normal_leaf, bean_shot_hole, cherry_brown_spot, cherry_leaf_scorch, cherry_normal_leaf, cherry_purple_leaf_spot, cherry_shot_hole_disease, corn_fungal_leaf, corn_gray_leaf_spot, corn_holcus_leaf_spot, corn_normal_leaf, fig_blight_leaf_disease, fig_brown_spot, fig_normal_leaf, fig_rust_leaf, grape_anthracnose_leaf, grape_brown_spot_leaf, grape_downy_mildew_leaf, grape_mites_leaf_disease, grape_normal_leaf, grape_powdery_mildew_leaf, grape_shot_hole_leaf_disease, lokat_leaf_spot, lokat_normal_leaf, pear_black_spot_leaf_disease, pear_fire_blight, pear_normal_leaf, persimmons_brown_spot, tomato_bacterial_spot, tomato_early_blight, tomato_fusarium_wilt, tomato_healthy_leaf, tomato_late_blight, tomato_leaf_curl, tomato_leaf_miner, tomato_leaf_mold, tomato_septoria_leaf, tomato_spider_mites, tomato_verticillium_wilt, walnut_anthracnose_leaf_disease, walnut_blotch_leaf_disease, walnut_leaf_gall_mite, walnut_normal_leaf, walnut_shot_hole. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: apple_black_spot, apple_brown_spot, apple_normal, apricot_blight_leaf_disease, apricot_normal, apricot_shot_hole, bean_bean_rust_image, bean_fungal_leaf_disease, bean_normal_leaf, bean_shot_hole, cherry_brown_spot, cherry_leaf_scorch, cherry_normal_leaf, cherry_purple_leaf_spot, cherry_shot_hole_disease, corn_fungal_leaf, corn_gray_leaf_spot, corn_holcus_leaf_spot, corn_normal_leaf, fig_blight_leaf_disease, fig_brown_spot, fig_normal_leaf, fig_rust_leaf, grape_anthracnose_leaf, grape_brown_spot_leaf, grape_downy_mildew_leaf, grape_mites_leaf_disease, grape_normal_leaf, grape_powdery_mildew_leaf, grape_shot_hole_leaf_disease, lokat_leaf_spot, lokat_normal_leaf, pear_black_spot_leaf_disease, pear_fire_blight, pear_normal_leaf, persimmons_brown_spot, tomato_bacterial_spot, tomato_early_blight, tomato_fusarium_wilt, tomato_healthy_leaf, tomato_late_blight, tomato_leaf_curl, tomato_leaf_miner, tomato_leaf_mold, tomato_septoria_leaf, tomato_spider_mites, tomato_verticillium_wilt, walnut_anthracnose_leaf_disease, walnut_blotch_leaf_disease, walnut_leaf_gall_mite, walnut_normal_leaf, walnut_shot_hole), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 10667,
+      "samples_after": 520
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:45:13.121144+00:00",
+    "dataset": "Project-AgML/plantcity_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 520,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 85.37,
+    "inference_time_seconds_per_image": 0.164179,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.264715,
+      "precision": 0.284317,
+      "recall": 0.328846,
+      "skipped_samples": 6,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: apple_black_spot, apple_brown_spot, apple_normal, apricot_blight_leaf_disease, apricot_normal, apricot_shot_hole, bean_bean_rust_image, bean_fungal_leaf_disease, bean_normal_leaf, bean_shot_hole, cherry_brown_spot, cherry_leaf_scorch, cherry_normal_leaf, cherry_purple_leaf_spot, cherry_shot_hole_disease, corn_fungal_leaf, corn_gray_leaf_spot, corn_holcus_leaf_spot, corn_normal_leaf, fig_blight_leaf_disease, fig_brown_spot, fig_normal_leaf, fig_rust_leaf, grape_anthracnose_leaf, grape_brown_spot_leaf, grape_downy_mildew_leaf, grape_mites_leaf_disease, grape_normal_leaf, grape_powdery_mildew_leaf, grape_shot_hole_leaf_disease, lokat_leaf_spot, lokat_normal_leaf, pear_black_spot_leaf_disease, pear_fire_blight, pear_normal_leaf, persimmons_brown_spot, tomato_bacterial_spot, tomato_early_blight, tomato_fusarium_wilt, tomato_healthy_leaf, tomato_late_blight, tomato_leaf_curl, tomato_leaf_miner, tomato_leaf_mold, tomato_septoria_leaf, tomato_spider_mites, tomato_verticillium_wilt, walnut_anthracnose_leaf_disease, walnut_blotch_leaf_disease, walnut_leaf_gall_mite, walnut_normal_leaf, walnut_shot_hole. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: apple_black_spot, apple_brown_spot, apple_normal, apricot_blight_leaf_disease, apricot_normal, apricot_shot_hole, bean_bean_rust_image, bean_fungal_leaf_disease, bean_normal_leaf, bean_shot_hole, cherry_brown_spot, cherry_leaf_scorch, cherry_normal_leaf, cherry_purple_leaf_spot, cherry_shot_hole_disease, corn_fungal_leaf, corn_gray_leaf_spot, corn_holcus_leaf_spot, corn_normal_leaf, fig_blight_leaf_disease, fig_brown_spot, fig_normal_leaf, fig_rust_leaf, grape_anthracnose_leaf, grape_brown_spot_leaf, grape_downy_mildew_leaf, grape_mites_leaf_disease, grape_normal_leaf, grape_powdery_mildew_leaf, grape_shot_hole_leaf_disease, lokat_leaf_spot, lokat_normal_leaf, pear_black_spot_leaf_disease, pear_fire_blight, pear_normal_leaf, persimmons_brown_spot, tomato_bacterial_spot, tomato_early_blight, tomato_fusarium_wilt, tomato_healthy_leaf, tomato_late_blight, tomato_leaf_curl, tomato_leaf_miner, tomato_leaf_mold, tomato_septoria_leaf, tomato_spider_mites, tomato_verticillium_wilt, walnut_anthracnose_leaf_disease, walnut_blotch_leaf_disease, walnut_leaf_gall_mite, walnut_normal_leaf, walnut_shot_hole), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 10667,
+      "samples_after": 520
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:07:54.412668+00:00",
+    "dataset": "Project-AgML/plantcity_leaf_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 520,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 93.92,
+    "inference_time_seconds_per_image": 0.180613,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.330182,
+      "precision": 0.389523,
+      "recall": 0.353846,
+      "skipped_samples": 2,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: apple_black_spot, apple_brown_spot, apple_normal, apricot_blight_leaf_disease, apricot_normal, apricot_shot_hole, bean_bean_rust_image, bean_fungal_leaf_disease, bean_normal_leaf, bean_shot_hole, cherry_brown_spot, cherry_leaf_scorch, cherry_normal_leaf, cherry_purple_leaf_spot, cherry_shot_hole_disease, corn_fungal_leaf, corn_gray_leaf_spot, corn_holcus_leaf_spot, corn_normal_leaf, fig_blight_leaf_disease, fig_brown_spot, fig_normal_leaf, fig_rust_leaf, grape_anthracnose_leaf, grape_brown_spot_leaf, grape_downy_mildew_leaf, grape_mites_leaf_disease, grape_normal_leaf, grape_powdery_mildew_leaf, grape_shot_hole_leaf_disease, lokat_leaf_spot, lokat_normal_leaf, pear_black_spot_leaf_disease, pear_fire_blight, pear_normal_leaf, persimmons_brown_spot, tomato_bacterial_spot, tomato_early_blight, tomato_fusarium_wilt, tomato_healthy_leaf, tomato_late_blight, tomato_leaf_curl, tomato_leaf_miner, tomato_leaf_mold, tomato_septoria_leaf, tomato_spider_mites, tomato_verticillium_wilt, walnut_anthracnose_leaf_disease, walnut_blotch_leaf_disease, walnut_leaf_gall_mite, walnut_normal_leaf, walnut_shot_hole. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: apple_black_spot, apple_brown_spot, apple_normal, apricot_blight_leaf_disease, apricot_normal, apricot_shot_hole, bean_bean_rust_image, bean_fungal_leaf_disease, bean_normal_leaf, bean_shot_hole, cherry_brown_spot, cherry_leaf_scorch, cherry_normal_leaf, cherry_purple_leaf_spot, cherry_shot_hole_disease, corn_fungal_leaf, corn_gray_leaf_spot, corn_holcus_leaf_spot, corn_normal_leaf, fig_blight_leaf_disease, fig_brown_spot, fig_normal_leaf, fig_rust_leaf, grape_anthracnose_leaf, grape_brown_spot_leaf, grape_downy_mildew_leaf, grape_mites_leaf_disease, grape_normal_leaf, grape_powdery_mildew_leaf, grape_shot_hole_leaf_disease, lokat_leaf_spot, lokat_normal_leaf, pear_black_spot_leaf_disease, pear_fire_blight, pear_normal_leaf, persimmons_brown_spot, tomato_bacterial_spot, tomato_early_blight, tomato_fusarium_wilt, tomato_healthy_leaf, tomato_late_blight, tomato_leaf_curl, tomato_leaf_miner, tomato_leaf_mold, tomato_septoria_leaf, tomato_spider_mites, tomato_verticillium_wilt, walnut_anthracnose_leaf_disease, walnut_blotch_leaf_disease, walnut_leaf_gall_mite, walnut_normal_leaf, walnut_shot_hole), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 10667,
+      "samples_after": 520
+    }
+  }
+]

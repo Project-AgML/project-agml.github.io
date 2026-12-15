@@ -52,5 +52,595 @@
       "skipped_samples": 338
     },
     "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: BlackAustralia, BlackOodTurkey, Buriram60, ChiangMai60, ChiangMaiBuriram60, Kamphaengsaeng42, RedKing, TaiwanMeacho, TaiwanStraberry, WhiteKing. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BlackAustralia, BlackOodTurkey, Buriram60, ChiangMai60, ChiangMaiBuriram60, Kamphaengsaeng42, RedKing, TaiwanMeacho, TaiwanStraberry, WhiteKing), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
+  },
+  {
+    "timestamp": "2026-12-01T05:38:21.388115+00:00",
+    "dataset": "Project-AgML/mulberry_leaf_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 21.42,
+    "inference_time_seconds_per_image": 0.214172,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.067063,
+      "precision": 0.134324,
+      "recall": 0.1,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: BlackAustralia, BlackOodTurkey, Buriram60, ChiangMai60, ChiangMaiBuriram60, Kamphaengsaeng42, RedKing, TaiwanMeacho, TaiwanStraberry, WhiteKing. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BlackAustralia, BlackOodTurkey, Buriram60, ChiangMai60, ChiangMaiBuriram60, Kamphaengsaeng42, RedKing, TaiwanMeacho, TaiwanStraberry, WhiteKing), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5262,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-01T09:02:42.615169+00:00",
+    "dataset": "Project-AgML/mulberry_leaf_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 67.6,
+    "inference_time_seconds_per_image": 0.675958,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.090041,
+      "precision": 0.092823,
+      "recall": 0.099722,
+      "skipped_samples": 11,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: BlackAustralia, BlackOodTurkey, Buriram60, ChiangMai60, ChiangMaiBuriram60, Kamphaengsaeng42, RedKing, TaiwanMeacho, TaiwanStraberry, WhiteKing. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BlackAustralia, BlackOodTurkey, Buriram60, ChiangMai60, ChiangMaiBuriram60, Kamphaengsaeng42, RedKing, TaiwanMeacho, TaiwanStraberry, WhiteKing), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5262,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-01T13:28:58.393049+00:00",
+    "dataset": "Project-AgML/mulberry_leaf_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.35,
+    "inference_time_seconds_per_image": 0.003548,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.027244,
+      "precision": 0.042215,
+      "recall": 0.03
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5262,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-01T13:29:02.904013+00:00",
+    "dataset": "Project-AgML/mulberry_leaf_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.19,
+    "inference_time_seconds_per_image": 0.001918,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.037719,
+      "precision": 0.061765,
+      "recall": 0.11
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5262,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-01T13:29:08.645373+00:00",
+    "dataset": "Project-AgML/mulberry_leaf_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1.07,
+    "inference_time_seconds_per_image": 0.010683,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.034066,
+      "precision": 0.022222,
+      "recall": 0.11
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5262,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:28:05.822531+00:00",
+    "dataset": "Project-AgML/mulberry_leaf_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.31,
+    "inference_time_seconds_per_image": 0.003122,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.018182,
+      "precision": 0.01,
+      "recall": 0.1
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5262,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:02:16.691830+00:00",
+    "dataset": "Project-AgML/mulberry_leaf_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.24,
+    "inference_time_seconds_per_image": 0.002401,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.059397,
+      "precision": 0.050139,
+      "recall": 0.09
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5262,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:32:30.490100+00:00",
+    "dataset": "Project-AgML/mulberry_leaf_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "microsoft/resnet-50",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.17,
+    "inference_time_seconds_per_image": 0.00168,
+    "train_time_seconds": 4.68,
+    "train_time_seconds_per_image": 0.0468,
+    "metrics": {
+      "f1": 0.15895,
+      "precision": 0.256538,
+      "recall": 0.2
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=100, test_samples=100.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 100,
+      "test_samples": 100,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 4.68
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5262,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:47:05.525072+00:00",
+    "dataset": "Project-AgML/mulberry_leaf_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/vit-base-patch16-224",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.15,
+    "inference_time_seconds_per_image": 0.001513,
+    "train_time_seconds": 4.67,
+    "train_time_seconds_per_image": 0.0467,
+    "metrics": {
+      "f1": 0.745992,
+      "precision": 0.765562,
+      "recall": 0.76
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=100, test_samples=100.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 100,
+      "test_samples": 100,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 4.67
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5262,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:03:12.825060+00:00",
+    "dataset": "Project-AgML/mulberry_leaf_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.19,
+    "inference_time_seconds_per_image": 0.001871,
+    "train_time_seconds": 5.18,
+    "train_time_seconds_per_image": 0.0518,
+    "metrics": {
+      "f1": 0.733944,
+      "precision": 0.733763,
+      "recall": 0.74
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=100, test_samples=100.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 100,
+      "test_samples": 100,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 5.18
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5262,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:52:36.472831+00:00",
+    "dataset": "Project-AgML/mulberry_leaf_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 6.51,
+    "inference_time_seconds_per_image": 0.065119,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.062594,
+      "precision": 0.063062,
+      "recall": 0.07,
+      "skipped_samples": 1,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: BlackAustralia, BlackOodTurkey, Buriram60, ChiangMai60, ChiangMaiBuriram60, Kamphaengsaeng42, RedKing, TaiwanMeacho, TaiwanStraberry, WhiteKing. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BlackAustralia, BlackOodTurkey, Buriram60, ChiangMai60, ChiangMaiBuriram60, Kamphaengsaeng42, RedKing, TaiwanMeacho, TaiwanStraberry, WhiteKing), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5262,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:20:01.405538+00:00",
+    "dataset": "Project-AgML/mulberry_leaf_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 19.53,
+    "inference_time_seconds_per_image": 0.195265,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.05972,
+      "precision": 0.049897,
+      "recall": 0.08,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: BlackAustralia, BlackOodTurkey, Buriram60, ChiangMai60, ChiangMaiBuriram60, Kamphaengsaeng42, RedKing, TaiwanMeacho, TaiwanStraberry, WhiteKing. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BlackAustralia, BlackOodTurkey, Buriram60, ChiangMai60, ChiangMaiBuriram60, Kamphaengsaeng42, RedKing, TaiwanMeacho, TaiwanStraberry, WhiteKing), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5262,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:29:18.580590+00:00",
+    "dataset": "Project-AgML/mulberry_leaf_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.64,
+    "inference_time_seconds_per_image": 0.056435,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.044672,
+      "precision": 0.026705,
+      "recall": 0.14,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: BlackAustralia, BlackOodTurkey, Buriram60, ChiangMai60, ChiangMaiBuriram60, Kamphaengsaeng42, RedKing, TaiwanMeacho, TaiwanStraberry, WhiteKing. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BlackAustralia, BlackOodTurkey, Buriram60, ChiangMai60, ChiangMaiBuriram60, Kamphaengsaeng42, RedKing, TaiwanMeacho, TaiwanStraberry, WhiteKing), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5262,
+      "samples_after": 100
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:49:00.256879+00:00",
+    "dataset": "Project-AgML/mulberry_leaf_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 100,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 37.09,
+    "inference_time_seconds_per_image": 0.370902,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.074297,
+      "precision": 0.072585,
+      "recall": 0.13,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: BlackAustralia, BlackOodTurkey, Buriram60, ChiangMai60, ChiangMaiBuriram60, Kamphaengsaeng42, RedKing, TaiwanMeacho, TaiwanStraberry, WhiteKing. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BlackAustralia, BlackOodTurkey, Buriram60, ChiangMai60, ChiangMaiBuriram60, Kamphaengsaeng42, RedKing, TaiwanMeacho, TaiwanStraberry, WhiteKing), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 5262,
+      "samples_after": 100
+    }
   }
 ]

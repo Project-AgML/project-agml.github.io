@@ -1,0 +1,633 @@
+[
+  {
+    "timestamp": "2026-12-01T06:28:16.403470+00:00",
+    "dataset": "Project-AgML/wheat_growth_stage_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 150,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 34.86,
+    "inference_time_seconds_per_image": 0.232378,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.0187,
+      "precision": 0.013434,
+      "recall": 0.046667,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: FM-ED, FM-LD, FM-MD, FM-OM, FM-SD, HF-ED, HF-LD, HF-MD, HF-OM, HF-SD, RJ-ED, RJ-LD, RJ-MD, RJ-OM, RJ-SD. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: FM-ED, FM-LD, FM-MD, FM-OM, FM-SD, HF-ED, HF-LD, HF-MD, HF-OM, HF-SD, RJ-ED, RJ-LD, RJ-MD, RJ-OM, RJ-SD), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 450,
+      "samples_after": 150
+    }
+  },
+  {
+    "timestamp": "2026-12-01T10:33:44.345816+00:00",
+    "dataset": "Project-AgML/wheat_growth_stage_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 150,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1225.62,
+    "inference_time_seconds_per_image": 8.170814,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.038454,
+      "precision": 0.03943,
+      "recall": 0.048122,
+      "skipped_samples": 23,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: FM-ED, FM-LD, FM-MD, FM-OM, FM-SD, HF-ED, HF-LD, HF-MD, HF-OM, HF-SD, RJ-ED, RJ-LD, RJ-MD, RJ-OM, RJ-SD. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: FM-ED, FM-LD, FM-MD, FM-OM, FM-SD, HF-ED, HF-LD, HF-MD, HF-OM, HF-SD, RJ-ED, RJ-LD, RJ-MD, RJ-OM, RJ-SD), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 450,
+      "samples_after": 150
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:29:27.157175+00:00",
+    "dataset": "Project-AgML/wheat_growth_stage_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 150,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 29.19,
+    "inference_time_seconds_per_image": 0.194583,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.008533,
+      "precision": 0.004638,
+      "recall": 0.053333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 450,
+      "samples_after": 150
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:29:58.471570+00:00",
+    "dataset": "Project-AgML/wheat_growth_stage_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 150,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 26.83,
+    "inference_time_seconds_per_image": 0.178883,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.020984,
+      "precision": 0.015307,
+      "recall": 0.08
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 450,
+      "samples_after": 150
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:30:32.805470+00:00",
+    "dataset": "Project-AgML/wheat_growth_stage_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 150,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 29.44,
+    "inference_time_seconds_per_image": 0.196276,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.027566,
+      "precision": 0.017854,
+      "recall": 0.073333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 450,
+      "samples_after": 150
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:49:11.123621+00:00",
+    "dataset": "Project-AgML/wheat_growth_stage_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 150,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 25.74,
+    "inference_time_seconds_per_image": 0.171632,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.011852,
+      "precision": 0.006667,
+      "recall": 0.053333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 450,
+      "samples_after": 150
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:14:56.474561+00:00",
+    "dataset": "Project-AgML/wheat_growth_stage_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 150,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 21.97,
+    "inference_time_seconds_per_image": 0.146435,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.008333,
+      "precision": 0.004444,
+      "recall": 0.066667
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 450,
+      "samples_after": 150
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:51:53.455240+00:00",
+    "dataset": "Project-AgML/wheat_growth_stage_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "microsoft/resnet-50",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 150,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 16.47,
+    "inference_time_seconds_per_image": 0.109798,
+    "train_time_seconds": 722.85,
+    "train_time_seconds_per_image": 4.819,
+    "metrics": {
+      "f1": 0.209817,
+      "precision": 0.204939,
+      "recall": 0.253333
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=150, test_samples=150.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 150,
+      "test_samples": 150,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 722.85
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 450,
+      "samples_after": 150
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:02:15.720900+00:00",
+    "dataset": "Project-AgML/wheat_growth_stage_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/vit-base-patch16-224",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 150,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 15.75,
+    "inference_time_seconds_per_image": 0.105029,
+    "train_time_seconds": 763.27,
+    "train_time_seconds_per_image": 5.088467,
+    "metrics": {
+      "f1": 0.946131,
+      "precision": 0.949966,
+      "recall": 0.946667
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=150, test_samples=150.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 150,
+      "test_samples": 150,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 763.27
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 450,
+      "samples_after": 150
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:18:30.797016+00:00",
+    "dataset": "Project-AgML/wheat_growth_stage_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 150,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 14.95,
+    "inference_time_seconds_per_image": 0.099662,
+    "train_time_seconds": 716.62,
+    "train_time_seconds_per_image": 4.777467,
+    "metrics": {
+      "f1": 0.922837,
+      "precision": 0.929002,
+      "recall": 0.926667
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=150, test_samples=150.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 150,
+      "test_samples": 150,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 716.62
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 450,
+      "samples_after": 150
+    }
+  },
+  {
+    "timestamp": "2026-12-04T12:56:57.860221+00:00",
+    "dataset": "Project-AgML/wheat_growth_stage_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 150,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 1396.68,
+    "inference_time_seconds_per_image": 9.311189,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.039899,
+      "precision": 0.037807,
+      "recall": 0.046667,
+      "skipped_samples": 23,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: FM-ED, FM-LD, FM-MD, FM-OM, FM-SD, HF-ED, HF-LD, HF-MD, HF-OM, HF-SD, RJ-ED, RJ-LD, RJ-MD, RJ-OM, RJ-SD. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: FM-ED, FM-LD, FM-MD, FM-OM, FM-SD, HF-ED, HF-LD, HF-MD, HF-OM, HF-SD, RJ-ED, RJ-LD, RJ-MD, RJ-OM, RJ-SD), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 450,
+      "samples_after": 150
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:26:50.152934+00:00",
+    "dataset": "Project-AgML/wheat_growth_stage_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 150,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 63.28,
+    "inference_time_seconds_per_image": 0.421889,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.020912,
+      "precision": 0.013813,
+      "recall": 0.046667,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: FM-ED, FM-LD, FM-MD, FM-OM, FM-SD, HF-ED, HF-LD, HF-MD, HF-OM, HF-SD, RJ-ED, RJ-LD, RJ-MD, RJ-OM, RJ-SD. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: FM-ED, FM-LD, FM-MD, FM-OM, FM-SD, HF-ED, HF-LD, HF-MD, HF-OM, HF-SD, RJ-ED, RJ-LD, RJ-MD, RJ-OM, RJ-SD), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 450,
+      "samples_after": 150
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:34:01.505403+00:00",
+    "dataset": "Project-AgML/wheat_growth_stage_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 150,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 558.01,
+    "inference_time_seconds_per_image": 3.720095,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.065515,
+      "precision": 0.096664,
+      "recall": 0.073333,
+      "skipped_samples": 2,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: FM-ED, FM-LD, FM-MD, FM-OM, FM-SD, HF-ED, HF-LD, HF-MD, HF-OM, HF-SD, RJ-ED, RJ-LD, RJ-MD, RJ-OM, RJ-SD. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: FM-ED, FM-LD, FM-MD, FM-OM, FM-SD, HF-ED, HF-LD, HF-MD, HF-OM, HF-SD, RJ-ED, RJ-LD, RJ-MD, RJ-OM, RJ-SD), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 450,
+      "samples_after": 150
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:15:17.036092+00:00",
+    "dataset": "Project-AgML/wheat_growth_stage_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 150,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 21.97,
+    "inference_time_seconds_per_image": 0.14645,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.029495,
+      "precision": 0.045732,
+      "recall": 0.046667,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: FM-ED, FM-LD, FM-MD, FM-OM, FM-SD, HF-ED, HF-LD, HF-MD, HF-OM, HF-SD, RJ-ED, RJ-LD, RJ-MD, RJ-OM, RJ-SD. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: FM-ED, FM-LD, FM-MD, FM-OM, FM-SD, HF-ED, HF-LD, HF-MD, HF-OM, HF-SD, RJ-ED, RJ-LD, RJ-MD, RJ-OM, RJ-SD), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 450,
+      "samples_after": 150
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:33:08.850028+00:00",
+    "dataset": "Project-AgML/wheat_growth_stage_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 150,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 29.95,
+    "inference_time_seconds_per_image": 0.199677,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.034284,
+      "precision": 0.023447,
+      "recall": 0.093333,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: FM-ED, FM-LD, FM-MD, FM-OM, FM-SD, HF-ED, HF-LD, HF-MD, HF-OM, HF-SD, RJ-ED, RJ-LD, RJ-MD, RJ-OM, RJ-SD. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: FM-ED, FM-LD, FM-MD, FM-OM, FM-SD, HF-ED, HF-LD, HF-MD, HF-OM, HF-SD, RJ-ED, RJ-LD, RJ-MD, RJ-OM, RJ-SD), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 450,
+      "samples_after": 150
+    }
+  }
+]

@@ -9,15 +9,15 @@
     "task": "classification",
     "result_type": "zero-shot",
     "optimized": "no",
-    "train_pct": 0.0,
-    "test_pct": 100.0,
-    "val_pct": 0.0,
+    "train_pct": 0,
+    "test_pct": 100,
+    "val_pct": 0,
     "num_samples": 953,
     "device": "cuda",
     "inference_time_seconds": 154.54,
     "inference_time_seconds_per_image": 0.162157,
-    "train_time_seconds": 0.0,
-    "train_time_seconds_per_image": 0.0,
+    "train_time_seconds": 0,
+    "train_time_seconds_per_image": 0,
     "metrics": {
       "f1": 0.244144,
       "precision": 0.322343,
@@ -25,5 +25,595 @@
       "skipped_samples": 0
     },
     "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Citrus_leafminer, Fe, Greasy_spot, HLB, Healthy, Mg, Mn, N, Red_scale, Red_scale_sequelae, Texas_mite, Zn. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Citrus_leafminer, Fe, Greasy_spot, HLB, Healthy, Mg, Mn, N, Red_scale, Red_scale_sequelae, Texas_mite, Zn), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
+  },
+  {
+    "timestamp": "2026-12-01T05:06:37.469731+00:00",
+    "dataset": "Project-AgML/citrusuat_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 20.54,
+    "inference_time_seconds_per_image": 0.171167,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.219401,
+      "precision": 0.188474,
+      "recall": 0.308333,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Citrus_leafminer, Fe, Greasy_spot, HLB, Healthy, Mg, Mn, N, Red_scale, Red_scale_sequelae, Texas_mite, Zn. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Citrus_leafminer, Fe, Greasy_spot, HLB, Healthy, Mg, Mn, N, Red_scale, Red_scale_sequelae, Texas_mite, Zn), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 953,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-01T07:50:02.255473+00:00",
+    "dataset": "Project-AgML/citrusuat_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 932.64,
+    "inference_time_seconds_per_image": 7.772032,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.268067,
+      "precision": 0.320688,
+      "recall": 0.319444,
+      "skipped_samples": 4,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Citrus_leafminer, Fe, Greasy_spot, HLB, Healthy, Mg, Mn, N, Red_scale, Red_scale_sequelae, Texas_mite, Zn. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Citrus_leafminer, Fe, Greasy_spot, HLB, Healthy, Mg, Mn, N, Red_scale, Red_scale_sequelae, Texas_mite, Zn), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 953,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:29:03.568529+00:00",
+    "dataset": "Project-AgML/citrusuat_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 22.7,
+    "inference_time_seconds_per_image": 0.189133,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.012821,
+      "precision": 0.006944,
+      "recall": 0.083333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 953,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:29:28.177393+00:00",
+    "dataset": "Project-AgML/citrusuat_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 20.07,
+    "inference_time_seconds_per_image": 0.16726,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.012821,
+      "precision": 0.006944,
+      "recall": 0.083333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 953,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:29:53.405722+00:00",
+    "dataset": "Project-AgML/citrusuat_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 20.31,
+    "inference_time_seconds_per_image": 0.169259,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.012821,
+      "precision": 0.006944,
+      "recall": 0.083333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 953,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:40:14.005551+00:00",
+    "dataset": "Project-AgML/citrusuat_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 19.46,
+    "inference_time_seconds_per_image": 0.162181,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.012821,
+      "precision": 0.006944,
+      "recall": 0.083333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 953,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:09:18.934233+00:00",
+    "dataset": "Project-AgML/citrusuat_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 22.25,
+    "inference_time_seconds_per_image": 0.185391,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.01292,
+      "precision": 0.007003,
+      "recall": 0.083333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 953,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:43:46.318730+00:00",
+    "dataset": "Project-AgML/citrusuat_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "microsoft/resnet-50",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 19.63,
+    "inference_time_seconds_per_image": 0.163585,
+    "train_time_seconds": 608.91,
+    "train_time_seconds_per_image": 5.07425,
+    "metrics": {
+      "f1": 0.166274,
+      "precision": 0.174306,
+      "recall": 0.225
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=120, test_samples=120.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 120,
+      "test_samples": 120,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 608.91
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 953,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:56:25.195047+00:00",
+    "dataset": "Project-AgML/citrusuat_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/vit-base-patch16-224",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 14.9,
+    "inference_time_seconds_per_image": 0.124182,
+    "train_time_seconds": 593.57,
+    "train_time_seconds_per_image": 4.946417,
+    "metrics": {
+      "f1": 0.933461,
+      "precision": 0.941943,
+      "recall": 0.933333
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=120, test_samples=120.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 120,
+      "test_samples": 120,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 593.57
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 953,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:16:33.793105+00:00",
+    "dataset": "Project-AgML/citrusuat_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 18.35,
+    "inference_time_seconds_per_image": 0.152882,
+    "train_time_seconds": 641.73,
+    "train_time_seconds_per_image": 5.34775,
+    "metrics": {
+      "f1": 0.923068,
+      "precision": 0.93024,
+      "recall": 0.925
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=120, test_samples=120.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 120,
+      "test_samples": 120,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 641.73
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 953,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:01:51.634171+00:00",
+    "dataset": "Project-AgML/citrusuat_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 25.15,
+    "inference_time_seconds_per_image": 0.209619,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.184878,
+      "precision": 0.190704,
+      "recall": 0.241667,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: Citrus_leafminer, Fe, Greasy_spot, HLB, Healthy, Mg, Mn, N, Red_scale, Red_scale_sequelae, Texas_mite, Zn. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Citrus_leafminer, Fe, Greasy_spot, HLB, Healthy, Mg, Mn, N, Red_scale, Red_scale_sequelae, Texas_mite, Zn), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 953,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:24:07.860671+00:00",
+    "dataset": "Project-AgML/citrusuat_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 53.07,
+    "inference_time_seconds_per_image": 0.442252,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.252439,
+      "precision": 0.295137,
+      "recall": 0.341667,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Citrus_leafminer, Fe, Greasy_spot, HLB, Healthy, Mg, Mn, N, Red_scale, Red_scale_sequelae, Texas_mite, Zn. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Citrus_leafminer, Fe, Greasy_spot, HLB, Healthy, Mg, Mn, N, Red_scale, Red_scale_sequelae, Texas_mite, Zn), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 953,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:12:59.906209+00:00",
+    "dataset": "Project-AgML/citrusuat_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 22.27,
+    "inference_time_seconds_per_image": 0.185605,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.084169,
+      "precision": 0.103258,
+      "recall": 0.141667,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: Citrus_leafminer, Fe, Greasy_spot, HLB, Healthy, Mg, Mn, N, Red_scale, Red_scale_sequelae, Texas_mite, Zn. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Citrus_leafminer, Fe, Greasy_spot, HLB, Healthy, Mg, Mn, N, Red_scale, Red_scale_sequelae, Texas_mite, Zn), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 953,
+      "samples_after": 120
+    }
+  },
+  {
+    "timestamp": "2026-12-07T08:16:34.974148+00:00",
+    "dataset": "Project-AgML/citrusuat_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 120,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 615.34,
+    "inference_time_seconds_per_image": 5.127858,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.228563,
+      "precision": 0.249802,
+      "recall": 0.3,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: Citrus_leafminer, Fe, Greasy_spot, HLB, Healthy, Mg, Mn, N, Red_scale, Red_scale_sequelae, Texas_mite, Zn. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Citrus_leafminer, Fe, Greasy_spot, HLB, Healthy, Mg, Mn, N, Red_scale, Red_scale_sequelae, Texas_mite, Zn), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 953,
+      "samples_after": 120
+    }
   }
 ]

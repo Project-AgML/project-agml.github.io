@@ -1,0 +1,58 @@
+[
+  {
+    "timestamp": "2026-12-04T07:06:57.765014+00:00",
+    "dataset": "Project-AgML/carrot_weeds_germany",
+    "dataset_config": null,
+    "split": "train",
+    "model": "nvidia/segformer-b2-finetuned-ade-512-512",
+    "task": "segmentation",
+    "result_type": "fine-tuned",
+    "sampling": "max_50",
+    "optimized": "no",
+    "train_pct": 16.666667,
+    "test_pct": 83.333333,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 2.15,
+    "inference_time_seconds_per_image": 0.043068,
+    "train_time_seconds": 30.51,
+    "train_time_seconds_per_image": 3.051,
+    "metrics": {
+      "mean_iou": 0.555936,
+      "pixel_accuracy": 0.963175,
+      "iou_per_class": [
+        0.974135,
+        0.093872,
+        0.599801
+      ]
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=0.0001, weight_decay=0.01, epochs=40, batch_size=4, amp=torch.bfloat16, seed=42, train_samples=10, test_samples=50.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 10,
+      "test_samples": 50,
+      "epochs": 40,
+      "lr": 0.0001,
+      "weight_decay": 0.01,
+      "batch_size": 4,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 30.51
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": 50,
+      "samples_per_class": null,
+      "stratify_cols": [
+        "mask"
+      ],
+      "seed": 42,
+      "samples_before": 60,
+      "samples_after": 50
+    }
+  }
+]

@@ -1,0 +1,592 @@
+[
+  {
+    "timestamp": "2026-12-01T04:17:49.467662+00:00",
+    "dataset": "Project-AgML/TOM2024_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 232,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 42.09,
+    "inference_time_seconds_per_image": 0.181418,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.261897,
+      "precision": 0.261496,
+      "recall": 0.346528,
+      "skipped_samples": 1,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: abiotic-disease-d, alternaria-d, alternaria-mite-d, aphids-p, bacterial-floundering-d, blossom-end-rot-d, bulb-blight-d, caterpillar-p, curvulariosis-d, excess-nitrogen-d, fusarium-d, healthy-fruit, healthy-leaf, helicoverpa-armigera-p, helminthosporiosis-d, mite-d, rust-d, spodoptera-frugiperda-a, spodoptera-frugiperda-p, stripe-d, sunburn-d, tomato-late-blight-d, tuta-absoluta-p, virosis-d. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: abiotic-disease-d, alternaria-d, alternaria-mite-d, aphids-p, bacterial-floundering-d, blossom-end-rot-d, bulb-blight-d, caterpillar-p, curvulariosis-d, excess-nitrogen-d, fusarium-d, healthy-fruit, healthy-leaf, helicoverpa-armigera-p, helminthosporiosis-d, mite-d, rust-d, spodoptera-frugiperda-a, spodoptera-frugiperda-p, stripe-d, sunburn-d, tomato-late-blight-d, tuta-absoluta-p, virosis-d), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 12082,
+      "samples_after": 232
+    }
+  },
+  {
+    "timestamp": "2026-12-01T13:20:55.742468+00:00",
+    "dataset": "Project-AgML/TOM2024_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 232,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.98,
+    "inference_time_seconds_per_image": 0.004244,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.092933,
+      "precision": 0.095184,
+      "recall": 0.157292
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 12082,
+      "samples_after": 232
+    }
+  },
+  {
+    "timestamp": "2026-12-01T13:21:01.428608+00:00",
+    "dataset": "Project-AgML/TOM2024_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 232,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.64,
+    "inference_time_seconds_per_image": 0.002741,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.082159,
+      "precision": 0.084975,
+      "recall": 0.166667
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 12082,
+      "samples_after": 232
+    }
+  },
+  {
+    "timestamp": "2026-12-01T13:21:09.424083+00:00",
+    "dataset": "Project-AgML/TOM2024_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 232,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.56,
+    "inference_time_seconds_per_image": 0.011049,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.113293,
+      "precision": 0.179525,
+      "recall": 0.155208
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 12082,
+      "samples_after": 232
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:25:13.438480+00:00",
+    "dataset": "Project-AgML/TOM2024_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 232,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.87,
+    "inference_time_seconds_per_image": 0.003735,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.084824,
+      "precision": 0.077808,
+      "recall": 0.1625
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 12082,
+      "samples_after": 232
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:00:23.034664+00:00",
+    "dataset": "Project-AgML/TOM2024_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 232,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.86,
+    "inference_time_seconds_per_image": 0.003694,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.058611,
+      "precision": 0.047118,
+      "recall": 0.133333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 12082,
+      "samples_after": 232
+    }
+  },
+  {
+    "timestamp": "2026-12-03T01:06:16.988613+00:00",
+    "dataset": "Project-AgML/TOM2024_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 232,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 72.46,
+    "inference_time_seconds_per_image": 0.31232,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.253078,
+      "precision": 0.270376,
+      "recall": 0.290278,
+      "skipped_samples": 4,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: abiotic-disease-d, alternaria-d, alternaria-mite-d, aphids-p, bacterial-floundering-d, blossom-end-rot-d, bulb-blight-d, caterpillar-p, curvulariosis-d, excess-nitrogen-d, fusarium-d, healthy-fruit, healthy-leaf, helicoverpa-armigera-p, helminthosporiosis-d, mite-d, rust-d, spodoptera-frugiperda-a, spodoptera-frugiperda-p, stripe-d, sunburn-d, tomato-late-blight-d, tuta-absoluta-p, virosis-d. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: abiotic-disease-d, alternaria-d, alternaria-mite-d, aphids-p, bacterial-floundering-d, blossom-end-rot-d, bulb-blight-d, caterpillar-p, curvulariosis-d, excess-nitrogen-d, fusarium-d, healthy-fruit, healthy-leaf, helicoverpa-armigera-p, helminthosporiosis-d, mite-d, rust-d, spodoptera-frugiperda-a, spodoptera-frugiperda-p, stripe-d, sunburn-d, tomato-late-blight-d, tuta-absoluta-p, virosis-d), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 12082,
+      "samples_after": 232
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:33:19.766899+00:00",
+    "dataset": "Project-AgML/TOM2024_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "microsoft/resnet-50",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.997783,
+    "test_pct": 49.002217,
+    "val_pct": 0.0,
+    "num_samples": 221,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 1.18,
+    "inference_time_seconds_per_image": 0.00534,
+    "train_time_seconds": 15.22,
+    "train_time_seconds_per_image": 0.066174,
+    "metrics": {
+      "f1": 0.122309,
+      "precision": 0.197029,
+      "recall": 0.147222
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=230, test_samples=221.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 230,
+      "test_samples": 221,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 15.22
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 12082,
+      "samples_after": 221
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:55:13.107205+00:00",
+    "dataset": "Project-AgML/TOM2024_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/vit-base-patch16-224",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.997783,
+    "test_pct": 49.002217,
+    "val_pct": 0.0,
+    "num_samples": 221,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.37,
+    "inference_time_seconds_per_image": 0.001686,
+    "train_time_seconds": 10.72,
+    "train_time_seconds_per_image": 0.046609,
+    "metrics": {
+      "f1": 0.69025,
+      "precision": 0.709715,
+      "recall": 0.724074
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=230, test_samples=221.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 230,
+      "test_samples": 221,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 10.72
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 12082,
+      "samples_after": 221
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:12:10.191194+00:00",
+    "dataset": "Project-AgML/TOM2024_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.997783,
+    "test_pct": 49.002217,
+    "val_pct": 0.0,
+    "num_samples": 221,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.43,
+    "inference_time_seconds_per_image": 0.00196,
+    "train_time_seconds": 12.9,
+    "train_time_seconds_per_image": 0.056087,
+    "metrics": {
+      "f1": 0.74504,
+      "precision": 0.764125,
+      "recall": 0.765278
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=230, test_samples=221.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 230,
+      "test_samples": 221,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 12.9
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 12082,
+      "samples_after": 221
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:26:29.470125+00:00",
+    "dataset": "Project-AgML/TOM2024_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 232,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 13.85,
+    "inference_time_seconds_per_image": 0.059687,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.115345,
+      "precision": 0.135332,
+      "recall": 0.18125,
+      "skipped_samples": 1,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: abiotic-disease-d, alternaria-d, alternaria-mite-d, aphids-p, bacterial-floundering-d, blossom-end-rot-d, bulb-blight-d, caterpillar-p, curvulariosis-d, excess-nitrogen-d, fusarium-d, healthy-fruit, healthy-leaf, helicoverpa-armigera-p, helminthosporiosis-d, mite-d, rust-d, spodoptera-frugiperda-a, spodoptera-frugiperda-p, stripe-d, sunburn-d, tomato-late-blight-d, tuta-absoluta-p, virosis-d. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: abiotic-disease-d, alternaria-d, alternaria-mite-d, aphids-p, bacterial-floundering-d, blossom-end-rot-d, bulb-blight-d, caterpillar-p, curvulariosis-d, excess-nitrogen-d, fusarium-d, healthy-fruit, healthy-leaf, helicoverpa-armigera-p, helminthosporiosis-d, mite-d, rust-d, spodoptera-frugiperda-a, spodoptera-frugiperda-p, stripe-d, sunburn-d, tomato-late-blight-d, tuta-absoluta-p, virosis-d), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 12082,
+      "samples_after": 232
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:55:26.433747+00:00",
+    "dataset": "Project-AgML/TOM2024_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 232,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 10.98,
+    "inference_time_seconds_per_image": 0.047333,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.133862,
+      "precision": 0.126653,
+      "recall": 0.2375,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: abiotic-disease-d, alternaria-d, alternaria-mite-d, aphids-p, bacterial-floundering-d, blossom-end-rot-d, bulb-blight-d, caterpillar-p, curvulariosis-d, excess-nitrogen-d, fusarium-d, healthy-fruit, healthy-leaf, helicoverpa-armigera-p, helminthosporiosis-d, mite-d, rust-d, spodoptera-frugiperda-a, spodoptera-frugiperda-p, stripe-d, sunburn-d, tomato-late-blight-d, tuta-absoluta-p, virosis-d. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: abiotic-disease-d, alternaria-d, alternaria-mite-d, aphids-p, bacterial-floundering-d, blossom-end-rot-d, bulb-blight-d, caterpillar-p, curvulariosis-d, excess-nitrogen-d, fusarium-d, healthy-fruit, healthy-leaf, helicoverpa-armigera-p, helminthosporiosis-d, mite-d, rust-d, spodoptera-frugiperda-a, spodoptera-frugiperda-p, stripe-d, sunburn-d, tomato-late-blight-d, tuta-absoluta-p, virosis-d), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 12082,
+      "samples_after": 232
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:07:12.310281+00:00",
+    "dataset": "Project-AgML/TOM2024_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 232,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 27.35,
+    "inference_time_seconds_per_image": 0.117895,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.234984,
+      "precision": 0.304336,
+      "recall": 0.283333,
+      "skipped_samples": 3,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: abiotic-disease-d, alternaria-d, alternaria-mite-d, aphids-p, bacterial-floundering-d, blossom-end-rot-d, bulb-blight-d, caterpillar-p, curvulariosis-d, excess-nitrogen-d, fusarium-d, healthy-fruit, healthy-leaf, helicoverpa-armigera-p, helminthosporiosis-d, mite-d, rust-d, spodoptera-frugiperda-a, spodoptera-frugiperda-p, stripe-d, sunburn-d, tomato-late-blight-d, tuta-absoluta-p, virosis-d. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: abiotic-disease-d, alternaria-d, alternaria-mite-d, aphids-p, bacterial-floundering-d, blossom-end-rot-d, bulb-blight-d, caterpillar-p, curvulariosis-d, excess-nitrogen-d, fusarium-d, healthy-fruit, healthy-leaf, helicoverpa-armigera-p, helminthosporiosis-d, mite-d, rust-d, spodoptera-frugiperda-a, spodoptera-frugiperda-p, stripe-d, sunburn-d, tomato-late-blight-d, tuta-absoluta-p, virosis-d), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 12082,
+      "samples_after": 232
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:12:10.937789+00:00",
+    "dataset": "Project-AgML/TOM2024_disease_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 232,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 46.62,
+    "inference_time_seconds_per_image": 0.200963,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.299353,
+      "precision": 0.309394,
+      "recall": 0.383333,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: abiotic-disease-d, alternaria-d, alternaria-mite-d, aphids-p, bacterial-floundering-d, blossom-end-rot-d, bulb-blight-d, caterpillar-p, curvulariosis-d, excess-nitrogen-d, fusarium-d, healthy-fruit, healthy-leaf, helicoverpa-armigera-p, helminthosporiosis-d, mite-d, rust-d, spodoptera-frugiperda-a, spodoptera-frugiperda-p, stripe-d, sunburn-d, tomato-late-blight-d, tuta-absoluta-p, virosis-d. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: abiotic-disease-d, alternaria-d, alternaria-mite-d, aphids-p, bacterial-floundering-d, blossom-end-rot-d, bulb-blight-d, caterpillar-p, curvulariosis-d, excess-nitrogen-d, fusarium-d, healthy-fruit, healthy-leaf, helicoverpa-armigera-p, helminthosporiosis-d, mite-d, rust-d, spodoptera-frugiperda-a, spodoptera-frugiperda-p, stripe-d, sunburn-d, tomato-late-blight-d, tuta-absoluta-p, virosis-d), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 12082,
+      "samples_after": 232
+    }
+  }
+]

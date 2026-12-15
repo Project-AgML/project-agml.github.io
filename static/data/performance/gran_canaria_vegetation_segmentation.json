@@ -1,0 +1,75 @@
+[
+  {
+    "timestamp": "2026-12-04T06:07:22.720012+00:00",
+    "dataset": "Project-AgML/gran_canaria_vegetation_segmentation",
+    "dataset_config": null,
+    "split": "train",
+    "model": "nvidia/segformer-b2-finetuned-ade-512-512",
+    "task": "segmentation",
+    "result_type": "fine-tuned",
+    "sampling": "max_50",
+    "optimized": "no",
+    "train_pct": 16.666667,
+    "test_pct": 83.333333,
+    "val_pct": 0.0,
+    "num_samples": 50,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 2.41,
+    "inference_time_seconds_per_image": 0.048108,
+    "train_time_seconds": 21.69,
+    "train_time_seconds_per_image": 2.169,
+    "metrics": {
+      "mean_iou": 0.11895,
+      "pixel_accuracy": 0.379773,
+      "iou_per_class": [
+        0.0,
+        0.299983,
+        0.251499,
+        0.0,
+        0.048141,
+        0.0,
+        0.0,
+        0.341601,
+        0.0,
+        0.320011,
+        0.0,
+        0.156442,
+        0.025283,
+        0.181961,
+        0.0,
+        5.6e-05,
+        0.0,
+        0.186193,
+        0.0,
+        0.567831
+      ]
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=0.0001, weight_decay=0.01, epochs=40, batch_size=4, amp=torch.bfloat16, seed=42, train_samples=10, test_samples=50.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 10,
+      "test_samples": 50,
+      "epochs": 40,
+      "lr": 0.0001,
+      "weight_decay": 0.01,
+      "batch_size": 4,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 21.69
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": 50,
+      "samples_per_class": null,
+      "stratify_cols": [
+        "mask"
+      ],
+      "seed": 42,
+      "samples_before": 555,
+      "samples_after": 50
+    }
+  }
+]

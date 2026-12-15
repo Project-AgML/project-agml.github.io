@@ -9,15 +9,15 @@
     "task": "classification",
     "result_type": "zero-shot",
     "optimized": "no",
-    "train_pct": 0.0,
-    "test_pct": 100.0,
-    "val_pct": 0.0,
+    "train_pct": 0,
+    "test_pct": 100,
+    "val_pct": 0,
     "num_samples": 902,
     "device": "cuda",
     "inference_time_seconds": 148.6,
     "inference_time_seconds_per_image": 0.164747,
-    "train_time_seconds": 0.0,
-    "train_time_seconds_per_image": 0.0,
+    "train_time_seconds": 0,
+    "train_time_seconds_per_image": 0,
     "metrics": {
       "f1": 0.071644,
       "precision": 0.131937,
@@ -25,5 +25,595 @@
       "skipped_samples": 0
     },
     "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: boron-B, calcium-Ca, healthy, iron-Fe, magnesium-Mg, manganese-Mn, nitrogen-N, phosphorus-P, potasium-K. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: boron-B, calcium-Ca, healthy, iron-Fe, magnesium-Mg, manganese-Mn, nitrogen-N, phosphorus-P, potasium-K), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
+  },
+  {
+    "timestamp": "2026-12-01T03:54:47.771020+00:00",
+    "dataset": "Project-AgML/CoLeaf_nutritional_deficiency_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 86,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 16.1,
+    "inference_time_seconds_per_image": 0.187245,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.137026,
+      "precision": 0.294949,
+      "recall": 0.255556,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: boron-B, calcium-Ca, healthy, iron-Fe, magnesium-Mg, manganese-Mn, nitrogen-N, phosphorus-P, potasium-K. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: boron-B, calcium-Ca, healthy, iron-Fe, magnesium-Mg, manganese-Mn, nitrogen-N, phosphorus-P, potasium-K), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 902,
+      "samples_after": 86
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:47:24.103701+00:00",
+    "dataset": "Project-AgML/CoLeaf_nutritional_deficiency_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 86,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 14.21,
+    "inference_time_seconds_per_image": 0.165267,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.077789,
+      "precision": 0.100444,
+      "recall": 0.122222
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 902,
+      "samples_after": 86
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:47:38.570344+00:00",
+    "dataset": "Project-AgML/CoLeaf_nutritional_deficiency_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 86,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 9.9,
+    "inference_time_seconds_per_image": 0.115147,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.125902,
+      "precision": 0.101313,
+      "recall": 0.177778
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 902,
+      "samples_after": 86
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:47:55.987590+00:00",
+    "dataset": "Project-AgML/CoLeaf_nutritional_deficiency_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 86,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 12.36,
+    "inference_time_seconds_per_image": 0.143727,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.083232,
+      "precision": 0.107504,
+      "recall": 0.122222
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 902,
+      "samples_after": 86
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:47:15.940409+00:00",
+    "dataset": "Project-AgML/CoLeaf_nutritional_deficiency_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 86,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 21.52,
+    "inference_time_seconds_per_image": 0.250201,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.096567,
+      "precision": 0.212698,
+      "recall": 0.133333
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 902,
+      "samples_after": 86
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:06:22.471303+00:00",
+    "dataset": "Project-AgML/CoLeaf_nutritional_deficiency_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 86,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 20.75,
+    "inference_time_seconds_per_image": 0.241277,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.043458,
+      "precision": 0.124269,
+      "recall": 0.111111
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 902,
+      "samples_after": 86
+    }
+  },
+  {
+    "timestamp": "2026-12-03T06:51:30.931593+00:00",
+    "dataset": "Project-AgML/CoLeaf_nutritional_deficiency_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 86,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 559.07,
+    "inference_time_seconds_per_image": 6.5008,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.188589,
+      "precision": 0.254145,
+      "recall": 0.286728,
+      "skipped_samples": 5,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: boron-B, calcium-Ca, healthy, iron-Fe, magnesium-Mg, manganese-Mn, nitrogen-N, phosphorus-P, potasium-K. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: boron-B, calcium-Ca, healthy, iron-Fe, magnesium-Mg, manganese-Mn, nitrogen-N, phosphorus-P, potasium-K), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 902,
+      "samples_after": 86
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:41:38.642972+00:00",
+    "dataset": "Project-AgML/CoLeaf_nutritional_deficiency_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "microsoft/resnet-50",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 51.204819,
+    "test_pct": 48.795181,
+    "val_pct": 0.0,
+    "num_samples": 81,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 15.69,
+    "inference_time_seconds_per_image": 0.193763,
+    "train_time_seconds": 404.22,
+    "train_time_seconds_per_image": 4.755529,
+    "metrics": {
+      "f1": 0.115984,
+      "precision": 0.123486,
+      "recall": 0.144444
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=85, test_samples=81.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 85,
+      "test_samples": 81,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 404.22
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 902,
+      "samples_after": 81
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:54:55.367755+00:00",
+    "dataset": "Project-AgML/CoLeaf_nutritional_deficiency_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/vit-base-patch16-224",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 51.204819,
+    "test_pct": 48.795181,
+    "val_pct": 0.0,
+    "num_samples": 81,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 13.04,
+    "inference_time_seconds_per_image": 0.16094,
+    "train_time_seconds": 476.1,
+    "train_time_seconds_per_image": 5.601176,
+    "metrics": {
+      "f1": 0.564216,
+      "precision": 0.548733,
+      "recall": 0.611111
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=85, test_samples=81.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 85,
+      "test_samples": 81,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 476.1
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 902,
+      "samples_after": 81
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:10:49.060687+00:00",
+    "dataset": "Project-AgML/CoLeaf_nutritional_deficiency_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 51.204819,
+    "test_pct": 48.795181,
+    "val_pct": 0.0,
+    "num_samples": 81,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 10.65,
+    "inference_time_seconds_per_image": 0.131499,
+    "train_time_seconds": 397.07,
+    "train_time_seconds_per_image": 4.671412,
+    "metrics": {
+      "f1": 0.217469,
+      "precision": 0.213108,
+      "recall": 0.277778
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=85, test_samples=81.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 85,
+      "test_samples": 81,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 397.07
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 902,
+      "samples_after": 81
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:08:39.535767+00:00",
+    "dataset": "Project-AgML/CoLeaf_nutritional_deficiency_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 86,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 19.15,
+    "inference_time_seconds_per_image": 0.222663,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.04328,
+      "precision": 0.045286,
+      "recall": 0.133333,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: boron-B, calcium-Ca, healthy, iron-Fe, magnesium-Mg, manganese-Mn, nitrogen-N, phosphorus-P, potasium-K. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: boron-B, calcium-Ca, healthy, iron-Fe, magnesium-Mg, manganese-Mn, nitrogen-N, phosphorus-P, potasium-K), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 902,
+      "samples_after": 86
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:44:58.479447+00:00",
+    "dataset": "Project-AgML/CoLeaf_nutritional_deficiency_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 86,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 39.89,
+    "inference_time_seconds_per_image": 0.463861,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.226455,
+      "precision": 0.246004,
+      "recall": 0.333333,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: boron-B, calcium-Ca, healthy, iron-Fe, magnesium-Mg, manganese-Mn, nitrogen-N, phosphorus-P, potasium-K. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: boron-B, calcium-Ca, healthy, iron-Fe, magnesium-Mg, manganese-Mn, nitrogen-N, phosphorus-P, potasium-K), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 902,
+      "samples_after": 86
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:46:20.424637+00:00",
+    "dataset": "Project-AgML/CoLeaf_nutritional_deficiency_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 86,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 20.49,
+    "inference_time_seconds_per_image": 0.238307,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.017544,
+      "precision": 0.009524,
+      "recall": 0.111111,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: boron-B, calcium-Ca, healthy, iron-Fe, magnesium-Mg, manganese-Mn, nitrogen-N, phosphorus-P, potasium-K. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: boron-B, calcium-Ca, healthy, iron-Fe, magnesium-Mg, manganese-Mn, nitrogen-N, phosphorus-P, potasium-K), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 902,
+      "samples_after": 86
+    }
+  },
+  {
+    "timestamp": "2026-12-07T06:09:50.354910+00:00",
+    "dataset": "Project-AgML/CoLeaf_nutritional_deficiency_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 86,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 300.78,
+    "inference_time_seconds_per_image": 3.497418,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.105888,
+      "precision": 0.122024,
+      "recall": 0.2,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: boron-B, calcium-Ca, healthy, iron-Fe, magnesium-Mg, manganese-Mn, nitrogen-N, phosphorus-P, potasium-K. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: boron-B, calcium-Ca, healthy, iron-Fe, magnesium-Mg, manganese-Mn, nitrogen-N, phosphorus-P, potasium-K), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 902,
+      "samples_after": 86
+    }
   }
 ]

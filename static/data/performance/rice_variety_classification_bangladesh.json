@@ -52,5 +52,491 @@
       "skipped_samples": 34
     },
     "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: BD30, BD33, BD39, BD49, BD51, BD52, BD56, BD57, BD70, BD72, BD75, BD76, BD79, BD85, BD87, BD91, BD93, BD95, BR22, BR23, BRRI102, BRRI67, BRRI74, Binadhan10, Binadhan11, Binadhan12, Binadhan14, Binadhan16, Binadhan17, Binadhan19, Binadhan20, Binadhan21, Binadhan23, Binadhan24, Binadhan25, Binadhan26, Binadhan7, Binadhan8. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BD30, BD33, BD39, BD49, BD51, BD52, BD56, BD57, BD70, BD72, BD75, BD76, BD79, BD85, BD87, BD91, BD93, BD95, BR22, BR23, BRRI102, BRRI67, BRRI74, Binadhan10, Binadhan11, Binadhan12, Binadhan14, Binadhan16, Binadhan17, Binadhan19, Binadhan20, Binadhan21, Binadhan23, Binadhan24, Binadhan25, Binadhan26, Binadhan7, Binadhan8), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
+  },
+  {
+    "timestamp": "2026-12-01T05:55:51.173969+00:00",
+    "dataset": "Project-AgML/rice_variety_classification_bangladesh",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 380,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 37.94,
+    "inference_time_seconds_per_image": 0.099841,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.015332,
+      "precision": 0.016997,
+      "recall": 0.021053,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: BD30, BD33, BD39, BD49, BD51, BD52, BD56, BD57, BD70, BD72, BD75, BD76, BD79, BD85, BD87, BD91, BD93, BD95, BR22, BR23, BRRI102, BRRI67, BRRI74, Binadhan10, Binadhan11, Binadhan12, Binadhan14, Binadhan16, Binadhan17, Binadhan19, Binadhan20, Binadhan21, Binadhan23, Binadhan24, Binadhan25, Binadhan26, Binadhan7, Binadhan8. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BD30, BD33, BD39, BD49, BD51, BD52, BD56, BD57, BD70, BD72, BD75, BD76, BD79, BD85, BD87, BD91, BD93, BD95, BR22, BR23, BRRI102, BRRI67, BRRI74, Binadhan10, Binadhan11, Binadhan12, Binadhan14, Binadhan16, Binadhan17, Binadhan19, Binadhan20, Binadhan21, Binadhan23, Binadhan24, Binadhan25, Binadhan26, Binadhan7, Binadhan8), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 19000,
+      "samples_after": 380
+    }
+  },
+  {
+    "timestamp": "2026-12-01T09:36:27.440341+00:00",
+    "dataset": "Project-AgML/rice_variety_classification_bangladesh",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 380,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 161.18,
+    "inference_time_seconds_per_image": 0.424145,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.024368,
+      "precision": 0.025298,
+      "recall": 0.026316,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: BD30, BD33, BD39, BD49, BD51, BD52, BD56, BD57, BD70, BD72, BD75, BD76, BD79, BD85, BD87, BD91, BD93, BD95, BR22, BR23, BRRI102, BRRI67, BRRI74, Binadhan10, Binadhan11, Binadhan12, Binadhan14, Binadhan16, Binadhan17, Binadhan19, Binadhan20, Binadhan21, Binadhan23, Binadhan24, Binadhan25, Binadhan26, Binadhan7, Binadhan8. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BD30, BD33, BD39, BD49, BD51, BD52, BD56, BD57, BD70, BD72, BD75, BD76, BD79, BD85, BD87, BD91, BD93, BD95, BR22, BR23, BRRI102, BRRI67, BRRI74, Binadhan10, Binadhan11, Binadhan12, Binadhan14, Binadhan16, Binadhan17, Binadhan19, Binadhan20, Binadhan21, Binadhan23, Binadhan24, Binadhan25, Binadhan26, Binadhan7, Binadhan8), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 19000,
+      "samples_after": 380
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:02:32.218335+00:00",
+    "dataset": "Project-AgML/rice_variety_classification_bangladesh",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 380,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 10.9,
+    "inference_time_seconds_per_image": 0.028682,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.001552,
+      "precision": 0.000845,
+      "recall": 0.015789
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 19000,
+      "samples_after": 380
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:02:42.697836+00:00",
+    "dataset": "Project-AgML/rice_variety_classification_bangladesh",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 380,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 2.48,
+    "inference_time_seconds_per_image": 0.006528,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.00445,
+      "precision": 0.00254,
+      "recall": 0.028947
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 19000,
+      "samples_after": 380
+    }
+  },
+  {
+    "timestamp": "2026-12-01T17:02:56.994866+00:00",
+    "dataset": "Project-AgML/rice_variety_classification_bangladesh",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 380,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.83,
+    "inference_time_seconds_per_image": 0.015342,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.005555,
+      "precision": 0.003242,
+      "recall": 0.023684
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 19000,
+      "samples_after": 380
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:52:55.291266+00:00",
+    "dataset": "Project-AgML/rice_variety_classification_bangladesh",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 380,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 9.68,
+    "inference_time_seconds_per_image": 0.025483,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.00147,
+      "precision": 0.000756,
+      "recall": 0.026316
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 19000,
+      "samples_after": 380
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:11:07.053867+00:00",
+    "dataset": "Project-AgML/rice_variety_classification_bangladesh",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 380,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 3.62,
+    "inference_time_seconds_per_image": 0.009518,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.001595,
+      "precision": 0.000825,
+      "recall": 0.023684
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 19000,
+      "samples_after": 380
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:14:21.264135+00:00",
+    "dataset": "Project-AgML/rice_variety_classification_bangladesh",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 380,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 5.73,
+    "inference_time_seconds_per_image": 0.015092,
+    "train_time_seconds": 54.19,
+    "train_time_seconds_per_image": 0.142605,
+    "metrics": {
+      "f1": 0.312834,
+      "precision": 0.373157,
+      "recall": 0.342105
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=380, test_samples=380.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 380,
+      "test_samples": 380,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 54.19
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 19000,
+      "samples_after": 380
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:11:25.025039+00:00",
+    "dataset": "Project-AgML/rice_variety_classification_bangladesh",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 380,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 32.58,
+    "inference_time_seconds_per_image": 0.085728,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.005733,
+      "precision": 0.003553,
+      "recall": 0.018421,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: BD30, BD33, BD39, BD49, BD51, BD52, BD56, BD57, BD70, BD72, BD75, BD76, BD79, BD85, BD87, BD91, BD93, BD95, BR22, BR23, BRRI102, BRRI67, BRRI74, Binadhan10, Binadhan11, Binadhan12, Binadhan14, Binadhan16, Binadhan17, Binadhan19, Binadhan20, Binadhan21, Binadhan23, Binadhan24, Binadhan25, Binadhan26, Binadhan7, Binadhan8. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BD30, BD33, BD39, BD49, BD51, BD52, BD56, BD57, BD70, BD72, BD75, BD76, BD79, BD85, BD87, BD91, BD93, BD95, BR22, BR23, BRRI102, BRRI67, BRRI74, Binadhan10, Binadhan11, Binadhan12, Binadhan14, Binadhan16, Binadhan17, Binadhan19, Binadhan20, Binadhan21, Binadhan23, Binadhan24, Binadhan25, Binadhan26, Binadhan7, Binadhan8), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 19000,
+      "samples_after": 380
+    }
+  },
+  {
+    "timestamp": "2026-12-07T04:41:51.771742+00:00",
+    "dataset": "Project-AgML/rice_variety_classification_bangladesh",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 380,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 29.97,
+    "inference_time_seconds_per_image": 0.078865,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.00136,
+      "precision": 0.000698,
+      "recall": 0.026316,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: BD30, BD33, BD39, BD49, BD51, BD52, BD56, BD57, BD70, BD72, BD75, BD76, BD79, BD85, BD87, BD91, BD93, BD95, BR22, BR23, BRRI102, BRRI67, BRRI74, Binadhan10, Binadhan11, Binadhan12, Binadhan14, Binadhan16, Binadhan17, Binadhan19, Binadhan20, Binadhan21, Binadhan23, Binadhan24, Binadhan25, Binadhan26, Binadhan7, Binadhan8. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BD30, BD33, BD39, BD49, BD51, BD52, BD56, BD57, BD70, BD72, BD75, BD76, BD79, BD85, BD87, BD91, BD93, BD95, BR22, BR23, BRRI102, BRRI67, BRRI74, Binadhan10, Binadhan11, Binadhan12, Binadhan14, Binadhan16, Binadhan17, Binadhan19, Binadhan20, Binadhan21, Binadhan23, Binadhan24, Binadhan25, Binadhan26, Binadhan7, Binadhan8), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 19000,
+      "samples_after": 380
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:06:07.388911+00:00",
+    "dataset": "Project-AgML/rice_variety_classification_bangladesh",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 380,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 51.46,
+    "inference_time_seconds_per_image": 0.135426,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.009612,
+      "precision": 0.009064,
+      "recall": 0.010526,
+      "skipped_samples": 119,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: BD30, BD33, BD39, BD49, BD51, BD52, BD56, BD57, BD70, BD72, BD75, BD76, BD79, BD85, BD87, BD91, BD93, BD95, BR22, BR23, BRRI102, BRRI67, BRRI74, Binadhan10, Binadhan11, Binadhan12, Binadhan14, Binadhan16, Binadhan17, Binadhan19, Binadhan20, Binadhan21, Binadhan23, Binadhan24, Binadhan25, Binadhan26, Binadhan7, Binadhan8. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BD30, BD33, BD39, BD49, BD51, BD52, BD56, BD57, BD70, BD72, BD75, BD76, BD79, BD85, BD87, BD91, BD93, BD95, BR22, BR23, BRRI102, BRRI67, BRRI74, Binadhan10, Binadhan11, Binadhan12, Binadhan14, Binadhan16, Binadhan17, Binadhan19, Binadhan20, Binadhan21, Binadhan23, Binadhan24, Binadhan25, Binadhan26, Binadhan7, Binadhan8), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 19000,
+      "samples_after": 380
+    }
+  },
+  {
+    "timestamp": "2026-12-07T05:09:16.064930+00:00",
+    "dataset": "Project-AgML/rice_variety_classification_bangladesh",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 380,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 66.07,
+    "inference_time_seconds_per_image": 0.173879,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.017084,
+      "precision": 0.023428,
+      "recall": 0.023684,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: BD30, BD33, BD39, BD49, BD51, BD52, BD56, BD57, BD70, BD72, BD75, BD76, BD79, BD85, BD87, BD91, BD93, BD95, BR22, BR23, BRRI102, BRRI67, BRRI74, Binadhan10, Binadhan11, Binadhan12, Binadhan14, Binadhan16, Binadhan17, Binadhan19, Binadhan20, Binadhan21, Binadhan23, Binadhan24, Binadhan25, Binadhan26, Binadhan7, Binadhan8. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BD30, BD33, BD39, BD49, BD51, BD52, BD56, BD57, BD70, BD72, BD75, BD76, BD79, BD85, BD87, BD91, BD93, BD95, BR22, BR23, BRRI102, BRRI67, BRRI74, Binadhan10, Binadhan11, Binadhan12, Binadhan14, Binadhan16, Binadhan17, Binadhan19, Binadhan20, Binadhan21, Binadhan23, Binadhan24, Binadhan25, Binadhan26, Binadhan7, Binadhan8), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 19000,
+      "samples_after": 380
+    }
   }
 ]

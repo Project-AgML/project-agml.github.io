@@ -9,15 +9,15 @@
     "task": "classification",
     "result_type": "zero-shot",
     "optimized": "no",
-    "train_pct": 0.0,
-    "test_pct": 100.0,
-    "val_pct": 0.0,
+    "train_pct": 0,
+    "test_pct": 100,
+    "val_pct": 0,
     "num_samples": 2763,
     "device": "cuda",
     "inference_time_seconds": 305.73,
     "inference_time_seconds_per_image": 0.110652,
-    "train_time_seconds": 0.0,
-    "train_time_seconds_per_image": 0.0,
+    "train_time_seconds": 0,
+    "train_time_seconds_per_image": 0,
     "metrics": {
       "f1": 0.21789,
       "precision": 0.365855,
@@ -36,15 +36,15 @@
     "task": "classification",
     "result_type": "zero-shot",
     "optimized": "no",
-    "train_pct": 0.0,
-    "test_pct": 100.0,
-    "val_pct": 0.0,
+    "train_pct": 0,
+    "test_pct": 100,
+    "val_pct": 0,
     "num_samples": 2763,
     "device": "cuda",
     "inference_time_seconds": 556.13,
     "inference_time_seconds_per_image": 0.201278,
-    "train_time_seconds": 0.0,
-    "train_time_seconds_per_image": 0.0,
+    "train_time_seconds": 0,
+    "train_time_seconds_per_image": 0,
     "metrics": {
       "f1": 0.186999,
       "precision": 0.217228,
@@ -52,5 +52,555 @@
       "skipped_samples": 22
     },
     "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: BHIMKOL, JAHAJI FRUIT, JAHAJI LEAF, JAHAJI STEM, KACHKOL FRUIT, MALBHOG FRUIT, MALBHOG LEAF. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BHIMKOL, JAHAJI FRUIT, JAHAJI LEAF, JAHAJI STEM, KACHKOL FRUIT, MALBHOG FRUIT, MALBHOG LEAF), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
+  },
+  {
+    "timestamp": "2026-12-01T04:11:45.896763+00:00",
+    "dataset": "Project-AgML/PFSD_Musa_banana_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-12b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 70,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 5.75,
+    "inference_time_seconds_per_image": 0.082165,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.361488,
+      "precision": 0.318686,
+      "recall": 0.471429,
+      "skipped_samples": 0,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: BHIMKOL, JAHAJI FRUIT, JAHAJI LEAF, JAHAJI STEM, KACHKOL FRUIT, MALBHOG FRUIT, MALBHOG LEAF. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BHIMKOL, JAHAJI FRUIT, JAHAJI LEAF, JAHAJI STEM, KACHKOL FRUIT, MALBHOG FRUIT, MALBHOG LEAF), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2763,
+      "samples_after": 70
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:48:47.543646+00:00",
+    "dataset": "Project-AgML/PFSD_Musa_banana_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-large-patch14",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 70,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.26,
+    "inference_time_seconds_per_image": 0.003749,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.151617,
+      "precision": 0.155678,
+      "recall": 0.285714
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2763,
+      "samples_after": 70
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:48:52.155792+00:00",
+    "dataset": "Project-AgML/PFSD_Musa_banana_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 70,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.16,
+    "inference_time_seconds_per_image": 0.002352,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.035714,
+      "precision": 0.020408,
+      "recall": 0.142857
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2763,
+      "samples_after": 70
+    }
+  },
+  {
+    "timestamp": "2026-12-01T16:48:57.591832+00:00",
+    "dataset": "Project-AgML/PFSD_Musa_banana_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip2-so400m-patch14-384",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 70,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.72,
+    "inference_time_seconds_per_image": 0.010279,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.112888,
+      "precision": 0.220028,
+      "recall": 0.142857
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2763,
+      "samples_after": 70
+    }
+  },
+  {
+    "timestamp": "2026-12-02T19:47:33.156984+00:00",
+    "dataset": "Project-AgML/PFSD_Musa_banana_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "openai/clip-vit-base-patch32",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 70,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 0.23,
+    "inference_time_seconds_per_image": 0.003331,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.161451,
+      "precision": 0.125043,
+      "recall": 0.242857
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2763,
+      "samples_after": 70
+    }
+  },
+  {
+    "timestamp": "2026-12-02T20:06:35.979286+00:00",
+    "dataset": "Project-AgML/PFSD_Musa_banana_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/siglip-base-patch16-224",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 70,
+    "device": "cuda",
+    "gpu_name": "NVIDIA H100 NVL",
+    "inference_time_seconds": 0.29,
+    "inference_time_seconds_per_image": 0.004147,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.118068,
+      "precision": 0.081207,
+      "recall": 0.242857
+    },
+    "notes": "",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2763,
+      "samples_after": 70
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:41:55.148128+00:00",
+    "dataset": "Project-AgML/PFSD_Musa_banana_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "microsoft/resnet-50",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 70,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.08,
+    "inference_time_seconds_per_image": 0.001084,
+    "train_time_seconds": 5.67,
+    "train_time_seconds_per_image": 0.081,
+    "metrics": {
+      "f1": 0.225189,
+      "precision": 0.211957,
+      "recall": 0.271429
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=70, test_samples=70.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 70,
+      "test_samples": 70,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 5.67
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2763,
+      "samples_after": 70
+    }
+  },
+  {
+    "timestamp": "2026-12-04T03:55:09.892527+00:00",
+    "dataset": "Project-AgML/PFSD_Musa_banana_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/vit-base-patch16-224",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 70,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 0.12,
+    "inference_time_seconds_per_image": 0.00174,
+    "train_time_seconds": 4.21,
+    "train_time_seconds_per_image": 0.060143,
+    "metrics": {
+      "f1": 0.806452,
+      "precision": 0.84982,
+      "recall": 0.814286
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=70, test_samples=70.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 70,
+      "test_samples": 70,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 4.21
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2763,
+      "samples_after": 70
+    }
+  },
+  {
+    "timestamp": "2026-12-04T04:11:01.553711+00:00",
+    "dataset": "Project-AgML/PFSD_Musa_banana_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "facebook/dinov2-base",
+    "task": "classification",
+    "result_type": "fine-tuned",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 50.0,
+    "test_pct": 50.0,
+    "val_pct": 0.0,
+    "num_samples": 70,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 0.09,
+    "inference_time_seconds_per_image": 0.001263,
+    "train_time_seconds": 3.66,
+    "train_time_seconds_per_image": 0.052286,
+    "metrics": {
+      "f1": 0.826915,
+      "precision": 0.840123,
+      "recall": 0.828571
+    },
+    "notes": "Fine-tuning (10-shot): optimizer=AdamW, lr=5e-05, weight_decay=0.01, epochs=10, batch_size=16, amp=torch.bfloat16, seed=42, train_samples=70, test_samples=70.",
+    "finetune": {
+      "mode": "10-shot",
+      "k_shot": 10,
+      "split_seed": 42,
+      "train_samples": 70,
+      "test_samples": 70,
+      "epochs": 10,
+      "lr": 5e-05,
+      "weight_decay": 0.01,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "amp_dtype": "torch.bfloat16",
+      "training_time_seconds": 3.66
+    },
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2763,
+      "samples_after": 70
+    }
+  },
+  {
+    "timestamp": "2026-12-07T02:50:18.849945+00:00",
+    "dataset": "Project-AgML/PFSD_Musa_banana_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "Qwen/Qwen3.5-9B",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 70,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "inference_time_seconds": 23.93,
+    "inference_time_seconds_per_image": 0.34185,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.351919,
+      "precision": 0.366497,
+      "recall": 0.4,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "qwen classification prompt: 'Classify the image into exactly one of the following categories: BHIMKOL, JAHAJI FRUIT, JAHAJI LEAF, JAHAJI STEM, KACHKOL FRUIT, MALBHOG FRUIT, MALBHOG LEAF. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BHIMKOL, JAHAJI FRUIT, JAHAJI LEAF, JAHAJI STEM, KACHKOL FRUIT, MALBHOG FRUIT, MALBHOG LEAF), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2763,
+      "samples_after": 70
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:42:32.906511+00:00",
+    "dataset": "Project-AgML/PFSD_Musa_banana_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "moonshotai/Kimi-VL-A3B-Instruct",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 70,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 6.27,
+    "inference_time_seconds_per_image": 0.089534,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.250567,
+      "precision": 0.217262,
+      "recall": 0.385714,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "kimi_instruct classification prompt: 'Classify the image into exactly one of the following categories: BHIMKOL, JAHAJI FRUIT, JAHAJI LEAF, JAHAJI STEM, KACHKOL FRUIT, MALBHOG FRUIT, MALBHOG LEAF. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BHIMKOL, JAHAJI FRUIT, JAHAJI LEAF, JAHAJI STEM, KACHKOL FRUIT, MALBHOG FRUIT, MALBHOG LEAF), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.2}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2763,
+      "samples_after": 70
+    }
+  },
+  {
+    "timestamp": "2026-12-07T03:51:11.237035+00:00",
+    "dataset": "Project-AgML/PFSD_Musa_banana_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-26B-A4B-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 70,
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "inference_time_seconds": 34.82,
+    "inference_time_seconds_per_image": 0.497372,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.321035,
+      "precision": 0.300998,
+      "recall": 0.414286,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: BHIMKOL, JAHAJI FRUIT, JAHAJI LEAF, JAHAJI STEM, KACHKOL FRUIT, MALBHOG FRUIT, MALBHOG LEAF. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BHIMKOL, JAHAJI FRUIT, JAHAJI LEAF, JAHAJI STEM, KACHKOL FRUIT, MALBHOG FRUIT, MALBHOG LEAF), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2763,
+      "samples_after": 70
+    }
+  },
+  {
+    "timestamp": "2026-12-07T07:02:55.509293+00:00",
+    "dataset": "Project-AgML/PFSD_Musa_banana_variety_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "google/gemma-4-e4b-it",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "sampling": "10_per_class",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 70,
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+    "inference_time_seconds": 7.26,
+    "inference_time_seconds_per_image": 0.103728,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.250567,
+      "precision": 0.217262,
+      "recall": 0.385714,
+      "skipped_samples": 0,
+      "unanswered_scored_as_wrong": true,
+      "unreadable_images": 0
+    },
+    "notes": "gemma classification prompt: 'Classify the image into exactly one of the following categories: BHIMKOL, JAHAJI FRUIT, JAHAJI LEAF, JAHAJI STEM, KACHKOL FRUIT, MALBHOG FRUIT, MALBHOG LEAF. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: BHIMKOL, JAHAJI FRUIT, JAHAJI LEAF, JAHAJI STEM, KACHKOL FRUIT, MALBHOG FRUIT, MALBHOG LEAF), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match count as wrong predictions (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics).",
+    "sample": {
+      "fraction": null,
+      "max_samples": null,
+      "samples_per_class": 10,
+      "stratify_cols": [
+        "label"
+      ],
+      "seed": 42,
+      "samples_before": 2763,
+      "samples_after": 70
+    }
   }
 ]
