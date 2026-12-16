@@ -78,7 +78,7 @@ const config: Config = {
           className: 'navbar__divider',
           value: '<span aria-hidden="true"></span>',
         },
-        {to: '/datasets', label: 'Datasets', position: 'left', activeBaseRegex: '^/datasets/?$'},
+        {to: '/datasets', label: 'Datasets', position: 'left', activeBaseRegex: '^/datasets'},
         {to: '/models', label: 'Models', position: 'left'},
         {to: '/benchmarks', label: 'Benchmarks', position: 'left', activeBaseRegex: '^/(benchmarks|leaderboard)'},
         {
@@ -88,7 +88,6 @@ const config: Config = {
           value: '<span aria-hidden="true"></span>',
         },
         {to: '/ag-stats', label: 'Ag Stats', position: 'left'},
-        {to: '/datasets/explore', label: 'Explore', position: 'right'},
         {
           href: 'https://github.com/Project-AgML/AgML',
           label: 'View on GitHub',

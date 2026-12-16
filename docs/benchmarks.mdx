@@ -5,15 +5,20 @@ sidebar_position: 2
 
 ## Benchmarks and agml-bench
 
-The [Benchmarks](/benchmarks) page groups AgML model results by how much of each dataset a model is evaluated on.
+The [Benchmarks](/benchmarks) page lists AgML model leaderboards by task (classification, detection, segmentation,
+VQA). Each task has one leaderboard per evaluation method, and every leaderboard has a switcher to the other methods for
+the same task. The methods differ in how much of each dataset a model is evaluated on:
 
-| Category | What is evaluated | Where the results come from |
+| Method | What is evaluated | Where the results come from |
 | :--- | :--- | :--- |
 | Full-dataset | Every image of each benchmarked dataset | Per-dataset run records in this repository ([Contributing leaderboard results](/docs/contributing-results)) |
-| Subsampled | A frozen, versioned sample of every eligible AgML dataset | [agml-bench](https://github.com/Project-AgML/agml-bench) |
-| Sampled & few-shot | 10 stratified images per class of each dataset; few-shot boards train on k labelled images or k boxes per class; separate 500-image boards (up to 500 stratified images per dataset) | Per-dataset run records in this repository, from the AgML benchmarking scripts |
-| Dataset quality | The datasets themselves, not models | Dataset benchmarking results in this repository |
+| agml-bench (subsampled) | A frozen, versioned sample of every eligible AgML dataset | [agml-bench](https://github.com/Project-AgML/agml-bench) |
+| 10 per class, few-shot | 10 stratified images per class of each dataset; few-shot boards train on k labelled images or k boxes per class | Per-dataset run records in this repository, from the AgML benchmarking scripts |
+| 500 images | Up to 500 stratified images per dataset | Per-dataset run records in this repository, from the AgML benchmarking scripts |
 | Held-out (planned) | Images that are not publicly released | Not yet available |
+
+Dataset quality (how hard and how clean each dataset is) scores datasets rather than models, so it is under
+[Datasets → Quality](/datasets/quality), and in each dataset's details.
 
 The subsampled benchmark makes it affordable to evaluate a large vision-language model (VLM) on all of AgML at once.
 It covers classification, detection, segmentation and visual question answering (VQA) with the same prompts, items
@@ -36,7 +41,7 @@ Use the subsampled leaderboard to compare VLMs on one fixed, versioned yardstick
 to see how a wider range of models does per dataset, crop and task, and how much a few labelled images help. With 10
 images per class and one run, per-dataset differences of a few points between models are within run-to-run noise.
 
-The Sampled & few-shot tab also has two 500-image boards (zero-shot classification and detection on up to 500
+There are also two 500-image boards (zero-shot classification and detection on up to 500
 stratified images per dataset, seed 42). They come from an earlier run of the same scripts with a different sample
 size and model set, so they are kept as their own boards and not compared with the 10-per-class boards.
 

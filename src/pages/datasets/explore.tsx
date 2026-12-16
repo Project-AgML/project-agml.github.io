@@ -27,6 +27,7 @@ import {
   type TreeKind,
   type TreeNode,
 } from '../../lib/taxonomy';
+import { DatasetsViewNav } from '../../components/DatasetsViewNav';
 import styles from './explore.module.css';
 
 const TREE_PARAM = 'tree';
@@ -356,10 +357,9 @@ function NodeDetail({
             modality: modalityFilter,
             platform: platformFilter,
             countryIso3: country,
-            includeExternal: externalCount > 0,
           })
         : buildExplicitListSnippet(shownDatasets),
-    [codeTab, node, labels, mlTaskFilter, agFocusFilter, modalityFilter, platformFilter, country, externalCount, shownDatasets]
+    [codeTab, node, labels, mlTaskFilter, agFocusFilter, modalityFilter, platformFilter, country, shownDatasets]
   );
 
   const handleCopyCode = () => {
@@ -485,7 +485,7 @@ function NodeDetail({
               checked={loadableOnly}
               onChange={(e) => setLoadableOnly(e.target.checked)}
             />
-            AgML / HF loadable only
+            Hosted by AgML only
           </label>
 
           {hasCriteriaFilters && (
@@ -534,8 +534,8 @@ function NodeDetail({
             </button>
           </div>
           <p className={styles.codeMeta}>
-            {loadableDatasets.length.toLocaleString()} via AgML / Hugging Face
-            {externalCount > 0 ? ` · ${externalCount.toLocaleString()} via original external repositories (load_external_dataset)` : ''}
+            {loadableDatasets.length.toLocaleString()} loadable via AgML / Hugging Face
+            {externalCount > 0 ? ` · ${externalCount.toLocaleString()} not hosted by AgML (download from the original source)` : ''}
           </p>
           <pre className={styles.codeBlock}>
             <code>{activeCode}</code>
@@ -761,6 +761,7 @@ export default function DatasetExplorePage() {
   return (
     <Layout title="Explore Datasets" description="Browse AgML datasets by plant role, crop group, and botanical family.">
       <div className={styles.page}>
+        <DatasetsViewNav active="explore" />
         <DatasetMetadataModal dataset={openDatasetRecord} open={openDatasetRecord != null} onClose={closeDataset} />
 
         <div className={styles.toolbar}>
@@ -803,9 +804,6 @@ export default function DatasetExplorePage() {
           >
             {aboutOpen ? 'Hide taxonomy info ▴' : 'About taxonomy ▾'}
           </button>
-          <Link className={styles.backLink} to="/datasets">
-            Dataset search →
-          </Link>
         </div>
 
         <TaxonomyAbout

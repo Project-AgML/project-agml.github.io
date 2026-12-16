@@ -1,9 +1,16 @@
+.pageBg {
+	background: var(--agml-page-bg);
+	color: var(--agml-text);
+	min-height: calc(100vh - 60px);
+}
+
+.page {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 2.5rem 1.5rem 3.5rem;
+}
+
 .header {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1.5rem;
 	padding-bottom: 1.4rem;
 	border-bottom: 1px solid var(--agml-border);
 }
@@ -16,145 +23,141 @@
 
 .subtitle {
 	margin: 0;
-	max-width: 560px;
+	max-width: 680px;
 	color: var(--agml-muted);
 	font-size: 1.05rem;
 }
 
-.tabs {
+/* Task jump links */
+.jump {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 1.2rem;
+}
+
+.jumpLink,
+.jumpLink:hover {
 	display: inline-flex;
-	gap: 0.25rem;
-	padding: 0.3rem;
+	align-items: center;
+	gap: 0.5rem;
+	font-family: var(--ifm-code-font-family);
+	font-size: 0.82rem;
+	font-weight: 600;
+	padding: 0.45rem 0.85rem;
+	border: 1px solid var(--agml-border-strong);
+	border-radius: 999px;
+	background: var(--agml-surface-strong);
+	color: var(--agml-text);
+	text-decoration: none;
+}
+
+.jumpLink:hover {
+	border-color: var(--ifm-color-primary);
+}
+
+.jumpCount {
+	font-size: 0.72rem;
+	color: var(--agml-muted);
+}
+
+/* How the methods differ */
+.methods {
+	margin: 1.25rem 0 0;
 	border: 1px solid var(--agml-border);
 	border-radius: 12px;
 	background: var(--agml-surface);
+	padding: 0.8rem 1.1rem;
 }
 
-.tab {
-	font-family: var(--ifm-code-font-family);
-	font-size: 0.88rem;
-	font-weight: 600;
-	color: var(--agml-muted);
-	background: transparent;
-	border: none;
-	border-radius: 9px;
-	padding: 0.6rem 1.1rem;
+.methodsSummary {
 	cursor: pointer;
-	display: inline-flex;
-	align-items: center;
-	gap: 0.45rem;
+	font-weight: 600;
+	font-size: 0.92rem;
 }
 
-.tab:hover {
-	color: var(--agml-text);
+.methodsList {
+	margin: 0.9rem 0 0;
+	display: grid;
+	gap: 0.6rem;
 }
 
-.tabActive,
-.tabActive:hover {
-	background: var(--ifm-color-primary);
-	color: #fff;
+.methodRow {
+	display: grid;
+	grid-template-columns: 130px 1fr;
+	gap: 1rem;
 }
 
-.soon {
-	font-size: 0.6rem;
-	text-transform: uppercase;
-	letter-spacing: 0.05em;
-	border-radius: 999px;
-	padding: 0.05rem 0.4rem;
-	border: 1px solid currentColor;
-	opacity: 0.75;
+.methodRow dt {
+	font-family: var(--ifm-code-font-family);
+	font-size: 0.8rem;
+	font-weight: 600;
 }
 
-.intro {
-	margin: 1.4rem 0 1.4rem;
+.methodRow dd {
+	margin: 0;
+	font-size: 0.88rem;
+	line-height: 1.5;
 	color: var(--agml-muted);
-	max-width: 760px;
 }
 
-.stack {
+.methodsMore {
+	margin: 0.8rem 0 0;
+	font-size: 0.85rem;
+}
+
+.status {
+	margin: 0;
+	color: var(--agml-muted);
+}
+
+/* One section per task */
+.taskSection {
+	margin-top: 2.4rem;
+	scroll-margin-top: 80px;
+}
+
+.taskHead {
 	display: flex;
-	flex-direction: column;
-	gap: 1.25rem;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 0.4rem 1rem;
+	margin-bottom: 1rem;
+}
+
+.taskTitle {
+	margin: 0;
+	font-size: 1.45rem;
+}
+
+.taskBlurb {
+	margin: 0;
+	color: var(--agml-muted);
 }
 
 .grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
-	gap: 1.25rem;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+	gap: 1rem;
 }
 
-.card {
+.card,
+.card:hover {
 	display: flex;
 	flex-direction: column;
-	gap: 0.7rem;
-	padding: 1.4rem 1.5rem;
+	gap: 0.6rem;
+	padding: 1.15rem 1.25rem;
 	border: 1px solid var(--agml-border);
 	border-radius: 14px;
 	background: var(--agml-surface-strong);
 	color: var(--agml-text);
 	text-decoration: none;
-	transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+	transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .card:hover {
 	border-color: var(--ifm-color-primary);
 	box-shadow: var(--agml-shadow);
-}
-
-.cardTitleLink,
-.cardTitleLink:hover {
-	color: var(--agml-text);
-	text-decoration: none;
-}
-
-.cardTitleLink:hover {
-	color: var(--ifm-color-primary);
-}
-
-.detailsToggle {
-	align-self: flex-start;
-	display: inline-flex;
-	align-items: center;
-	gap: 0.3rem;
-	padding: 0;
-	border: none;
-	background: none;
-	font-family: var(--ifm-code-font-family);
-	font-size: 0.76rem;
-	font-weight: 600;
-	color: var(--agml-muted);
-	cursor: pointer;
-}
-
-.detailsToggle:hover {
-	color: var(--agml-text);
-}
-
-.chevron,
-.chevronOpen {
-	display: inline-block;
-	transition: transform 0.15s;
-}
-
-.chevronOpen {
-	transform: rotate(180deg);
-}
-
-.details {
-	display: flex;
-	flex-direction: column;
-	gap: 0.5rem;
-	padding: 0.75rem 0.9rem;
-	border-radius: 8px;
-	background: var(--agml-surface);
-	border: 1px solid var(--agml-border);
-	font-size: 0.86rem;
-	line-height: 1.5;
-	color: var(--agml-muted);
-}
-
-.details p {
-	margin: 0;
 }
 
 .cardTags {
@@ -163,7 +166,6 @@
 	gap: 0.45rem;
 }
 
-.taskTag,
 .scopeTag {
 	font-family: var(--ifm-code-font-family);
 	font-size: 0.72rem;
@@ -171,11 +173,6 @@
 	border-radius: 6px;
 	padding: 0.25rem 0.55rem;
 }
-
-.taskTag[data-tone='green'] { background: var(--agml-bm-good-soft); color: var(--agml-bm-good-text); }
-.taskTag[data-tone='teal'] { background: color-mix(in oklch, var(--agml-bm-good-soft) 50%, var(--agml-bm-blue) 15%); color: var(--agml-bm-good-text); }
-.taskTag[data-tone='blue'] { background: color-mix(in oklch, var(--agml-bm-blue) 14%, transparent); color: var(--agml-bm-blue-text); }
-.taskTag[data-tone='pink'] { background: var(--agml-bm-pink-soft); color: var(--agml-bm-pink-text); }
 
 .methodTag {
 	font-family: var(--ifm-code-font-family);
@@ -215,15 +212,15 @@
 }
 
 .cardTitle {
-	margin: 0.2rem 0 0;
-	font-size: 1.3rem;
+	margin: 0.15rem 0 0;
+	font-size: 1.15rem;
 }
 
 .cardText {
 	margin: 0;
 	color: var(--agml-muted);
-	line-height: 1.55;
-	font-size: 0.95rem;
+	line-height: 1.5;
+	font-size: 0.9rem;
 }
 
 .cardLeader {
@@ -235,7 +232,7 @@
 
 .cardFoot {
 	margin-top: auto;
-	padding-top: 0.9rem;
+	padding-top: 0.8rem;
 	border-top: 1px solid var(--agml-border);
 	display: flex;
 	align-items: flex-end;
@@ -245,30 +242,53 @@
 
 .cardStats {
 	font-family: var(--ifm-code-font-family);
-	font-size: 0.8rem;
+	font-size: 0.78rem;
 	color: var(--agml-muted);
 }
 
-.cardCta,
-.cardCta:hover {
+.cardCta {
 	font-weight: 600;
-	text-decoration: none;
 	color: var(--ifm-color-primary);
 	white-space: nowrap;
+}
+
+/* Version info, planned boards and pointers, below the task sections */
+.footerGrid {
+	margin-top: 3rem;
+	padding-top: 2rem;
+	border-top: 1px solid var(--agml-border);
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+	gap: 1rem;
+	align-items: start;
 }
 
 .placeholder {
 	display: flex;
 	flex-direction: column;
-	gap: 0.8rem;
-	max-width: 760px;
-	padding: 1.6rem 1.6rem;
+	gap: 0.6rem;
+	padding: 1.2rem 1.3rem;
 	border: 1px dashed var(--agml-border-strong);
 	border-radius: 14px;
 	background: var(--agml-surface);
 }
 
+.placeholderTitle {
+	margin: 0;
+	font-size: 1.05rem;
+}
+
 @media (max-width: 720px) {
-	.title { font-size: 1.8rem; }
-	.tabs { width: 100%; overflow-x: auto; }
+	.page {
+		padding: 1.5rem 1rem 2.5rem;
+	}
+
+	.title {
+		font-size: 1.8rem;
+	}
+
+	.methodRow {
+		grid-template-columns: 1fr;
+		gap: 0.2rem;
+	}
 }

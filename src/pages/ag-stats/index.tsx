@@ -1,14 +1,11 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
-import { useHistory, useLocation } from '@docusaurus/router';
+import { Redirect, useLocation } from '@docusaurus/router';
 import { AgStatsDetailModal } from '../../components/AgStatsDetailModal';
 import { AgStatsTrendChart, MAX_TREND_SERIES } from '../../components/AgStatsTrendChart';
 import type { TrendSeries } from '../../components/AgStatsTrendChart';
-import { DatasetCard } from '../../components/DatasetCard';
-import cardStyles from '../../components/DatasetCard.module.css';
-import { DatasetMetadataModal } from '../../components/DatasetMetadataModal';
-import { isChildDataset, isGroundTruthDataset, useDatasets, type Dataset } from '../../lib/datasets';
+import { isChildDataset, isGroundTruthDataset, useDatasets } from '../../lib/datasets';
 import { toDisplayLabel } from '../../lib/labelOverrides';
 import {
   formatCount,
@@ -21,6 +18,7 @@ import {
 } from '../../lib/agStats';
 import type { AgStatsEntry, AgStatsSource, AgStatsSourceId, CaliYieldData, NassYieldData } from '../../lib/agStats';
 import styles from './index.module.css';
+import { FilterSidebar } from '../../components/FilterSidebar';
 
 const SPATIAL_ORDER = ['National', 'State', 'District', 'County', 'Pixel'];
 const TIME_ORDER = ['Daily', 'Weekly', 'Monthly', 'Monthly (in season)', 'Annual', 'Every 5 years', 'Static'];
@@ -474,69 +472,14 @@ export default function AgStatsPage() {
   const [search, setSearch] = useState('');
   const searchDeferred = useDeferredValue(search);
   const location = useLocation();
-  const history = useHistory();
-  const activeTab: 'regional' | 'field' = useMemo(
-    () => (new URLSearchParams(location.search).get('tab') === 'field' ? 'field' : 'regional'),
-    [location.search]
-  );
-  const setActiveTab = (tab: 'regional' | 'field') => {
-    const next = new URLSearchParams(location.search);
-    if (tab === 'field') next.set('tab', 'field');
-    else next.delete('tab');
-    const qs = next.toString();
-    history.replace({ ...location, search: qs ? `?${qs}` : '' });
-  };
+  // Field & ground-truth datasets live in the dataset catalog (Datasets → Ground Truth); old links still work.
+  const legacyFieldTab = new URLSearchParams(location.search).get('tab') === 'field';
 
   const { data: allDatasets } = useDatasets();
-  const fieldDatasets = useMemo(
-    () =>
-      (Array.isArray(allDatasets) ? allDatasets : [])
-        .filter((d) => !isChildDataset(d) && isGroundTruthDataset(d))
-        .sort((a, b) => a.name.localeCompare(b.name)),
+  const groundTruthCount = useMemo(
+    () => (Array.isArray(allDatasets) ? allDatasets : []).filter((d) => !isChildDataset(d) && isGroundTruthDataset(d)).length,
     [allDatasets]
   );
-  const [fieldModalities, setFieldModalities] = useState<string[]>([]);
-  const [fieldPlatforms, setFieldPlatforms] = useState<string[]>([]);
-  const [fieldHosting, setFieldHosting] = useState<string[]>([]);
-  const [openFieldDataset, setOpenFieldDataset] = useState<Dataset | null>(null);
-
-  const fieldOptions = useMemo(() => {
-    const mods = new Set<string>();
-    const plats = new Set<string>();
-    for (const d of fieldDatasets) {
-      for (const m of d.display_modality ?? []) mods.add(m);
-      for (const p of d.platform ?? []) plats.add(p);
-    }
-    return {
-      modalities: Array.from(mods).sort(),
-      platforms: Array.from(plats).sort(),
-      hosting: ['agml_hf', 'external'],
-    };
-  }, [fieldDatasets]);
-
-  const visibleFieldDatasets = useMemo(() => {
-    const q = searchDeferred.trim().toLowerCase();
-    return fieldDatasets.filter((d) => {
-      if (fieldModalities.length && !(d.display_modality ?? []).some((m) => fieldModalities.includes(m))) return false;
-      if (fieldPlatforms.length && !(d.platform ?? []).some((p) => fieldPlatforms.includes(p))) return false;
-      if (fieldHosting.length) {
-        const isExt = d.source != null && d.source !== 'agml' && d.source !== 'huggingface';
-        const hostKey = isExt ? 'external' : 'agml_hf';
-        if (!fieldHosting.includes(hostKey)) return false;
-      }
-      if (!q) return true;
-      const hay = [
-        d.name,
-        d.sensor_modality ?? '',
-        ...(d.crop_types ?? []),
-        Array.isArray(d.agricultural_task) ? d.agricultural_task.join(' ') : d.agricultural_task ?? '',
-        d.bibtex ?? d.citation ?? '',
-      ]
-        .join(' ')
-        .toLowerCase();
-      return hay.includes(q);
-    });
-  }, [fieldDatasets, searchDeferred, fieldModalities, fieldPlatforms, fieldHosting]);
 
   const [sources, setSources] = useState<string[]>([]);
   const [kinds, setKinds] = useState<string[]>([]);
@@ -568,21 +511,12 @@ export default function AgStatsPage() {
   const toggle = (setter: (updater: (current: string[]) => string[]) => void, value: string) =>
     setter((current) => (current.includes(value) ? current.filter((v) => v !== value) : [...current, value]));
 
-  const hasActiveFilters =
-    activeTab === 'field'
-      ? fieldModalities.length + fieldPlatforms.length + fieldHosting.length > 0
-      : sources.length + kinds.length + spatial.length + timeSteps.length > 0;
+  const hasActiveFilters = sources.length + kinds.length + spatial.length + timeSteps.length > 0;
   const clearFilters = () => {
-    if (activeTab === 'field') {
-      setFieldModalities([]);
-      setFieldPlatforms([]);
-      setFieldHosting([]);
-    } else {
-      setSources([]);
-      setKinds([]);
-      setSpatial([]);
-      setTimeSteps([]);
-    }
+    setSources([]);
+    setKinds([]);
+    setSpatial([]);
+    setTimeSteps([]);
   };
 
   const visible = useMemo(() => {
@@ -601,53 +535,25 @@ export default function AgStatsPage() {
   const detail = entries.find((e) => e.id === detailId) ?? null;
   const closeDetail = useCallback(() => setDetailId(null), []);
 
+  if (legacyFieldTab) return <Redirect to="/datasets?collection=ground_truth" />;
+
   return (
     <Layout title="Ag Stats" description="Agricultural statistics in AgML: USDA NASS crop statistics and the California Crop Yield Benchmark.">
       <div className={styles.page}>
         <AgStatsDetailModal entry={detail} source={detail ? sourceById.get(detail.source) ?? null : null} onClose={closeDetail} />
-        <DatasetMetadataModal
-          dataset={openFieldDataset}
-          open={openFieldDataset != null}
-          onClose={() => setOpenFieldDataset(null)}
-        />
         <div className={styles.toolbar}>
-          <div className={styles.modeSwitch} role="tablist" aria-label="Ag Stats section">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'regional'}
-              className={`${styles.modeTab} ${activeTab === 'regional' ? styles.modeTabActive : ''}`}
-              onClick={() => setActiveTab('regional')}
-            >
-              Regional Ag Statistics
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'field'}
-              className={`${styles.modeTab} ${activeTab === 'field' ? styles.modeTabActive : ''}`}
-              onClick={() => setActiveTab('field')}
-            >
-              Field &amp; Ground-Truth Datasets ({fieldDatasets.length})
-            </button>
-          </div>
           <input
             type="search"
-            placeholder={
-              activeTab === 'field'
-                ? 'search field measurement datasets, crops, traits...'
-                : 'search tables, layers, and columns...'
-            }
+            placeholder="search tables, layers, and columns..."
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             className={styles.searchInput}
           />
           <div className={styles.toolbarRight}>
-            <span className={styles.resultCount}>
-              {activeTab === 'field'
-                ? `${visibleFieldDatasets.length} of ${fieldDatasets.length} datasets`
-                : `${visible.length} of ${entries.length} tables and layers`}
-            </span>
+            <span className={styles.resultCount}>{`${visible.length} of ${entries.length} tables and layers`}</span>
+            <Link to="/datasets?collection=ground_truth" className={styles.groundTruthLink}>
+              Field &amp; ground-truth datasets{groundTruthCount ? ` (${groundTruthCount})` : ''} →
+            </Link>
             {hasActiveFilters && (
               <button type="button" className={styles.clearButton} onClick={clearFilters}>
                 Clear filters
@@ -655,58 +561,8 @@ export default function AgStatsPage() {
             )}
           </div>
         </div>
-        {activeTab === 'field' ? (
-          <div className={styles.body}>
-            <aside className={styles.sidebar}>
-              <CheckboxFilterGroup
-                label="Sensor Modality"
-                options={fieldOptions.modalities}
-                selected={fieldModalities}
-                onToggle={(value) => toggle(setFieldModalities, value)}
-                formatOption={(value) => toDisplayLabel(value)}
-              />
-              <CheckboxFilterGroup
-                label="Platform"
-                options={fieldOptions.platforms}
-                selected={fieldPlatforms}
-                onToggle={(value) => toggle(setFieldPlatforms, value)}
-                formatOption={(value) => toDisplayLabel(value)}
-              />
-              <CheckboxFilterGroup
-                label="Hosting"
-                options={fieldOptions.hosting}
-                selected={fieldHosting}
-                onToggle={(value) => toggle(setFieldHosting, value)}
-                formatOption={(value) => (value === 'agml_hf' ? 'AgML / Hugging Face' : 'External DOI')}
-              />
-              <p className={styles.sidebarNote}>
-                Looking for labeled CV datasets (classification, detection, segmentation)?{' '}
-                <Link to="/datasets?collection=rgb_labeled">Browse Datasets →</Link>
-              </p>
-            </aside>
-            <section className={styles.results}>
-              <p className={styles.fieldIntro}>
-                Field &amp; phenotypic ground-truth measurement datasets paired with imagery (yield, biomass, weight, soil
-                parameters, water stress, and structural traits) — grouped here alongside regional agricultural statistics.
-              </p>
-              {visibleFieldDatasets.length === 0 ? (
-                <p className={styles.status}>No field measurement datasets match the current filters.</p>
-              ) : (
-                <div className={cardStyles.cardGrid}>
-                  {visibleFieldDatasets.map((dataset) => (
-                    <DatasetCard
-                      key={dataset.name}
-                      dataset={dataset}
-                      onOpen={() => setOpenFieldDataset(dataset)}
-                    />
-                  ))}
-                </div>
-              )}
-            </section>
-          </div>
-        ) : (
         <div className={styles.body}>
-          <aside className={styles.sidebar}>
+          <FilterSidebar className={styles.sidebar}>
             <CheckboxFilterGroup
               label="Source"
               options={(data?.sources ?? []).map((s) => s.id)}
@@ -721,7 +577,7 @@ export default function AgStatsPage() {
               <code>agml.ag_stats</code> loads agricultural statistics by crop, place, and year. See the{' '}
               <Link to="/docs/ag-stats">Ag Stats guide</Link> for the full API.
             </p>
-          </aside>
+          </FilterSidebar>
           <section className={styles.results}>
             {loading && <p className={styles.status}>Loading Ag Stats catalog…</p>}
             {error && <p className={styles.status}>Error: {error.message}</p>}
@@ -806,7 +662,6 @@ export default function AgStatsPage() {
             )}
           </section>
         </div>
-        )}
       </div>
     </Layout>
   );

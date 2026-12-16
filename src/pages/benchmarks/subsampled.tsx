@@ -16,6 +16,9 @@ import type { BenchEntry, BenchmarkResults, Cell, TaskBoard } from '../../lib/ag
 import { BenchmarkVersionBadge } from '../../components/BenchmarkVersionBadge';
 import lb from '../leaderboard/index.module.css';
 import styles from './subsampled.module.css';
+import { BenchmarkBoardHeader } from '../../components/BenchmarkBoardHeader';
+import { agmlBenchBoardId, type BenchTask } from '../../lib/benchmarkCatalog';
+import { FilterSidebar } from '../../components/FilterSidebar';
 
 const PAGE = 25;
 
@@ -348,7 +351,7 @@ function DatasetTable({ data, entries, column, agTasks }: { data: BenchmarkResul
 							return (
 								<tr key={d.dataset}>
 									<td className={styles.nameCell}>
-										<Link to={`/datasets?q=${encodeURIComponent(d.dataset)}`}>{d.dataset}</Link>
+										<Link to={`/datasets?dataset=${encodeURIComponent(d.dataset)}`}>{d.dataset}</Link>
 										{d.ag_task && <span className={styles.modelId}>{d.ag_task.replace('_', ' ')}</span>}
 									</td>
 									{order.map(({ e, i }) => (
@@ -440,6 +443,12 @@ export default function SubsampledLeaderboardPage() {
 	return (
 		<Layout title={`${board.label} · Subsampled benchmark`} description="agml-bench leaderboard on a frozen benchmark version.">
 			<div className={lb.page}>
+				<BenchmarkBoardHeader
+					task={board.key as BenchTask}
+					activeId={agmlBenchBoardId(version?.name ?? '', board.key)}
+					title={`Zero-Shot ${board.label} (agml-bench)`}
+					tags={version && <span className={styles.tagMuted}>{version.name}</span>}
+				/>
 				<div className={lb.toolbar}>
 					<input
 						type="search"
@@ -460,7 +469,7 @@ export default function SubsampledLeaderboardPage() {
 					</div>
 				</div>
 				<div className={lb.body}>
-					<aside className={lb.sidebar}>
+					<FilterSidebar className={lb.sidebar}>
 						{isCls && (
 							<RadioGroup
 								label="Question format"
@@ -511,19 +520,9 @@ export default function SubsampledLeaderboardPage() {
 							selected={showRefs ? ['refs'] : []}
 							onToggle={() => setShowRefs(!showRefs)}
 						/>
-					</aside>
+					</FilterSidebar>
 					<section className={lb.results}>
-						<Link to="/benchmarks?tab=subsampled" className={styles.back}>
-							← All benchmarks
-						</Link>
-						<header className={styles.header}>
-							<div className={styles.tags}>
-								<span className={styles.tag}>Zero-shot</span>
-								<span className={styles.tagMuted}>Subsampled</span>
-							</div>
-							<h1 className={styles.title}>{board.label}</h1>
-							<p className={styles.subtitle}>{board.description}</p>
-						</header>
+						<p className={styles.subtitle}>{board.description}</p>
 						{!index || loading ? (
 							<p className={lb.status}>Loading…</p>
 						) : error || !data ? (

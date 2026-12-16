@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useColorMode } from '@docusaurus/theme-common';
 import type { Dataset } from '../lib/datasets';
-import { formatCoordinateList, formatDisplayLocation, formatLocationList, isVlmTask, toTitleCase } from '../lib/datasets';
+import { formatCoordinateList, formatDisplayLocation, formatLocationList, isExternalDataset, isVlmTask, toTitleCase } from '../lib/datasets';
 import { toDisplayLabel, toNameTitleCase } from '../lib/labelOverrides';
 import {
 	useBenchmark,
@@ -15,6 +15,7 @@ import { EmbeddingPlot2D } from './EmbeddingPlot2D';
 import { EmbeddingPlot3D } from './EmbeddingPlot3D';
 import { PointCloudPlot3D } from './PointCloudPlot3D';
 import { DatasetModelsSection } from './DatasetModelsSection';
+import { DatasetAgmlBenchSection } from './DatasetAgmlBenchSection';
 import { ScoringMethodologyModal } from './ScoringMethodologyModal';
 import { BenchmarkView } from './BenchmarkView';
 import styles from './DatasetMetadataModal.module.css';
@@ -105,24 +106,7 @@ function formatMetricScore(entry: { metrics: { key: string; label: string; value
 	return entry.score != null ? entry.score.toLocaleString() : '—';
 }
 
-// Datasets AgML links to but does not rehost (e.g. source "doi"): no AgML loader exists for them.
-function isExternalDataset(dataset: Dataset) {
-	return dataset.source != null && dataset.source !== 'agml' && dataset.source !== 'huggingface';
-}
-
 function formatLoaderInstructions(dataset: Dataset) {
-	if (isExternalDataset(dataset)) {
-		const lic = (dataset.license ?? '').toLowerCase();
-		const extraArgs = lic.includes('-nc')
-			? ', allow_noncommercial=True'
-			: !lic || lic === 'unknown' || lic === 'other'
-				? ', allow_unknown_license=True'
-				: '';
-		return {
-			title: 'Download from original source via AgML',
-			code: `from agml.data import load_external_dataset\nds = load_external_dataset("${dataset.name}"${extraArgs})\n# Inspect files & size first without downloading:\n# info = load_external_dataset("${dataset.name}", dry_run=True${extraArgs})`,
-		};
-	}
 	if (dataset.source === 'huggingface') {
 		if (dataset.dataset_type === 'vlm') {
 			// Datasets with several Hugging Face configs list them in `hf_configs`; the rest only have "default".
@@ -310,6 +294,8 @@ function InlineFilterGroup({
 	onToggle: (value: string) => void;
 	formatOption?: (value: string) => string;
 }) {
+	// A filter with a single choice cannot narrow anything down.
+	if (options.length < 2) return null;
 	return (
 		<div className={styles.filterGroup}>
 			<p className={styles.filterGroupLabel}>{label}</p>
@@ -455,6 +441,17 @@ export function DatasetMetadataModal({
 		});
 	};
 	useEffect(() => setExpandedRowKeys(new Set()), [filteredEntries]);
+	// A model run under several configs is listed once (its best-ranked run); the rest open on demand.
+	const [expandedModels, setExpandedModels] = useState<Set<string>>(new Set());
+	useEffect(() => setExpandedModels(new Set()), [filteredEntries]);
+	const toggleExpandedModel = (model: string) => {
+		setExpandedModels((current) => {
+			const next = new Set(current);
+			if (next.has(model)) next.delete(model);
+			else next.add(model);
+			return next;
+		});
+	};
 
 	if (!open || dataset == null) return null;
 
@@ -479,7 +476,13 @@ export function DatasetMetadataModal({
 			? ([['Augmented size', formatBytesDecimal(dataset.augmented_zip_size_bytes)]] as const)
 			: []),
 	] as [string, string][];
-	const loader = formatLoaderInstructions(dataset);
+	const external = isExternalDataset(dataset);
+	const loader = external ? null : formatLoaderInstructions(dataset);
+	// Some records carry a BibTeX entry in both `citation` and `bibtex`; then show only the BibTeX block.
+	const runCounts = new Map<string, number>();
+	for (const entry of filteredEntries) runCounts.set(entry.model, (runCounts.get(entry.model) ?? 0) + 1);
+	const seenModels = new Set<string>();
+	const citationText = dataset.citation && !(dataset.bibtex && dataset.citation.trimStart().startsWith('@')) ? dataset.citation : null;
 	// `parent_dataset` is a URL on VLM records but a bare dataset name on child vision datasets
 	// (e.g. iNatAg species), which must not be linked.
 	const parentDatasetUrl = dataset.parent_dataset && /^https?:\/\//.test(dataset.parent_dataset) ? dataset.parent_dataset : null;
@@ -536,7 +539,7 @@ export function DatasetMetadataModal({
 									</>
 								) : (
 									<>
-										<BenchmarkIcon /> View Benchmarks
+										<BenchmarkIcon /> Dataset quality
 									</>
 								)}
 							</button>
@@ -706,17 +709,27 @@ export function DatasetMetadataModal({
 					)}
 				</section>
 
-				{isExternalDataset(dataset) && (
+				{external ? (
 					<section className={styles.section}>
-						<h3 className={styles.sectionTitle}>External hosting notice</h3>
+						<h3 className={styles.sectionTitle}>Get the data</h3>
 						<p className={styles.externalDisclaimer}>
-							This dataset is hosted externally and is not rehosted by AgML. AgML downloads directly from the
-							author&apos;s repository and makes no claims about its quality, accuracy, or availability — please
-							review the original source documentation and license before use.
+							AgML indexes this dataset but does not host it, so it can&apos;t be loaded through the AgML API.
+							Download it from the authors&apos; repository and check its license there before use.
 						</p>
+						<div className={`${styles.linkRow} ${styles.sourceLink}`}>
+							{dataset.data_link && (
+								<a className={styles.hfLink} href={dataset.data_link} target="_blank" rel="noreferrer">
+									Go to original source
+								</a>
+							)}
+							{dataset.documentation && (
+								<a className={styles.externalLink} href={dataset.documentation} target="_blank" rel="noreferrer">
+									Open source documentation
+								</a>
+							)}
+						</div>
 					</section>
-				)}
-
+				) : loader && (
 				<section className={styles.section}>
 					<h3 className={styles.sectionTitle}>{loader.title}</h3>
 					<div className={styles.snippetRow}>
@@ -734,17 +747,13 @@ export function DatasetMetadataModal({
 						</button>
 					</div>
 				</section>
+				)}
 
-				{(dataset.documentation || dataset.hf_link || parentDatasetUrl || (isExternalDataset(dataset) && dataset.data_link)) && (
+				{((!external && dataset.documentation) || dataset.hf_link || parentDatasetUrl) && (
 					<div className={styles.linkRow}>
-						{dataset.documentation && (
+						{!external && dataset.documentation && (
 							<a className={styles.externalLink} href={dataset.documentation} target="_blank" rel="noreferrer">
 								Open source documentation
-							</a>
-						)}
-						{isExternalDataset(dataset) && dataset.data_link && (
-							<a className={styles.externalLink} href={dataset.data_link} target="_blank" rel="noreferrer">
-								Download from original source
 							</a>
 						)}
 						{dataset.hf_link && (
@@ -759,8 +768,6 @@ export function DatasetMetadataModal({
 						)}
 					</div>
 				)}
-
-				<DatasetModelsSection datasetName={dataset.name} />
 
 				<section className={styles.section}>
 					<h3 className={styles.sectionTitle}>
@@ -843,9 +850,17 @@ export function DatasetMetadataModal({
 										{filteredEntries.map((entry, index) => {
 											const rowKey = `${entry.model}-${entry.variant ?? 'default'}-${index}`;
 											const isExpanded = expandedRowKeys.has(rowKey);
+											const firstRun = !seenModels.has(entry.model);
+											seenModels.add(entry.model);
+											if (!firstRun && !expandedModels.has(entry.model)) return null;
+											const otherRuns = firstRun ? (runCounts.get(entry.model) ?? 1) - 1 : 0;
 											return (
 												<Fragment key={rowKey}>
-													<div role="row" aria-expanded={isExpanded} className={styles.tableRow}>
+													<div
+														role="row"
+														aria-expanded={isExpanded}
+														className={`${styles.tableRow} ${firstRun ? '' : styles.otherRunRow}`}
+													>
 														<span role="cell" className={styles.rankCell}>#{entry.rank ?? index + 1}</span>
 														<span role="cell">
 															<button type="button" className={styles.modelButton} onClick={() => toggleExpandedRow(rowKey)}>
@@ -863,6 +878,18 @@ export function DatasetMetadataModal({
 																)}{' '}
 																{isExpanded ? '▾' : '▸'}
 															</button>
+															{otherRuns > 0 && (
+																<button
+																	type="button"
+																	className={styles.otherRunsButton}
+																	onClick={() => toggleExpandedModel(entry.model)}
+																	aria-expanded={expandedModels.has(entry.model)}
+																>
+																	{expandedModels.has(entry.model)
+																		? 'Hide other runs'
+																		: `+${otherRuns} other run${otherRuns === 1 ? '' : 's'}`}
+																</button>
+															)}
 														</span>
 														<span role="cell" className={styles.simpleCell}>{formatResultType(entry)}</span>
 														<span role="cell" className={styles.simpleCell}>{entry.splitBreakdown ?? '—'}</span>
@@ -904,10 +931,14 @@ export function DatasetMetadataModal({
 					)}
 				</section>
 
-				{(dataset.citation || dataset.bibtex) && (
+				<DatasetAgmlBenchSection datasetName={dataset.name} />
+
+				<DatasetModelsSection datasetName={dataset.name} />
+
+				{(citationText || dataset.bibtex) && (
 					<section className={styles.section}>
 						<h3 className={styles.sectionTitle}>Citation</h3>
-						{dataset.citation && (
+						{citationText && (
 							<>
 								{dataset.bibtex && <p className={styles.snippetLabel}>Citation</p>}
 								<div className={styles.snippetRow}>
@@ -928,7 +959,7 @@ export function DatasetMetadataModal({
 						)}
 						{dataset.bibtex && (
 							<>
-								{dataset.citation && <p className={styles.snippetLabel}>BibTeX</p>}
+								{citationText && <p className={styles.snippetLabel}>BibTeX</p>}
 								<div className={styles.snippetRow}>
 									<pre className={styles.citationCode}>{dataset.bibtex}</pre>
 									<button

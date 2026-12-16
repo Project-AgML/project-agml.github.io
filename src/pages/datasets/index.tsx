@@ -24,8 +24,10 @@ import { useSemanticDatasetSearch } from '../../lib/semanticSearch';
 import { useImageSimilaritySearch } from '../../lib/imageSearch';
 import { buildCollectionApiSnippet, buildExplicitListSnippet, isExternalDataset, useTaxonomyData } from '../../lib/collectionCode';
 import { buildTree, resolveDatasets, TREE_KINDS, type TaxonomyDatasetInput, type TreeKind, type TreeNode } from '../../lib/taxonomy';
+import { DatasetsViewNav } from '../../components/DatasetsViewNav';
+import { FilterSidebar } from '../../components/FilterSidebar';
 
-type CollectionBucket = 'all' | 'rgb_labeled' | 'specialized' | 'ground_truth' | 'unlabeled' | 'external';
+type CollectionBucket = 'all' | 'rgb_labeled' | 'specialized' | 'ground_truth' | 'unlabeled';
 
 const COLLECTION_BUCKETS: { id: CollectionBucket; label: string; banner?: string; bannerLink?: { to: string; text: string } }[] = [
   { id: 'all', label: 'All' },
@@ -41,19 +43,12 @@ const COLLECTION_BUCKETS: { id: CollectionBucket; label: string; banner?: string
     label: 'Ground Truth / Measurements',
     banner:
       'Tabular & numeric field/phenotypic measurement datasets paired with imagery (weight, yield, soil, water stress, root/canopy traits) rather than standard CV labels.',
-    bannerLink: { to: '/ag-stats?tab=field', text: 'View in Ag Stats →' },
   },
   {
     id: 'unlabeled',
     label: 'Unlabeled / SSL',
     banner:
       'Unlabeled agricultural imagery collections (including 56 Image Safari field crop sets) — useful for self-supervised pretraining, domain adaptation, or custom annotation.',
-  },
-  {
-    id: 'external',
-    label: 'Externally Hosted',
-    banner:
-      'Datasets indexed by AgML but hosted externally (DOI, Zenodo, or institutional repositories). Click any card for its external link, license, and size.',
   },
 ];
 
@@ -69,9 +64,8 @@ function matchesCollectionBucket(
   if (bucket === 'specialized') return isNonRgbDataset(dataset);
   if (bucket === 'ground_truth') return isGroundTruthDataset(dataset);
   if (bucket === 'unlabeled') return isDatasetUnlabeled(dataset);
-  if (bucket === 'external') return isExternalDataset(dataset);
-  // rgb_labeled: directly loadable AgML / HF labeled RGB CV datasets
-  return !isDatasetUnlabeled(dataset) && !isExternalDataset(dataset) && !isNonRgbDataset(dataset) && !isGroundTruthDataset(dataset);
+  // rgb_labeled: labeled RGB CV datasets (hosting is a separate filter)
+  return !isDatasetUnlabeled(dataset) && !isNonRgbDataset(dataset) && !isGroundTruthDataset(dataset);
 }
 
 type FilterKind = 'checkbox' | 'dropdown';
@@ -111,6 +105,15 @@ const DATASET_FILTERS: DatasetFilterConfig[] = [
     mode: 'containsAny',
     formatOption: (value) => AG_FOCUS_LABELS[value] ?? toDisplayLabel(value),
     excludeVlm: true,
+  },
+  {
+    key: 'hosting',
+    label: 'Hosting',
+    hint: 'Whether AgML hosts the data or only links to it',
+    field: 'hosting',
+    kind: 'checkbox',
+    section: 'primary',
+    formatOption: (value) => (value === 'external' ? 'Original source only' : 'Hosted by AgML'),
   },
   {
     key: 'crop_types',
@@ -517,13 +520,22 @@ export default function DatasetBrowserPage() {
   };
 
   const collectionParam = searchParams.get('collection');
+  // The old "Externally Hosted" collection is now the Hosting filter.
+  useEffect(() => {
+    if (collectionParam !== 'external') return;
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete('collection');
+      if (!next.getAll('hosting').includes('external')) next.append('hosting', 'external');
+      return next;
+    });
+  }, [collectionParam, setSearchParams]);
   const activeCollection: CollectionBucket =
     collectionParam === 'labeled' || collectionParam === 'rgb_labeled'
       ? 'rgb_labeled'
       : collectionParam === 'specialized' ||
           collectionParam === 'ground_truth' ||
-          collectionParam === 'unlabeled' ||
-          collectionParam === 'external'
+          collectionParam === 'unlabeled'
         ? collectionParam
         : 'all';
   const setActiveCollection = (bucket: CollectionBucket) => {
@@ -536,7 +548,7 @@ export default function DatasetBrowserPage() {
   };
 
   const collectionCounts = useMemo(() => {
-    const buckets: CollectionBucket[] = ['all', 'rgb_labeled', 'specialized', 'ground_truth', 'unlabeled', 'external'];
+    const buckets: CollectionBucket[] = ['all', 'rgb_labeled', 'specialized', 'ground_truth', 'unlabeled'];
     const counts = {} as Record<CollectionBucket, number>;
     const topLevel = filterDatasets(safeData, { includeChildren: false });
     for (const bucket of buckets) {
@@ -739,11 +751,9 @@ export default function DatasetBrowserPage() {
       platform: selections.platform,
       country: selections.location,
       environment: selections.environment,
-      source: activeCollection === 'external' ? 'doi' : undefined,
-      includeUnlabeled: activeCollection === 'unlabeled' || activeCollection === 'external',
-      includeExternal: externalFilteredCount > 0,
+      includeUnlabeled: activeCollection === 'unlabeled',
     });
-  }, [codeTab, filtered, selectedTaxNode, selections, activeCollection, externalFilteredCount]);
+  }, [codeTab, filtered, selectedTaxNode, selections, activeCollection]);
 
   const handleCopyCollectionCode = () => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -822,6 +832,7 @@ export default function DatasetBrowserPage() {
   return (
     <Layout title="Dataset Search" description="Browse AgML datasets by task, platform, and modality.">
       <div className={styles.page}>
+        <DatasetsViewNav active="search" />
         <DatasetMetadataModal
           dataset={selectedDataset}
           open={selectedDataset != null}
@@ -865,9 +876,6 @@ export default function DatasetBrowserPage() {
             <span className={styles.resultCount}>
               {stats.imageCount.toLocaleString()} images · {stats.taskTypeCount} task types
             </span>
-            <Link className={styles.exploreLink} to="/datasets/explore">
-              Browse by taxonomy →
-            </Link>
             {hasActiveFilters && (
               <button type="button" className={styles.clearButton} onClick={clearFilters}>
                 Clear filters
@@ -895,7 +903,7 @@ export default function DatasetBrowserPage() {
         )}
 
         <div className={styles.body}>
-          <aside className={styles.sidebar}>
+          <FilterSidebar className={styles.sidebar}>
             {taxonomyTree && (
               <div className={styles.taxonomyGroupBox}>
                 <p className={styles.filterGroupLabel}>Group by Taxonomy</p>
@@ -954,7 +962,7 @@ export default function DatasetBrowserPage() {
                 {moreFilters.map(renderFilterControl)}
               </div>
             </details>
-          </aside>
+          </FilterSidebar>
 
           <section className={styles.results}>
             <div className={styles.collectionHeaderRow}>
@@ -1010,9 +1018,9 @@ export default function DatasetBrowserPage() {
                   </button>
                 </div>
                 <p className={styles.codeMeta}>
-                  {loadableFiltered.length.toLocaleString()} via AgML / Hugging Face
+                  {loadableFiltered.length.toLocaleString()} loadable via AgML / Hugging Face
                   {externalFilteredCount > 0
-                    ? ` · ${externalFilteredCount.toLocaleString()} via original external repositories (load_external_dataset)`
+                    ? ` · ${externalFilteredCount.toLocaleString()} not hosted by AgML (download from the original source)`
                     : ''}
                 </p>
                 <pre className={styles.codeBlock}>

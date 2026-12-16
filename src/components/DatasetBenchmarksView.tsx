@@ -9,6 +9,7 @@ import { MultiSelectDropdown } from './MultiSelectDropdown';
 import { ScoringMethodologyModal } from './ScoringMethodologyModal';
 import pageStyles from '../pages/leaderboard/index.module.css';
 import styles from './DatasetBenchmarksView.module.css';
+import { FilterSidebar } from './FilterSidebar';
 
 type SortKey = 'name' | 'overall' | 'structural' | 'difficulty' | 'diversity' | 'annotation' | 'images' | 'noise';
 
@@ -244,13 +245,9 @@ export function DatasetBenchmarksView({
 
       <div className={pageStyles.boardHeaderBar}>
         <div className={pageStyles.boardHeaderLeft}>
-          <Link to="/benchmarks?tab=datasets" className={pageStyles.backLink}>
-            ← All benchmarks
-          </Link>
-          <span className={pageStyles.boardHeaderDivider} aria-hidden="true">/</span>
-          <h1 className={pageStyles.boardHeaderTitle}>Image Classification Dataset Benchmarks</h1>
+          <h1 className={pageStyles.boardHeaderTitle}>Dataset quality</h1>
           <span className={`${pageStyles.taskBadge} ${pageStyles.badgeClassification}`}>Image Classification</span>
-          <span className={pageStyles.scopePill}>Dataset quality</span>
+          <span className={pageStyles.scopePill}>Scores datasets, not models</span>
         </div>
         <button
           type="button"
@@ -283,7 +280,7 @@ export function DatasetBenchmarksView({
       </div>
 
       <div className={pageStyles.body}>
-        <aside className={pageStyles.sidebar}>
+        <FilterSidebar className={pageStyles.sidebar}>
           <div className={pageStyles.filterGroup}>
             <MultiSelectDropdown
               label="Agricultural Task"
@@ -321,7 +318,7 @@ export function DatasetBenchmarksView({
               ))}
             </div>
           </div>
-        </aside>
+        </FilterSidebar>
 
         <section className={pageStyles.results}>
           {loading && <p className={pageStyles.status}>Loading dataset benchmarks…</p>}

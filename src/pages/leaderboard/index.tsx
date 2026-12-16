@@ -1,6 +1,5 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import Layout from '@theme/Layout';
-import Link from '@docusaurus/Link';
 import { Redirect, useLocation } from '@docusaurus/router';
 import {
   computeModelComparisonDetail,
@@ -17,26 +16,30 @@ import {
   filterRecordsForLeaderboard,
   fullLeaderboardFromQuery,
   getLeaderboardById,
-  LEADERBOARD_DEFINITIONS,
-  summarizeLeaderboard,
 } from '../../lib/leaderboards';
-import type { LeaderboardBadgeKind, LeaderboardDefinition, LeaderboardSummary } from '../../lib/leaderboards';
+import type { LeaderboardBadgeKind, LeaderboardDefinition } from '../../lib/leaderboards';
 import { MultiSelectDropdown } from '../../components/MultiSelectDropdown';
 import { LeaderboardDetailModal } from '../../components/LeaderboardDetailModal';
-import { DatasetBenchmarksView } from '../../components/DatasetBenchmarksView';
 import { FewShotScalingChart } from '../../components/FewShotScalingChart';
 import { ZeroShotOverviewChart } from '../../components/ZeroShotOverviewChart';
 import { TaxonomyGroupSelect } from '../../components/TaxonomyGroupSelect';
-import { useAllBenchmarks } from '../../lib/benchmarks';
 import { useTaxonomyData } from '../../lib/collectionCode';
 import { buildTree, resolveDatasets } from '../../lib/taxonomy';
 import type { TreeKind } from '../../lib/taxonomy';
 import type { ChartTaxonomy } from '../../lib/benchmarkCharts';
 import { useDatasets } from '../../lib/datasets';
 import { toDisplayLabel } from '../../lib/labelOverrides';
+import { BenchmarkBoardHeader } from '../../components/BenchmarkBoardHeader';
+import type { BenchTask } from '../../lib/benchmarkCatalog';
 import styles from './index.module.css';
+import { FilterSidebar } from '../../components/FilterSidebar';
 
-const DATASET_BENCHMARKS_TYPE = 'dataset-benchmarks-classification';
+const BOARD_TASK: Partial<Record<LeaderboardBadgeKind, BenchTask>> = {
+  classification: 'classification',
+  detection: 'detection',
+  segmentation: 'segmentation',
+};
+
 
 type SortField = 'f1' | 'map' | 'precision' | 'recall' | 'miou';
 
@@ -133,13 +136,11 @@ function CheckboxFilterGroup({
 function ScopedLeaderboardView({
   leaderboard,
   records,
-  activeBoards,
   loading,
   error,
 }: {
   leaderboard: LeaderboardDefinition;
   records: GlobalPerformanceRecord[];
-  activeBoards: LeaderboardDefinition[];
   loading: boolean;
   error: Error | null;
 }) {
@@ -524,31 +525,17 @@ function ScopedLeaderboardView({
     <>
       <LeaderboardDetailModal detail={detail} open={detail != null} onClose={() => setDetailId(null)} />
 
-      <div className={styles.boardHeaderBar}>
-        <div className={styles.boardHeaderLeft}>
-          <Link to={`/benchmarks?tab=${leaderboard.group === 'full' ? 'full' : 'sampled'}`} className={styles.backLink}>
-            ← All benchmarks
-          </Link>
-          <span className={styles.boardHeaderDivider} aria-hidden="true">/</span>
-          <h1 className={styles.boardHeaderTitle}>{leaderboard.title}</h1>
-          <span className={`${styles.taskBadge} ${badgeClassName(leaderboard.badgeKind)}`}>{leaderboard.badge}</span>
-          <span className={styles.scopePill}>{leaderboard.scopeLabel}</span>
-        </div>
-        {activeBoards.length > 1 && (
-          <nav className={styles.boardSwitcher} aria-label="Switch leaderboard">
-            {activeBoards.map((board) => (
-              <Link
-                key={board.id}
-                to={`/leaderboard?type=${encodeURIComponent(board.id)}`}
-                className={`${styles.switcherPill} ${board.id === leaderboard.id ? styles.switcherPillActive : ''}`}
-                aria-current={board.id === leaderboard.id ? 'page' : undefined}
-              >
-                {board.shortTitle}
-              </Link>
-            ))}
-          </nav>
-        )}
-      </div>
+      <BenchmarkBoardHeader
+        task={BOARD_TASK[leaderboard.badgeKind] ?? 'classification'}
+        activeId={leaderboard.id}
+        title={leaderboard.title}
+        tags={
+          <>
+            <span className={`${styles.taskBadge} ${badgeClassName(leaderboard.badgeKind)}`}>{leaderboard.badge}</span>
+            <span className={styles.scopePill}>{leaderboard.scopeLabel}</span>
+          </>
+        }
+      />
 
       <div className={styles.toolbar}>
         <input
@@ -572,7 +559,7 @@ function ScopedLeaderboardView({
       </div>
 
       <div className={styles.body}>
-        <aside className={styles.sidebar}>
+        <FilterSidebar className={styles.sidebar}>
           <TaxonomyGroupSelect
             tree={taxonomyTree}
             kind={treeKind}
@@ -617,7 +604,7 @@ function ScopedLeaderboardView({
               formatOption={(value) => (value === 'tuned' ? 'Tuned' : 'Not tuned')}
             />
           )}
-          {!leaderboard.lockedFilters.optimized && (
+          {!leaderboard.lockedFilters.optimized && new Set(records.map((record) => record.optimized)).size > 1 && (
             <CheckboxFilterGroup
               label="Optimized"
               options={['optimized', 'not-optimized']}
@@ -626,7 +613,7 @@ function ScopedLeaderboardView({
               formatOption={(value) => (value === 'optimized' ? 'Optimized' : 'Not optimized')}
             />
           )}
-          {platformOptions.length > 0 && (
+          {platformOptions.length > 1 && (
             <CheckboxFilterGroup
               label="Platform"
               options={platformOptions}
@@ -635,7 +622,7 @@ function ScopedLeaderboardView({
               formatOption={toDisplayLabel}
             />
           )}
-        </aside>
+        </FilterSidebar>
 
         <section className={styles.results}>
           {loading && <p className={styles.status}>Loading leaderboard…</p>}
@@ -1006,16 +993,16 @@ function ScopedLeaderboardView({
 
 export default function GlobalLeaderboardPage() {
   const { data: records, loading, error } = useGlobalPerformance();
-  const { data: datasetBenchmarks, loading: benchmarksLoading } = useAllBenchmarks();
   const location = useLocation();
 
   const params = useMemo(() => new URLSearchParams(location.search), [location.search]);
   const typeParam = params.get('type');
 
-  const isDatasetBenchmarks = typeParam === DATASET_BENCHMARKS_TYPE;
+  // Dataset quality moved to /datasets/quality; keep old links (?type=dataset-benchmarks[-classification]) working.
+  const isDatasetBenchmarks = typeParam != null && typeParam.startsWith('dataset-benchmarks');
 
   // ?type=<board id> opens one of the boards in LEADERBOARD_DEFINITIONS (sampled, few-shot, ...);
-  // ?task=&variant=&optimized= is a full-dataset board as linked from the Full-Dataset cards on /benchmarks.
+  // ?task=&variant=&optimized= is a full-dataset board as linked from /benchmarks.
   const activeLeaderboard = useMemo(
     () =>
       isDatasetBenchmarks
@@ -1024,54 +1011,23 @@ export default function GlobalLeaderboardPage() {
     [typeParam, isDatasetBenchmarks, params]
   );
 
-  const summaries = useMemo(() => {
-    const map = new Map<string, LeaderboardSummary>();
-    for (const board of LEADERBOARD_DEFINITIONS) {
-      map.set(board.id, summarizeLeaderboard(records, board));
-    }
-    return map;
-  }, [records]);
-
-  // The switcher lists sibling boards of the same group; full-dataset boards are picked from the /benchmarks hub.
-  const activeBoards = useMemo(
-    () =>
-      activeLeaderboard && activeLeaderboard.group !== 'full'
-        ? LEADERBOARD_DEFINITIONS.filter((board) => board.group === activeLeaderboard.group && summaries.get(board.id)?.hasData)
-        : [],
-    [summaries, activeLeaderboard]
-  );
-
   const scopedRecords = useMemo(
     () => (activeLeaderboard ? filterRecordsForLeaderboard(records, activeLeaderboard) : []),
     [records, activeLeaderboard]
   );
 
-  const pageTitle = isDatasetBenchmarks
-    ? 'Dataset Benchmarks'
-    : activeLeaderboard
-      ? `${activeLeaderboard.title} Benchmark`
-      : 'Benchmarks';
-  const pageDescription = isDatasetBenchmarks
-    ? 'Compare structural quality, difficulty, diversity, and annotation reliability across AgML classification datasets.'
-    : activeLeaderboard
-      ? activeLeaderboard.description
-      : 'Explore model leaderboards and dataset quality benchmarks across AgML datasets.';
+  if (isDatasetBenchmarks) return <Redirect to="/datasets/quality" />;
 
   return (
-    <Layout title={pageTitle} description={pageDescription}>
+    <Layout
+      title={activeLeaderboard ? `${activeLeaderboard.title} Benchmark` : 'Benchmarks'}
+      description={activeLeaderboard ? activeLeaderboard.description : 'Model leaderboards on AgML datasets.'}
+    >
       <div className={styles.page}>
-        {isDatasetBenchmarks ? (
-          <DatasetBenchmarksView results={datasetBenchmarks} loading={benchmarksLoading} />
-        ) : activeLeaderboard ? (
-          <ScopedLeaderboardView
-            leaderboard={activeLeaderboard}
-            records={scopedRecords}
-            activeBoards={activeBoards}
-            loading={loading}
-            error={error}
-          />
+        {activeLeaderboard ? (
+          <ScopedLeaderboardView leaderboard={activeLeaderboard} records={scopedRecords} loading={loading} error={error} />
         ) : (
-          // The hub lives on /benchmarks (full-dataset, agml-bench subsampled, sampled & few-shot, dataset quality).
+          // The hub lives on /benchmarks.
           <Redirect to="/benchmarks" />
         )}
       </div>

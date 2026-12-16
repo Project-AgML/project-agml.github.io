@@ -6,6 +6,10 @@ import { parseLatLon } from "./coordinates";
 export interface Dataset {
     name: string;
     source: "agml" | "huggingface" | string | null;
+    // Derived from `source`: "agml" when AgML (or the Project-AgML Hugging Face org) hosts the
+    // data and it loads through the AgML API; "external" when AgML only indexes it and links to
+    // the original repository (source "doi").
+    hosting: "agml" | "external";
     machine_learning_task: string | null;
     // A single string on vision datasets; a list of tasks on VLM (image-text-to-text) datasets.
     agricultural_task: string | string[] | null;
@@ -82,6 +86,16 @@ const DATASET_MANIFESTS = [
     "/data/datasets.json",
     "/data/hf_datasets.json",
 ] as const;
+
+function hostingFor(source: string | null): Dataset["hosting"] {
+    const src = (source ?? "agml").toLowerCase();
+    return src === "agml" || src === "huggingface" ? "agml" : "external";
+}
+
+/** True for datasets AgML indexes but does not host: no AgML loader, download from the source. */
+export function isExternalDataset(dataset: Pick<Dataset, "hosting">): boolean {
+    return dataset.hosting === "external";
+}
 
 function isRecord(value: unknown): value is DatasetRecord {
     return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -276,6 +290,7 @@ function normalizeDataset(raw: unknown): Dataset | null {
         name,
         machine_learning_task: mlTask,
         source: firstString(raw.source),
+        hosting: hostingFor(firstString(raw.source)),
         agricultural_task: agriculturalTask,
         display_ag_focus: normalizeAgFocus(agriculturalTask),
         location,
@@ -368,6 +383,7 @@ function mergeDataset(current: Dataset, incoming: Dataset): Dataset {
         machine_learning_task:
             current.machine_learning_task ?? incoming.machine_learning_task,
         source: current.source ?? incoming.source,
+        hosting: hostingFor(current.source ?? incoming.source),
         agricultural_task:
             current.agricultural_task ?? incoming.agricultural_task,
         display_ag_focus:

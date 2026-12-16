@@ -904,6 +904,28 @@ export function computeModelComparisonDetail(
   return { id, model, task, totalModels: selectedIds.length, metric, datasets };
 }
 
+// One request per page load: the leaderboard page and its method switcher both read global.json.
+const globalPerformanceRequests = new Map<string, Promise<GlobalPerformanceRecord[]>>();
+
+function loadGlobalPerformance(url: string): Promise<GlobalPerformanceRecord[]> {
+  let request = globalPerformanceRequests.get(url);
+  if (!request) {
+    request = fetch(url)
+      .then((response) => {
+        if (!response.ok) throw new Error('Failed to load global performance data');
+        return response.json();
+      })
+      .then((json: unknown) =>
+        Array.isArray(json)
+          ? json.map(normalizeGlobalPerformanceRecord).filter((entry): entry is GlobalPerformanceRecord => entry != null)
+          : []
+      );
+    request.catch(() => globalPerformanceRequests.delete(url));
+    globalPerformanceRequests.set(url, request);
+  }
+  return request;
+}
+
 export function useGlobalPerformance(): {
   data: GlobalPerformanceRecord[];
   loading: boolean;
@@ -919,14 +941,9 @@ export function useGlobalPerformance(): {
     setLoading(true);
     setError(null);
 
-    fetch(url)
-      .then((response) => {
-        if (!response.ok) throw new Error('Failed to load global performance data');
-        return response.json();
-      })
-      .then((json: unknown) => {
+    loadGlobalPerformance(url)
+      .then((records) => {
         if (!active) return;
-        const records = Array.isArray(json) ? json.map(normalizeGlobalPerformanceRecord).filter((entry): entry is GlobalPerformanceRecord => entry != null) : [];
         setData(records);
       })
       .catch((err) => {

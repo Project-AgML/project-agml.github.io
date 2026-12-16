@@ -19,6 +19,7 @@ import type { ExternalModel, PublisherType } from '../../lib/models';
 import shared from '../datasets/index.module.css';
 import cardStyles from '../../components/DatasetCard.module.css';
 import styles from './index.module.css';
+import { FilterSidebar } from '../../components/FilterSidebar';
 
 type ModelFilter = {
   key: string;
@@ -234,10 +235,8 @@ export default function ModelBrowserPage() {
         <ModelDetailModal model={selectedModel} open={selectedModel != null} onClose={closeModel} />
 
         <div className={styles.policyBanner} role="note">
-          <strong>External models — not benchmarked by AgML.</strong> These open-weight models are hosted by their
-          authors, not by AgML or the <code>agml</code> package. Metrics are copied from each source and are
-          unverified; they are kept separate from, and are not comparable to, the{' '}
-          <Link to="/benchmarks">AgML Benchmarks</Link>.
+          <strong>Open-weight models from their authors.</strong> Metrics are copied from each source and are not
+          verified by AgML, so they are not comparable to the <Link to="/benchmarks">AgML Benchmarks</Link>.
           {catalog.last_updated && <> Catalog updated {catalog.last_updated}.</>}{' '}
           <Link to="/docs/contributing-models">Add a model</Link>.
         </div>
@@ -269,7 +268,7 @@ export default function ModelBrowserPage() {
         </div>
 
         <div className={shared.body}>
-          <aside className={shared.sidebar}>
+          <FilterSidebar className={shared.sidebar}>
             {MODEL_FILTERS.map((filter) =>
               filter.kind === 'checkbox' ? (
                 <div key={filter.key} className={shared.filterGroup}>
@@ -303,7 +302,7 @@ export default function ModelBrowserPage() {
                 </div>
               )
             )}
-          </aside>
+          </FilterSidebar>
 
           <section className={shared.results}>
             {loading && <p className={shared.status}>Loading models…</p>}

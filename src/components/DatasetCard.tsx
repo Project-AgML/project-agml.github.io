@@ -94,6 +94,11 @@ export function DatasetCard({
               {toDisplayLabel(machine_learning_task)}
             </span>
           )}
+          {dataset.hosting === 'external' && (
+            <span className={styles.hostingTag} title="Not hosted by AgML: download from the original source">
+              External source
+            </span>
+          )}
           {showModalityTag && (
             <span className={styles.modalityTag}>{toDisplayLabel(sensor_modality!)}</span>
           )}

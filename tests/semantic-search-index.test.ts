@@ -17,6 +17,7 @@ describe('buildIndexRow', () => {
   const dataset: Dataset = {
     name: 'corn_leaf_disease',
     source: 'agml',
+    hosting: 'agml',
     machine_learning_task: 'image_classification',
     agricultural_task: 'disease_detection',
     location: ['Iowa', 'Illinois'],

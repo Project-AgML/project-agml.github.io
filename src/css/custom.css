@@ -231,9 +231,15 @@ body {
     background: var(--agml-border-strong);
 }
 
-/* The mobile sidebar lists items vertically, where the rule has no meaning. */
+/* The mobile sidebar lists items vertically, and the collapsed bar hides the links, so the rule has no meaning. */
 .navbar-sidebar .navbar__divider {
     display: none;
+}
+
+@media (max-width: 996px) {
+    .navbar__items .navbar__divider {
+        display: none;
+    }
 }
 
 .navbar__github-button .navbar__link {

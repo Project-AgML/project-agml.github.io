@@ -1,13 +1,10 @@
 import { useEffect, useState } from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import type { Dataset } from './datasets';
+import { isExternalDataset, type Dataset } from './datasets';
 import { decodeCountries, ISO3_NAME, type CountryShapes } from './geo';
 import type { CropTaxonomy, INatAgTaxa, TreeNode } from './taxonomy';
 
-export function isExternalDataset(dataset: Dataset): boolean {
-  const src = String(dataset.source ?? 'agml').toLowerCase();
-  return src !== 'agml' && src !== 'huggingface';
-}
+export { isExternalDataset };
 
 export function useTaxonomyData() {
   const taxonomyUrl = useBaseUrl('/data/taxonomy/crop_taxonomy.json');
@@ -97,7 +94,6 @@ export function buildCollectionApiSnippet({
   environment,
   source,
   includeUnlabeled = false,
-  includeExternal = false,
 }: {
   node?: TreeNode | null;
   labels?: string[];
@@ -111,7 +107,6 @@ export function buildCollectionApiSnippet({
   environment?: string | string[];
   source?: string | string[];
   includeUnlabeled?: boolean;
-  includeExternal?: boolean;
 }): string {
   const args: string[] = [];
   const taxArg = getTaxonomyFilterArg(node, labels);
@@ -137,7 +132,6 @@ export function buildCollectionApiSnippet({
   if (envVal) args.push(`    environment=${envVal},`);
   const srcVal = formatPyArg(source);
   if (srcVal) args.push(`    source=${srcVal},`);
-  if (includeExternal) args.push(`    include_external=True,`);
 
   const mlArr = Array.isArray(mlTask) ? mlTask : mlTask ? [mlTask] : [];
   if (!includeUnlabeled && !mlArr.includes('unlabeled')) {
@@ -164,9 +158,7 @@ export function buildExplicitListSnippet(datasets: Dataset[]): string {
   const agmlIds = datasets
     .filter((d) => d.source !== 'huggingface' && !isExternalDataset(d))
     .map((d) => d.name);
-  const externalIds = datasets
-    .filter((d) => isExternalDataset(d))
-    .map((d) => d.name);
+  const externalCount = datasets.filter((d) => isExternalDataset(d)).length;
 
   const lines: string[] = [];
   if (hfIds.length > 0) {
@@ -175,11 +167,10 @@ export function buildExplicitListSnippet(datasets: Dataset[]): string {
   if (agmlIds.length > 0) {
     lines.push(`import agml`);
   }
-  if (externalIds.length > 0) {
-    lines.push(`from agml.data import load_external_dataset`);
-  }
   if (lines.length === 0) {
-    return `# No datasets match the current selection.`;
+    return externalCount > 0
+      ? `# None of the matching datasets are hosted by AgML.\n# Download them from their original sources (linked on each dataset's page).`
+      : `# No datasets match the current selection.`;
   }
   lines.push(``);
   lines.push(`loaders = {}`);
@@ -196,13 +187,11 @@ export function buildExplicitListSnippet(datasets: Dataset[]): string {
     lines.push(`]`);
     lines.push(`loaders.update({name: agml.data.AgMLDataLoader(name) for name in agml_datasets})`);
   }
-  if (externalIds.length > 0) {
-    if (hfIds.length > 0 || agmlIds.length > 0) lines.push(``);
-    lines.push(`# Downloaded directly from original author repositories (Zenodo, Figshare, Mendeley, etc.):`);
-    lines.push(`external_datasets = [`);
-    for (const id of externalIds) lines.push(`    ${JSON.stringify(id)},`);
-    lines.push(`]`);
-    lines.push(`loaders.update({name: load_external_dataset(name) for name in external_datasets})`);
+  if (externalCount > 0) {
+    lines.push(``);
+    lines.push(
+      `# ${externalCount} more matching ${externalCount === 1 ? 'dataset is' : 'datasets are'} not hosted by AgML; download from the original source.`
+    );
   }
   return lines.join('\n');
 }

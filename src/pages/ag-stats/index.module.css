@@ -6,44 +6,6 @@
   flex-direction: column;
 }
 
-.modeSwitch {
-  display: inline-flex;
-  border: 1px solid var(--agml-border-strong);
-  border-radius: 7px;
-  padding: 2px;
-  background: var(--agml-surface-strong);
-  flex-shrink: 0;
-}
-
-.modeTab {
-  appearance: none;
-  border: none;
-  background: transparent;
-  color: var(--agml-muted);
-  font-family: var(--ifm-code-font-family);
-  font-size: 0.76rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: 5px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.modeTabActive {
-  background: var(--agml-accent-soft);
-  color: var(--ifm-color-primary);
-  font-weight: 600;
-}
-
-.fieldIntro {
-  margin: 0 0 1rem;
-  padding: 0.7rem 0.95rem;
-  border-radius: 8px;
-  border: 1px solid var(--agml-border);
-  background: var(--agml-surface);
-  font-size: 0.84rem;
-  color: var(--agml-muted);
-}
-
 .toolbar {
   display: flex;
   align-items: center;
@@ -69,6 +31,12 @@
   outline: none;
   border-color: var(--ifm-color-primary);
   box-shadow: 0 0 0 3px var(--agml-accent-soft);
+}
+
+.groundTruthLink {
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .toolbarRight {
@@ -621,45 +589,7 @@ html[data-theme='dark'] .chip[data-slot='5'] { --chip-color: #9085e9; }
 }
 
 @media (max-width: 600px) {
-  .modeSwitch {
-  display: inline-flex;
-  border: 1px solid var(--agml-border-strong);
-  border-radius: 7px;
-  padding: 2px;
-  background: var(--agml-surface-strong);
-  flex-shrink: 0;
-}
-
-.modeTab {
-  appearance: none;
-  border: none;
-  background: transparent;
-  color: var(--agml-muted);
-  font-family: var(--ifm-code-font-family);
-  font-size: 0.76rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: 5px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.modeTabActive {
-  background: var(--agml-accent-soft);
-  color: var(--ifm-color-primary);
-  font-weight: 600;
-}
-
-.fieldIntro {
-  margin: 0 0 1rem;
-  padding: 0.7rem 0.95rem;
-  border-radius: 8px;
-  border: 1px solid var(--agml-border);
-  background: var(--agml-surface);
-  font-size: 0.84rem;
-  color: var(--agml-muted);
-}
-
-.toolbar {
+  .toolbar {
     flex-wrap: wrap;
     padding: 0.8rem 1rem;
   }
