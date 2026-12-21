@@ -33,9 +33,11 @@ export function DatasetTable() {
   return (
     <section className={styles.section}>
       <DatasetMetadataModal
+        key={selectedDataset?.name}
         dataset={selectedDataset}
         open={selectedDataset != null}
         onClose={() => setSelectedDatasetName(null)}
+        onSelectDataset={setSelectedDatasetName}
       />
       <div className={styles.controls}>
         <div>

@@ -10,6 +10,9 @@ import {
   metricLabel,
 } from '../lib/models';
 import type { ExternalModel, ModelDatasetRef } from '../lib/models';
+import { datasetHref, isLinked, linkedFirst } from '../lib/datasetSources';
+import type { DatasetSourceIndex } from '../lib/datasetSources';
+import { useDatasetSources } from '../lib/useDatasetSources';
 import styles from './ModelDetailModal.module.css';
 
 function taskBadgeClass(task: string | null): string {
@@ -34,7 +37,42 @@ function statusClass(status: ModelDatasetRef['agml']['status']): string {
   return styles.statusOther;
 }
 
-function DatasetRow({ dataset }: { dataset: ModelDatasetRef }) {
+// How an AgML dataset linked to this model overlaps with others: what it was built from, and which
+// composite datasets reuse it.
+function DatasetOverlap({ name, index }: { name: string; index: DatasetSourceIndex }) {
+  const sources = linkedFirst(index.compositions.get(name)?.sources ?? []);
+  const composites = index.includedIn.get(name) ?? [];
+  return (
+    <>
+      {sources.length > 0 && (
+        <p className={styles.smallText}>
+          <span className={styles.inlineLabel}>{name} is built from:</span>{' '}
+          {sources.map((source, i) => (
+            <span key={source.name}>
+              {i > 0 && ', '}
+              {isLinked(source) ? <Link to={datasetHref(source.agml.names[0])}>{source.name}</Link> : source.name}
+              {source.agml.status === 'related_in_agml' && ' (likely match)'}
+            </span>
+          ))}
+        </p>
+      )}
+      {composites.length > 0 && (
+        <p className={styles.smallText}>
+          <span className={styles.inlineLabel}>{name} is also included in:</span>{' '}
+          {composites.map((composite, i) => (
+            <span key={composite.name}>
+              {i > 0 && ', '}
+              <Link to={datasetHref(composite.name)}>{composite.name}</Link>
+              {!composite.confirmed && ' (likely)'}
+            </span>
+          ))}
+        </p>
+      )}
+    </>
+  );
+}
+
+function DatasetRow({ dataset, sourceIndex }: { dataset: ModelDatasetRef; sourceIndex: DatasetSourceIndex }) {
   return (
     <li className={styles.datasetRow}>
       <div className={styles.datasetHeader}>
@@ -53,7 +91,7 @@ function DatasetRow({ dataset }: { dataset: ModelDatasetRef }) {
         {dataset.agml.names.map((name, index) => (
           <span key={name}>
             {index > 0 && ' · '}
-            <Link to={`/datasets?dataset=${encodeURIComponent(name)}`}>View {name} in AgML</Link>
+            <Link to={datasetHref(name)}>View {name} in AgML</Link>
           </span>
         ))}
         {dataset.agml.names.length > 0 && dataset.link && ' · '}
@@ -65,6 +103,9 @@ function DatasetRow({ dataset }: { dataset: ModelDatasetRef }) {
         {dataset.license && <> · License: {dataset.license}</>}
       </p>
       {dataset.agml.note && <p className={styles.smallText}>{dataset.agml.note}</p>}
+      {dataset.agml.names.map((name) => (
+        <DatasetOverlap key={name} name={name} index={sourceIndex} />
+      ))}
     </li>
   );
 }
@@ -78,6 +119,8 @@ export function ModelDetailModal({
   open: boolean;
   onClose: () => void;
 }) {
+  const sourceIndex = useDatasetSources();
+
   useEffect(() => {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;
@@ -249,7 +292,7 @@ export function ModelDetailModal({
           <h3 className={styles.sectionTitle}>Training &amp; evaluation data</h3>
           <ul className={styles.datasetList}>
             {model.datasets.map((dataset) => (
-              <DatasetRow key={dataset.id} dataset={dataset} />
+              <DatasetRow key={dataset.id} dataset={dataset} sourceIndex={sourceIndex} />
             ))}
           </ul>
         </section>

@@ -180,6 +180,19 @@ views depend on the rest — leave a field `null` rather than omitting it if the
 | `stats_mean` / `stats_std` | Optional | Per-channel normalization statistics, if precomputed. |
 | `augmented_num_images` / `augmented_zip_size_bytes` | Only for variants | Image count / size of the augmented counterpart, if applicable. |
 
+#### Datasets built from other datasets
+
+If your dataset contains samples from other datasets, add an entry for it to
+[`static/data/dataset_sources.json`](https://github.com/Project-AgML/project-agml.github.io/blob/main/static/data/dataset_sources.json).
+It drives the "Source datasets" and "Also included in" links on the dataset and model pages, which help users avoid
+training and testing on the same images. For each source, set `agml.status` to:
+
+- `in_agml` when the DOI, URL, or paper shows it is the same dataset as the catalog entries in `agml.names`.
+- `related_in_agml` when it is a likely but unconfirmed match (say why in `agml.note`).
+- `not_in_agml`, `not_public`, `not_applicable` (e.g. web images), or `unidentified` otherwise, with empty `agml.names`.
+
+Similar names are not enough for `in_agml`. Run `npm run validate-dataset-sources` to check the file.
+
 #### `machine_learning_task`, `input_data_format`, and `annotation_format`
 
 These three fields are coupled and should be taken from the same row:

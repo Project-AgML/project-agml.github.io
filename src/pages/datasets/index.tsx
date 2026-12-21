@@ -834,9 +834,11 @@ export default function DatasetBrowserPage() {
       <div className={styles.page}>
         <DatasetsViewNav active="search" />
         <DatasetMetadataModal
+          key={selectedDataset?.name}
           dataset={selectedDataset}
           open={selectedDataset != null}
           onClose={closeDataset}
+          onSelectDataset={setSelectedDatasetName}
         />
 
         <div className={styles.toolbar}>

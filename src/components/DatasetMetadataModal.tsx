@@ -2,7 +2,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useColorMode } from '@docusaurus/theme-common';
 import type { Dataset } from '../lib/datasets';
 import { formatCoordinateList, formatDisplayLocation, formatLocationList, isExternalDataset, isVlmTask, toTitleCase } from '../lib/datasets';
-import { toDisplayLabel, toNameTitleCase } from '../lib/labelOverrides';
+import { toDisplayLabel } from '../lib/labelOverrides';
 import {
 	useBenchmark,
 	type BenchmarkData,
@@ -15,6 +15,7 @@ import { EmbeddingPlot2D } from './EmbeddingPlot2D';
 import { EmbeddingPlot3D } from './EmbeddingPlot3D';
 import { PointCloudPlot3D } from './PointCloudPlot3D';
 import { DatasetModelsSection } from './DatasetModelsSection';
+import { DatasetSourcesSection } from './DatasetSourcesSection';
 import { DatasetAgmlBenchSection } from './DatasetAgmlBenchSection';
 import { ScoringMethodologyModal } from './ScoringMethodologyModal';
 import { BenchmarkView } from './BenchmarkView';
@@ -320,10 +321,13 @@ export function DatasetMetadataModal({
 	dataset,
 	open,
 	onClose,
+	onSelectDataset,
 }: {
 	dataset: Dataset | null;
 	open: boolean;
 	onClose: () => void;
+	/** Opens another dataset from a link inside this modal. */
+	onSelectDataset?: (datasetName: string) => void;
 }) {
 	// Declared above the Escape effect below, which has to read it — the methodology sheet
 	// layers on top of this modal and owns Escape while it's open.
@@ -422,7 +426,6 @@ export function DatasetMetadataModal({
 
 	const [cropsExpanded, setCropsExpanded] = useState(false);
 	const [classesExpanded, setClassesExpanded] = useState(false);
-	const [sourcesExpanded, setSourcesExpanded] = useState(false);
 	// Set when the sample image fails to load (e.g. its file is missing), so the "no example
 	// image" message shows instead of a broken image.
 	const [exampleImageFailed, setExampleImageFailed] = useState(false);
@@ -487,7 +490,6 @@ export function DatasetMetadataModal({
 	// (e.g. iNatAg species), which must not be linked.
 	const parentDatasetUrl = dataset.parent_dataset && /^https?:\/\//.test(dataset.parent_dataset) ? dataset.parent_dataset : null;
 	const cropList = dataset.crop_types ?? dataset.child_crop_types ?? [];
-	const sourceList = dataset.source_datasets ?? [];
 	const classList = dataset.classes ? dataset.classes.split(', ').filter(Boolean) : [];
 	const locationList = formatLocationList(dataset);
 	const coordinateList = formatCoordinateList(dataset.lat_lon);
@@ -640,21 +642,11 @@ export function DatasetMetadataModal({
 					</section>
 				)}
 
-				{isVlm && sourceList.length > 0 && (
-					<section className={styles.section}>
-						<h3 className={styles.sectionTitle}>Source Datasets</h3>
-						<div className={styles.badgeWrap}>
-							{(sourcesExpanded ? sourceList : sourceList.slice(0, 10)).map((sourceDataset) => (
-								<span key={sourceDataset} className={styles.tag}>{toNameTitleCase(sourceDataset)}</span>
-							))}
-							{!sourcesExpanded && sourceList.length > 10 && (
-								<button type="button" className={styles.expandButton} onClick={() => setSourcesExpanded(true)}>
-									+{sourceList.length - 10} more
-								</button>
-							)}
-						</div>
-					</section>
-				)}
+				<DatasetSourcesSection
+					datasetName={dataset.name}
+					fallbackSources={dataset.source_datasets}
+					onSelectDataset={onSelectDataset}
+				/>
 
 				{isVlm && dataset.agricultural_task && (
 					<section className={styles.section}>
