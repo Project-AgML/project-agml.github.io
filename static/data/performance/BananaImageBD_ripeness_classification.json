@@ -79,5 +79,32 @@
       "skipped_samples": 119
     },
     "notes": "kimi classification prompt: 'Classify the image into exactly one of the following categories: Green, Overripe, Ripe, Semi-ripe. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Green, Overripe, Ripe, Semi-ripe), and nothing else.'. Generation sampling params (vLLM): {'temperature': 0.6}, max_tokens=10000, batch_size=32. Chat template kwargs: {}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
+  },
+  {
+    "benchmark_id": 2,
+    "timestamp": "2026-12-30T14:18:57.433215+00:00",
+    "dataset": "Project-AgML/BananaImageBD_ripeness_classification",
+    "dataset_config": null,
+    "split": "train",
+    "model": "OrchardVision (Yihao WANG)",
+    "task": "classification",
+    "result_type": "zero-shot",
+    "optimized": "no",
+    "train_pct": 0.0,
+    "test_pct": 100.0,
+    "val_pct": 0.0,
+    "num_samples": 820,
+    "device": "cpu",
+    "inference_time_seconds": 0.456123,
+    "inference_time_seconds_per_image": 0.000556247,
+    "train_time_seconds": 0.0,
+    "train_time_seconds_per_image": 0.0,
+    "metrics": {
+      "f1": 0.78383,
+      "precision": 0.841864,
+      "recall": 0.781115,
+      "skipped_samples": 0
+    },
+    "notes": "Yihao WANG. OrchardVision v1.0, deterministic CPU image analysis. Default raw config. Banana skin brightness, hue and green fraction. Label-free, dataset-specific rules informed by unlabeled examples and image statistics. No fitting or fine-tuning on labels. Full public train split. Four-class macro F1, precision and recall. No skipped images. Inference includes decoding."
   }
 ]
