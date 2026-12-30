@@ -360,13 +360,40 @@
     "notes": "Zero-shot · evaluated on 1007 images\n\ngemma classification prompt: 'Classify the image into exactly one of the following categories: Anthracnose, Healthy, Leaf Crinckle, Powdery Mildew, Yellow Mosaic. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Anthracnose, Healthy, Leaf Crinckle, Powdery Mildew, Yellow Mosaic), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
   },
   {
-    "model": "moonshotai/Kimi-VL-A3B-Thinking-2506",
+    "model": "OrchardVision (Yihao WANG)",
     "dataset": "BananaImageBD_ripeness_classification",
     "percentiles": {
       "f1": 100,
       "map": null,
       "precision": 100,
       "recall": 100
+    },
+    "scores": {
+      "f1": 0.78383,
+      "map": null,
+      "precision": 0.841864,
+      "recall": 0.781115
+    },
+    "crop_types": [
+      "banana"
+    ],
+    "machine_learning_task": "image_classification",
+    "benchmarkId": 2,
+    "variant": "zero-shot",
+    "optimized": false,
+    "platform": "cpu",
+    "splitBreakdown": "-/100/-",
+    "datasetConfig": "raw",
+    "notes": "Zero-shot · evaluated on 820 images\n\nYihao WANG. OrchardVision v1.0, deterministic CPU image analysis. Default raw config. Banana skin brightness, hue and green fraction. Label-free, dataset-specific rules informed by unlabeled examples and image statistics. No fitting or fine-tuning on labels. Full public train split. Four-class macro F1, precision and recall. No skipped images. Inference includes decoding."
+  },
+  {
+    "model": "moonshotai/Kimi-VL-A3B-Thinking-2506",
+    "dataset": "BananaImageBD_ripeness_classification",
+    "percentiles": {
+      "f1": 66.66666666666666,
+      "map": null,
+      "precision": 66.66666666666666,
+      "recall": 66.66666666666666
     },
     "scores": {
       "f1": 0.642589,
@@ -390,10 +417,10 @@
     "model": "qwen/Qwen3.6-27B-FP8",
     "dataset": "BananaImageBD_ripeness_classification",
     "percentiles": {
-      "f1": 50,
+      "f1": 33.33333333333333,
       "map": null,
-      "precision": 50,
-      "recall": 50
+      "precision": 33.33333333333333,
+      "recall": 33.33333333333333
     },
     "scores": {
       "f1": 0.629103,
@@ -1935,13 +1962,40 @@
     "notes": "Zero-shot · evaluated on 5472 images\n\ngemma classification prompt: 'Classify the image into exactly one of the following categories: Anthracnose, Black spots, Brown clumps, Brown spots, Downy mildew, Flea Beetles, Healthy, Mealy bugs, Mosaic Viruses, Powdery mildew, Scale insect, Sooty mold, Spiders, Translucent lesion. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: Anthracnose, Black spots, Brown clumps, Brown spots, Downy mildew, Flea Beetles, Healthy, Mealy bugs, Mosaic Viruses, Powdery mildew, Scale insect, Sooty mold, Spiders, Translucent lesion), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 64}, max_tokens=256, batch_size=32. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
   },
   {
-    "model": "qwen/Qwen3.6-27B-FP8",
+    "model": "OrchardVision (Yihao WANG)",
     "dataset": "almond_bloom_2023",
     "percentiles": {
       "f1": 100,
       "map": null,
-      "precision": 100,
+      "precision": 0,
       "recall": 100
+    },
+    "scores": {
+      "f1": 0.29772,
+      "map": null,
+      "precision": 0.220501,
+      "recall": 0.458173
+    },
+    "crop_types": [
+      "almond"
+    ],
+    "machine_learning_task": "object_detection",
+    "benchmarkId": 2,
+    "variant": "zero-shot",
+    "optimized": false,
+    "platform": "cpu",
+    "splitBreakdown": "-/100/-",
+    "datasetConfig": "raw",
+    "notes": "Zero-shot · evaluated on 100 images\n\nYihao WANG. OrchardVision v1.0, deterministic CPU image analysis. Local bright blossom peaks via multi-scale differences of Gaussians with spatial suppression. Label-free, dataset-specific rules informed by unlabeled examples and image statistics. No fitting or fine-tuning on labels. Full public train split. Greedy same-class matching of predictions to remaining boxes at IoU >= 0.50. Counts pooled over all images. Inference includes decoding."
+  },
+  {
+    "model": "qwen/Qwen3.6-27B-FP8",
+    "dataset": "almond_bloom_2023",
+    "percentiles": {
+      "f1": 50,
+      "map": null,
+      "precision": 100,
+      "recall": 50
     },
     "scores": {
       "f1": 0.06314,
@@ -1967,7 +2021,7 @@
     "percentiles": {
       "f1": 0,
       "map": null,
-      "precision": 0,
+      "precision": 50,
       "recall": 0
     },
     "scores": {
@@ -8055,13 +8109,41 @@
     "notes": "Zero-shot · evaluated on 3520 images\n\nqwen classification prompt: 'Classify the image into exactly one of the following categories: anomalous, occluded, ripe, unripe. Respond with a JSON object containing a single key \"label\" whose value is the single best-matching category name, exactly as written above (one of: anomalous, occluded, ripe, unripe), and nothing else.'. Generation sampling params (vLLM): {'temperature': 1.0, 'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0}, max_tokens=256, batch_size=32. Chat template kwargs: {'enable_thinking': False}. Predicted labels are extracted from a JSON {\"label\": ...} response and matched to the dataset's category names by exact string match only (see parse_predicted_label); samples with no exact match are excluded from metrics (see metrics['skipped_samples']). Vision-tower input resolution used min_pixels=784, max_pixels=78400000, factor=32 (see resolve_image_processor_config). f1/precision/recall are macro-averaged multiclass metrics (see compute_classification_metrics)."
   },
   {
-    "model": "qwen/Qwen3.6-27B-FP8",
+    "model": "OrchardVision (Yihao WANG)",
     "dataset": "sapota_fruit_size_classification",
     "percentiles": {
       "f1": 100,
       "map": null,
       "precision": 100,
       "recall": 100
+    },
+    "scores": {
+      "f1": 0.535638,
+      "map": null,
+      "precision": 0.683278,
+      "recall": 0.628566
+    },
+    "crop_types": [
+      "sapota",
+      "kalipatti"
+    ],
+    "machine_learning_task": "image_classification",
+    "benchmarkId": 2,
+    "variant": "zero-shot",
+    "optimized": false,
+    "platform": "cpu",
+    "splitBreakdown": "-/100/-",
+    "datasetConfig": "raw",
+    "notes": "Zero-shot · evaluated on 6010 images\n\nYihao WANG. OrchardVision v1.0, deterministic CPU image analysis. Projected area of a segmented sapota and dark/discolored surface checks. Performance is poor for the Spoiled class. Label-free, dataset-specific rules informed by unlabeled examples and image statistics. No fitting or fine-tuning on labels. Full public train split. Four-class macro F1, precision and recall. No skipped images. Inference includes decoding."
+  },
+  {
+    "model": "qwen/Qwen3.6-27B-FP8",
+    "dataset": "sapota_fruit_size_classification",
+    "percentiles": {
+      "f1": 50,
+      "map": null,
+      "precision": 50,
+      "recall": 50
     },
     "scores": {
       "f1": 0.243102,
