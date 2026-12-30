@@ -1,0 +1,41 @@
+[
+  {
+    "benchmark_id": 1,
+    "timestamp": "2026-12-30T13:39:41.917367+00:00",
+    "dataset": "Project-AgML/rice_leaf_disease_detection_bangladesh",
+    "dataset_config": null,
+    "split": "test",
+    "model": "ultralytics/yolov8n",
+    "task": "detection",
+    "result_type": "fine-tuned",
+    "optimized": "no",
+    "train_pct": 80.0,
+    "test_pct": 10.1,
+    "val_pct": 10.0,
+    "num_samples": 981,
+    "device": "cuda",
+    "inference_time_seconds": 4.6,
+    "inference_time_seconds_per_image": 0.004689,
+    "train_time_seconds": 2392.3,
+    "train_time_seconds_per_image": 0.010217,
+    "metrics": {
+      "map": 0.285333,
+      "map_50": 0.602497,
+      "precision": 0.655383,
+      "recall": 0.565631,
+      "f1": 0.607208
+    },
+    "notes": "YOLOv8n fine-tuned from COCO weights, imgsz=640, 30 epochs, Ultralytics 8.4.266 defaults (auto optimizer chose AdamW, lr 0.001), evaluated on the test split (981 images incl. Healthy images without boxes). map = mAP@0.5:0.95, map_50 = mAP@0.5. Per-class mAP@0.5: Brown Spot 0.698, Blast 0.585, Leaf Smut 0.367, Rice Tungro 0.646, Sheath Blight 0.717.",
+    "finetune": {
+      "train_samples": 7805,
+      "val_samples": 973,
+      "epochs": 30,
+      "lr": 0.001,
+      "weight_decay": 0.0005,
+      "split_seed": 42,
+      "train_ratio": 0.8,
+      "training_time_seconds": 2392.3,
+      "optimized": "no"
+    }
+  }
+]
